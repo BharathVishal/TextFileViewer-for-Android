@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:ns1="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:ns1="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <plurals name="mtrl_badge_content_description">
     <item quantity="one">නව දැනුම්දීම් %dක්</item>
     <item quantity="other">නව දැනුම්දීම් %dක්</item>
@@ -91,6 +91,7 @@
     <string msgid="8403354765404029791" name="m3c_bottom_sheet_drag_handle_description">"ඇදීම් හැඬලය"</string>
     <string msgid="6670819569745899763" name="m3c_bottom_sheet_expand_description">"පහළම පත්‍රය දිග හරින්න"</string>
     <string msgid="3010635850035863127" name="m3c_bottom_sheet_pane_title">"පහළම පත්‍රය"</string>
+    <string msgid="3990875819916144919" name="m3c_button_group_more_options">"තවත් විකල්ප"</string>
     <string msgid="8166741421776570875" name="m3c_date_input_headline">"ඇතුළත් කළ දිනය"</string>
     <string msgid="229313757840775812" name="m3c_date_input_headline_description">"ඇතුළත් කළ දිනය: %1$s"</string>
     <string msgid="6116910750161463197" name="m3c_date_input_invalid_for_pattern">"දිනය අපේක්ෂිත රටාවට නොගැළපෙයි: %1$s"</string>
@@ -106,11 +107,11 @@
     <string msgid="7813882352367152251" name="m3c_date_picker_scroll_to_earlier_years">"පෙර වසර පෙන්වීමට අනුචලන කරන්න"</string>
     <string msgid="5727367015496556177" name="m3c_date_picker_scroll_to_later_years">"පසු වසර පෙන්වීමට අනුචලන කරන්න"</string>
     <string msgid="1804346892470238807" name="m3c_date_picker_switch_to_calendar_mode">"දිනදර්ශන ආදාන ප්‍රකාරයට මාරු වන්න"</string>
-    <string msgid="395627960681594326" name="m3c_date_picker_switch_to_day_selection">"වසරක් තේරීමට ස්වයිප් කරන්න, නැතහොත් දිනක් තේරීමට ආපසු මාරු වීමට තට්ටු කරන්න"</string>
+    <string msgid="6328798869762130418" name="m3c_date_picker_switch_to_day_selection">"මාසය සහ දිනය වෙනස් කිරීමට සක්‍රිය කරන්න"</string>
     <string msgid="2219746470065162704" name="m3c_date_picker_switch_to_input_mode">"පාඨ ආදාන ප්‍රකාරයට මාරු වන්න"</string>
     <string msgid="7142101321095356500" name="m3c_date_picker_switch_to_next_month">"ඊළඟ මාසයට වෙනස් කරන්න"</string>
     <string msgid="228438865139394590" name="m3c_date_picker_switch_to_previous_month">"පෙර මාසයට වෙනස් කරන්න"</string>
-    <string msgid="791651718641787594" name="m3c_date_picker_switch_to_year_selection">"වසරක් තේරීමට මාරු වන්න"</string>
+    <string msgid="1627411828238538995" name="m3c_date_picker_switch_to_year_selection">"වසර වෙනස් කිරීමට සක්‍රිය කරන්න"</string>
     <string msgid="7430790972741451689" name="m3c_date_picker_title">"දිනය තෝරන්න"</string>
     <string msgid="3199387177749801575" name="m3c_date_picker_today_description">"අද"</string>
     <string msgid="2068382232816991922" name="m3c_date_picker_year_picker_pane_title">"වසර තෝරකය දෘශ්‍යමානයි"</string>
@@ -128,6 +129,7 @@
     <string msgid="8687821690726149911" name="m3c_dropdown_menu_toggle">"පතන මෙනුව ටොගල් කරන්න"</string>
     <string msgid="6072492480528318635" name="m3c_floating_toolbar_collapse">"මෙවලම් තීරුව හකුළන්න"</string>
     <string msgid="6880757017246780255" name="m3c_floating_toolbar_expand">"මෙවලම් තීරුව පුළුල් කරන්න"</string>
+    <string msgid="5546418917311349543" name="m3c_floating_toolbar_more_options">"තවත් විකල්ප"</string>
     <string msgid="6152806324422087846" name="m3c_search_bar_search">"සෙවීම"</string>
     <string msgid="6152755701819882931" name="m3c_snackbar_dismiss">"අස් කරන්න"</string>
     <string msgid="3868801555855510515" name="m3c_snackbar_pane_title">"ඇඟවීම"</string>
@@ -137,17 +139,22 @@
     <string msgid="7412665527536641863" name="m3c_time_picker_dialog_title">"වේලාව තෝරන්න"</string>
     <string msgid="2349193472625211372" name="m3c_time_picker_hour">"පැය"</string>
     <string msgid="9179527532316922345" name="m3c_time_picker_hour_24h_suffix">"පැය %1$d"</string>
+    <string msgid="1097071570318581307" name="m3c_time_picker_hour_error">"පැය 1–12 විය යුතු යි"</string>
+    <string msgid="7720688108712561777" name="m3c_time_picker_hour_error_24h">"පැය 0–23 විය යුතු යි"</string>
     <string msgid="8876759303332837035" name="m3c_time_picker_hour_selection">"පැය තෝරන්න"</string>
     <string msgid="3458167507790628988" name="m3c_time_picker_hour_suffix">"%1$dට"</string>
     <string msgid="6973808109666874069" name="m3c_time_picker_hour_text_field">"පැයක් සඳහා"</string>
     <string msgid="4313071914266462005" name="m3c_time_picker_minute">"විනාඩි"</string>
+    <string msgid="8576727470211431214" name="m3c_time_picker_minute_error">"මිනිත්තුව 0–59 විය යුතු යි"</string>
     <string msgid="4699133535056739733" name="m3c_time_picker_minute_selection">"මිනිත්තු ගණන තෝරන්න"</string>
     <string msgid="5064177921781937179" name="m3c_time_picker_minute_suffix">"මිනිත්තු %1$d"</string>
     <string msgid="7661234488295443182" name="m3c_time_picker_minute_text_field">"මිනිත්තු ගණනක් සඳහා"</string>
     <string msgid="5865171949528594571" name="m3c_time_picker_period_toggle_description">"පෙ.ව. හෝ ප.ව. තෝරන්න"</string>
     <string msgid="6616362054113087709" name="m3c_time_picker_pm">"ප.ව."</string>
-    <string msgid="4145073906612931838" name="m3c_time_picker_toggle_keyboard">"වේලා ආදානය සඳහා පෙළ ආදාන ප්‍රකාරය වෙත මාරු වෙන්න"</string>
-    <string msgid="8841786098195101324" name="m3c_time_picker_toggle_touch">"වේලා ආදානය සඳහා ඔරලෝසු ප්‍රකාරය වෙත මාරු වෙන්න"</string>
+    <string msgid="4323189593686596153" name="m3c_time_picker_toggle_keyboard">"පෙළ ආදාන ප්‍රකාරයට මාරු වන්න"</string>
+    <string msgid="207258581847097723" name="m3c_time_picker_toggle_scroll">"අනුචලන ප්‍රකාරයට මාරු වන්න"</string>
+    <string msgid="1380272826693645088" name="m3c_time_picker_toggle_touch">"ඔරලෝසු ප්‍රකාරයට මාරු වන්න"</string>
+    <string msgid="2459257441039462682" name="m3c_time_scroll_dialog_title">"වේලාව තෝරන්න"</string>
     <string msgid="1805687647081129904" name="m3c_tooltip_long_press_label">"මෙවලම් ඉඟිය පෙන්වන්න"</string>
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"මෙවලම් ඉඟිය"</string>
     <string msgid="6564222473543418073" name="m3c_wide_navigation_rail_close_rail">"පීල්ල වසන්න"</string>

@@ -27,7 +27,11 @@ plugins {
 
 extensions.configure<LibraryExtension> {
     namespace = "com.bharathvishal.textfileviewer"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     defaultConfig {
         vectorDrawables {
             useSupportLibrary = true
@@ -115,7 +119,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.BharathVishal"
                 artifactId = "TextFileViewerAndroid"
-                version = "1.5.5"
+                version = "1.5.6"
             }
         }
     }

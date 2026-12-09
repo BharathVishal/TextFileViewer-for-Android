@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:ns1="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:ns1="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <plurals name="mtrl_badge_content_description">
     <item quantity="one">ការជូនដំណឹងថ្មី %d</item>
     <item quantity="other">ការជូនដំណឹងថ្មី %d</item>
@@ -91,6 +91,7 @@
     <string msgid="8403354765404029791" name="m3c_bottom_sheet_drag_handle_description">"ដង​អូស"</string>
     <string msgid="6670819569745899763" name="m3c_bottom_sheet_expand_description">"ពង្រីក​សន្លឹកខាងក្រោម"</string>
     <string msgid="3010635850035863127" name="m3c_bottom_sheet_pane_title">"សន្លឹក​ខាងក្រោម"</string>
+    <string msgid="3990875819916144919" name="m3c_button_group_more_options">"ជម្រើស​ច្រើនទៀត"</string>
     <string msgid="8166741421776570875" name="m3c_date_input_headline">"កាលបរិច្ឆេទដែលបានបញ្ចូល"</string>
     <string msgid="229313757840775812" name="m3c_date_input_headline_description">"កាលបរិច្ឆេទដែលបានបញ្ចូល៖ %1$s"</string>
     <string msgid="6116910750161463197" name="m3c_date_input_invalid_for_pattern">"កាលបរិច្ឆេទមិនត្រូវគ្នានឹងលំនាំដែលរំពឹងទុកទេ៖ %1$s"</string>
@@ -106,11 +107,11 @@
     <string msgid="7813882352367152251" name="m3c_date_picker_scroll_to_earlier_years">"រំកិលដើម្បី​បង្ហាញឆ្នាំមុនៗ"</string>
     <string msgid="5727367015496556177" name="m3c_date_picker_scroll_to_later_years">"រំកិលដើម្បី​បង្ហាញឆ្នាំក្រោយៗ"</string>
     <string msgid="1804346892470238807" name="m3c_date_picker_switch_to_calendar_mode">"ប្ដូរទៅ​មុខងារបញ្ចូល​ប្រតិទិន"</string>
-    <string msgid="395627960681594326" name="m3c_date_picker_switch_to_day_selection">"អូសដើម្បីជ្រើសរើសឆ្នាំ ឬចុចដើម្បីប្ដូរត្រឡប់ទៅការជ្រើសរើសថ្ងៃវិញ"</string>
+    <string msgid="6328798869762130418" name="m3c_date_picker_switch_to_day_selection">"បើកដំណើរការ ដើម្បីប្ដូរខែ និងកាលបរិច្ឆេទ"</string>
     <string msgid="2219746470065162704" name="m3c_date_picker_switch_to_input_mode">"ប្ដូរទៅ​មុខងារបញ្ចូល​អក្សរ"</string>
     <string msgid="7142101321095356500" name="m3c_date_picker_switch_to_next_month">"ប្ដូរ​ទៅ​ខែបន្ទាប់"</string>
     <string msgid="228438865139394590" name="m3c_date_picker_switch_to_previous_month">"ប្ដូរ​ទៅ​ខែមុន"</string>
-    <string msgid="791651718641787594" name="m3c_date_picker_switch_to_year_selection">"ប្ដូរទៅ​ការជ្រើសរើសឆ្នាំ"</string>
+    <string msgid="1627411828238538995" name="m3c_date_picker_switch_to_year_selection">"បើកដំណើរការ ដើម្បីប្ដូរឆ្នាំ"</string>
     <string msgid="7430790972741451689" name="m3c_date_picker_title">"ជ្រើសរើស​កាលបរិច្ឆេទ"</string>
     <string msgid="3199387177749801575" name="m3c_date_picker_today_description">"ថ្ងៃនេះ"</string>
     <string msgid="2068382232816991922" name="m3c_date_picker_year_picker_pane_title">"អាចមើលឃើញផ្ទាំងជ្រើសរើសឆ្នាំ"</string>
@@ -128,6 +129,7 @@
     <string msgid="8687821690726149911" name="m3c_dropdown_menu_toggle">"បិទ/បើកម៉ឺនុយ​ធ្លាក់​ចុះ"</string>
     <string msgid="6072492480528318635" name="m3c_floating_toolbar_collapse">"បង្រួមរបារឧបករណ៍"</string>
     <string msgid="6880757017246780255" name="m3c_floating_toolbar_expand">"ពង្រីករបារឧបករណ៍"</string>
+    <string msgid="5546418917311349543" name="m3c_floating_toolbar_more_options">"ជម្រើស​ច្រើនទៀត"</string>
     <string msgid="6152806324422087846" name="m3c_search_bar_search">"ស្វែងរក"</string>
     <string msgid="6152755701819882931" name="m3c_snackbar_dismiss">"ច្រានចោល"</string>
     <string msgid="3868801555855510515" name="m3c_snackbar_pane_title">"ជូន​ដំណឹង"</string>
@@ -137,17 +139,22 @@
     <string msgid="7412665527536641863" name="m3c_time_picker_dialog_title">"ជ្រើសរើស​ពេលវេលា"</string>
     <string msgid="2349193472625211372" name="m3c_time_picker_hour">"ម៉ោង"</string>
     <string msgid="9179527532316922345" name="m3c_time_picker_hour_24h_suffix">"%1$d ម៉ោង"</string>
+    <string msgid="1097071570318581307" name="m3c_time_picker_hour_error">"ម៉ោងត្រូវតែពី 1–12"</string>
+    <string msgid="7720688108712561777" name="m3c_time_picker_hour_error_24h">"ម៉ោងត្រូវតែពី 0–23"</string>
     <string msgid="8876759303332837035" name="m3c_time_picker_hour_selection">"ជ្រើសរើសម៉ោង"</string>
     <string msgid="3458167507790628988" name="m3c_time_picker_hour_suffix">"ម៉ោង %1$d"</string>
     <string msgid="6973808109666874069" name="m3c_time_picker_hour_text_field">"រយៈពេលប៉ុន្មានម៉ោង"</string>
     <string msgid="4313071914266462005" name="m3c_time_picker_minute">"នាទី​"</string>
+    <string msgid="8576727470211431214" name="m3c_time_picker_minute_error">"នាទីត្រូវតែពី 0–59"</string>
     <string msgid="4699133535056739733" name="m3c_time_picker_minute_selection">"ជ្រើស​រើសនាទី"</string>
     <string msgid="5064177921781937179" name="m3c_time_picker_minute_suffix">"%1$d នាទី"</string>
     <string msgid="7661234488295443182" name="m3c_time_picker_minute_text_field">"រយៈពេលប៉ុន្មាននាទី"</string>
     <string msgid="5865171949528594571" name="m3c_time_picker_period_toggle_description">"ជ្រើសរើស AM ឬ PM"</string>
     <string msgid="6616362054113087709" name="m3c_time_picker_pm">"PM"</string>
-    <string msgid="4145073906612931838" name="m3c_time_picker_toggle_keyboard">"ប្ដូរ​ទៅ​មុខងារបញ្ចូល​អក្សរសម្រាប់​ការ​បញ្ចូល​ម៉ោង"</string>
-    <string msgid="8841786098195101324" name="m3c_time_picker_toggle_touch">"ប្ដូរ​ទៅ​មុខងារ​នាឡិកា​សម្រាប់​ការ​បញ្ចូល​ម៉ោង"</string>
+    <string msgid="4323189593686596153" name="m3c_time_picker_toggle_keyboard">"ប្ដូរទៅ​មុខងារបញ្ចូល​អក្សរ"</string>
+    <string msgid="207258581847097723" name="m3c_time_picker_toggle_scroll">"ប្ដូរទៅមុខងាររំកិល"</string>
+    <string msgid="1380272826693645088" name="m3c_time_picker_toggle_touch">"ប្ដូរទៅ​មុខងារនាឡិកា"</string>
+    <string msgid="2459257441039462682" name="m3c_time_scroll_dialog_title">"ជ្រើសរើស​ពេលវេលា"</string>
     <string msgid="1805687647081129904" name="m3c_tooltip_long_press_label">"បង្ហាញ​កំណត់​ពន្យល់"</string>
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"កំណត់​ពន្យល់"</string>
     <string msgid="6564222473543418073" name="m3c_wide_navigation_rail_close_rail">"បិទខ្សែ"</string>

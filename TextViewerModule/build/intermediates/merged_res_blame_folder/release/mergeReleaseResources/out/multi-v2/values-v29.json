@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.bharathvishal.textfileviewer.textviewermodule-release-59:/values-v29/values-v29.xml",
+            "outputFile": "com.bharathvishal.textfileviewer.textviewermodule-mergeReleaseResources-60:/values-v29/values-v29.xml",
             "map": [
                 {
                     "source": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/src/main/res/values-v29/themes.xml",
@@ -16,14 +16,14 @@
                     "to": {
                         "startLines": "9",
                         "startColumns": "4",
-                        "startOffsets": "525",
+                        "startOffsets": "572",
                         "endLines": "14",
                         "endColumns": "12",
-                        "endOffsets": "859"
+                        "endOffsets": "906"
                     }
                 },
                 {
-                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/8690ce51e33d85fd1acfd848bb32d4cf/transformed/jetified-core-splashscreen-1.2.0/res/values-v29/values-v29.xml",
+                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/17671ead47704f24878ac63521292e90/transformed/jetified-core-splashscreen-1.2.0/res/values-v29/values-v29.xml",
                     "from": {
                         "startLines": "2,8",
                         "startColumns": "4,4",
@@ -31,12 +31,20 @@
                         "endLines": "7,8",
                         "endColumns": "12,82",
                         "endOffsets": "437,520"
+                    },
+                    "to": {
+                        "startLines": "2,8",
+                        "startColumns": "4,4",
+                        "startOffsets": "102,489",
+                        "endLines": "7,8",
+                        "endColumns": "12,82",
+                        "endOffsets": "484,567"
                     }
                 }
             ]
         },
         {
-            "outputFile": "com.bharathvishal.textfileviewer.textviewermodule-mergeReleaseResources-57:/values-v29/values-v29.xml",
+            "outputFile": "com.bharathvishal.textfileviewer.textviewermodule-release-62:/values-v29/values-v29.xml",
             "map": [
                 {
                     "source": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/src/main/res/values-v29/themes.xml",
@@ -51,14 +59,14 @@
                     "to": {
                         "startLines": "9",
                         "startColumns": "4",
-                        "startOffsets": "525",
+                        "startOffsets": "572",
                         "endLines": "14",
                         "endColumns": "12",
-                        "endOffsets": "859"
+                        "endOffsets": "906"
                     }
                 },
                 {
-                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/8690ce51e33d85fd1acfd848bb32d4cf/transformed/jetified-core-splashscreen-1.2.0/res/values-v29/values-v29.xml",
+                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/17671ead47704f24878ac63521292e90/transformed/jetified-core-splashscreen-1.2.0/res/values-v29/values-v29.xml",
                     "from": {
                         "startLines": "2,8",
                         "startColumns": "4,4",
@@ -66,6 +74,14 @@
                         "endLines": "7,8",
                         "endColumns": "12,82",
                         "endOffsets": "437,520"
+                    },
+                    "to": {
+                        "startLines": "2,8",
+                        "startColumns": "4,4",
+                        "startOffsets": "102,489",
+                        "endLines": "7,8",
+                        "endColumns": "12,82",
+                        "endOffsets": "484,567"
                     }
                 }
             ]

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:ns1="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:ns1="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <plurals name="mtrl_badge_content_description">
     <item quantity="one">%d ಹೊಸ ನೋಟಿಫಿಕೇಶನ್‍ಗಳು</item>
     <item quantity="other">%d ಹೊಸ ನೋಟಿಫಿಕೇಶನ್‍ಗಳು</item>
@@ -91,6 +91,7 @@
     <string msgid="8403354765404029791" name="m3c_bottom_sheet_drag_handle_description">"ಹ್ಯಾಂಡಲ್ ಡ್ರ್ಯಾಗ್ ಮಾಡಿ"</string>
     <string msgid="6670819569745899763" name="m3c_bottom_sheet_expand_description">"ಕೆಳಭಾಗದ ಶೀಟ್ ಅನ್ನು ವಿಸ್ತರಿಸಿ"</string>
     <string msgid="3010635850035863127" name="m3c_bottom_sheet_pane_title">"ಕೆಳಭಾಗದ ಶೀಟ್"</string>
+    <string msgid="3990875819916144919" name="m3c_button_group_more_options">"ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು"</string>
     <string msgid="8166741421776570875" name="m3c_date_input_headline">"ನಮೂದಿಸಿದ ದಿನಾಂಕ"</string>
     <string msgid="229313757840775812" name="m3c_date_input_headline_description">"ನಮೂದಿಸಿದ ದಿನಾಂಕ: %1$s"</string>
     <string msgid="6116910750161463197" name="m3c_date_input_invalid_for_pattern">"ನಿರೀಕ್ಷಿಸಿದ ಪ್ಯಾಟರ್ನ್‌ನೊಂದಿಗೆ ದಿನಾಂಕ ಹೊಂದಾಣಿಕೆಯಾಗುತ್ತಿಲ್ಲ: %1$s"</string>
@@ -106,11 +107,11 @@
     <string msgid="7813882352367152251" name="m3c_date_picker_scroll_to_earlier_years">"ಹಿಂದಿನ ವರ್ಷಗಳನ್ನು ತೋರಿಸಲು ಸ್ಕ್ರಾಲ್‌ ಮಾಡಿ"</string>
     <string msgid="5727367015496556177" name="m3c_date_picker_scroll_to_later_years">"ನಂತರದ ವರ್ಷಗಳನ್ನು ತೋರಿಸಲು ಸ್ಕ್ರಾಲ್ ಮಾಡಿ"</string>
     <string msgid="1804346892470238807" name="m3c_date_picker_switch_to_calendar_mode">"ಕ್ಯಾಲೆಂಡರ್ ಇನ್‌ಪುಟ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ"</string>
-    <string msgid="395627960681594326" name="m3c_date_picker_switch_to_day_selection">"ವರ್ಷವನ್ನು ಆಯ್ಕೆಮಾಡಲು ಸ್ವೈಪ್ ಮಾಡಿ ಅಥವಾ ದಿನವನ್ನು ಆಯ್ಕೆಮಾಡಲು ಹಿಂತಿರುಗಲು ಟ್ಯಾಪ್ ಮಾಡಿ"</string>
+    <string msgid="6328798869762130418" name="m3c_date_picker_switch_to_day_selection">"ತಿಂಗಳು ಮತ್ತು ದಿನಾಂಕವನ್ನು ಬದಲಾಯಿಸಲು ಸಕ್ರಿಯಗೊಳಿಸಿ"</string>
     <string msgid="2219746470065162704" name="m3c_date_picker_switch_to_input_mode">"ಪಠ್ಯ ಇನ್‌ಪುಟ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ"</string>
     <string msgid="7142101321095356500" name="m3c_date_picker_switch_to_next_month">"ಮುಂದಿನ ತಿಂಗಳಿಗೆ ಬದಲಿಸಿ"</string>
     <string msgid="228438865139394590" name="m3c_date_picker_switch_to_previous_month">"ಹಿಂದಿನ ತಿಂಗಳಿಗೆ ಬದಲಿಸಿ"</string>
-    <string msgid="791651718641787594" name="m3c_date_picker_switch_to_year_selection">"ವರ್ಷವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಬದಲಿಸಿ"</string>
+    <string msgid="1627411828238538995" name="m3c_date_picker_switch_to_year_selection">"ವರ್ಷವನ್ನು ಬದಲಾಯಿಸಲು ಸಕ್ರಿಯಗೊಳಿಸಿ"</string>
     <string msgid="7430790972741451689" name="m3c_date_picker_title">"ದಿನಾಂಕ ಆಯ್ಕೆಮಾಡಿ"</string>
     <string msgid="3199387177749801575" name="m3c_date_picker_today_description">"ಇಂದು"</string>
     <string msgid="2068382232816991922" name="m3c_date_picker_year_picker_pane_title">"ವರ್ಷದ ಪಿಕರ್ ಗೋಚರಿಸುತ್ತದೆ"</string>
@@ -128,6 +129,7 @@
     <string msgid="8687821690726149911" name="m3c_dropdown_menu_toggle">"ಡ್ರಾಪ್‌ಡೌನ್ ಮೆನುವನ್ನು ಟಾಗಲ್ ಮಾಡಿ"</string>
     <string msgid="6072492480528318635" name="m3c_floating_toolbar_collapse">"ಟೂಲ್‌ಬಾರ್ ಅನ್ನು ಸಂಕುಚಿಸಿ"</string>
     <string msgid="6880757017246780255" name="m3c_floating_toolbar_expand">"ಟೂಲ್‌ಬಾರ್ ಅನ್ನು ವಿಸ್ತರಿಸಿ"</string>
+    <string msgid="5546418917311349543" name="m3c_floating_toolbar_more_options">"ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು"</string>
     <string msgid="6152806324422087846" name="m3c_search_bar_search">"ಹುಡುಕಿ"</string>
     <string msgid="6152755701819882931" name="m3c_snackbar_dismiss">"ವಜಾಗೊಳಿಸಿ"</string>
     <string msgid="3868801555855510515" name="m3c_snackbar_pane_title">"ಎಚ್ಚರಿಕೆ"</string>
@@ -137,17 +139,22 @@
     <string msgid="7412665527536641863" name="m3c_time_picker_dialog_title">"ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ"</string>
     <string msgid="2349193472625211372" name="m3c_time_picker_hour">"ಗಂಟೆ"</string>
     <string msgid="9179527532316922345" name="m3c_time_picker_hour_24h_suffix">"%1$d ಗಂಟೆ"</string>
+    <string msgid="1097071570318581307" name="m3c_time_picker_hour_error">"ಗಂಟೆಯು 1–12 ಆಗಿರಬೇಕು"</string>
+    <string msgid="7720688108712561777" name="m3c_time_picker_hour_error_24h">"ಗಂಟೆಯು 0–23 ಆಗಿರಬೇಕು"</string>
     <string msgid="8876759303332837035" name="m3c_time_picker_hour_selection">"ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ"</string>
     <string msgid="3458167507790628988" name="m3c_time_picker_hour_suffix">"%1$d ಓ ಕ್ಲಾಕ್"</string>
     <string msgid="6973808109666874069" name="m3c_time_picker_hour_text_field">"ಗಂಟೆಯವರೆಗೆ"</string>
     <string msgid="4313071914266462005" name="m3c_time_picker_minute">"ನಿಮಿಷ"</string>
+    <string msgid="8576727470211431214" name="m3c_time_picker_minute_error">"ನಿಮಿಷವು 0–59 ಆಗಿರಬೇಕು"</string>
     <string msgid="4699133535056739733" name="m3c_time_picker_minute_selection">"ನಿಮಿಷಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ"</string>
     <string msgid="5064177921781937179" name="m3c_time_picker_minute_suffix">"%1$d ನಿಮಿಷಗಳು"</string>
     <string msgid="7661234488295443182" name="m3c_time_picker_minute_text_field">"ನಿಮಿಷಗಳವರೆಗೆ"</string>
     <string msgid="5865171949528594571" name="m3c_time_picker_period_toggle_description">"AM ಅಥವಾ PM ಆಯ್ಕೆಮಾಡಿ"</string>
     <string msgid="6616362054113087709" name="m3c_time_picker_pm">"PM"</string>
-    <string msgid="4145073906612931838" name="m3c_time_picker_toggle_keyboard">"ಸಮಯದ ಇನ್‌ಪುಟ್‌ಗಾಗಿ ಪಠ್ಯ ಇನ್‌ಪುಟ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ"</string>
-    <string msgid="8841786098195101324" name="m3c_time_picker_toggle_touch">"ಸಮಯವನ್ನು ನಮೂದಿಸಲು ಗಡಿಯಾರದ ನಮೂನೆಗೆ ಬದಲಿಸಿ"</string>
+    <string msgid="4323189593686596153" name="m3c_time_picker_toggle_keyboard">"ಪಠ್ಯ ಇನ್‌ಪುಟ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ"</string>
+    <string msgid="207258581847097723" name="m3c_time_picker_toggle_scroll">"ಸ್ಕ್ರಾಲ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ"</string>
+    <string msgid="1380272826693645088" name="m3c_time_picker_toggle_touch">"ಗಡಿಯಾರ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ"</string>
+    <string msgid="2459257441039462682" name="m3c_time_scroll_dialog_title">"ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ"</string>
     <string msgid="1805687647081129904" name="m3c_tooltip_long_press_label">"ಟೂಲ್‌ಟಿಪ್ ಅನ್ನು ತೋರಿಸಿ"</string>
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"ಟೂಲ್‌ಟಿಪ್"</string>
     <string msgid="6564222473543418073" name="m3c_wide_navigation_rail_close_rail">"ರೇಲ್‌ ಮುಚ್ಚಿರಿ"</string>

@@ -1090,7 +1090,6 @@ td.truncate span {
   margin: 1.5rem 0;
 }
 </style>
-    <script src="https://cdn.jsdelivr.net/npm/protobufjs@7.2.4/dist/protobuf.min.js"></script>
   </head>
 
   <body>
@@ -1456,19 +1455,15 @@ td.truncate span {
                 <button
                   type="button"
                   class="tooltip-icon"
-                  data-tooltip="Percentage of the app's code base that is subject to removal if unused. The reported score is from before optimization passes have occurred. When R8 performs shrinking, it reduces the overall size of your application by identifying and eliminating code and resources that are not actually being used, ensuring your final build is as lean as possible."
-                  aria-label="Percentage of the app's code base that is subject to removal if unused. The reported score is from before optimization passes have occurred. When R8 performs shrinking, it reduces the overall size of your application by identifying and eliminating code and resources that are not actually being used, ensuring your final build is as lean as possible."
+                  data-tooltip="Percentage of the app's code base that is subject to removal if unused. The reported score is from before optimization passes have occurred. Shrinking reduces the overall size of your application by identifying and eliminating code and resources that are not actually being used, ensuring your final build is as lean as possible."
+                  aria-label="Percentage of the app's code base that is subject to removal if unused. The reported score is from before optimization passes have occurred. Shrinking reduces the overall size of your application by identifying and eliminating code and resources that are not actually being used, ensuring your final build is as lean as possible."
                 >
                   ?
                 </button>
               </div>
               <div
                 id="card-total-shrinking"
-                style="
-                  font-size: 1rem;
-                  font-weight: 700;
-                  color: var(--text-yellow-600);
-                "
+                style="font-size: 1rem; font-weight: 700"
               >
                 --
               </div>
@@ -1629,11 +1624,7 @@ td.truncate span {
               </div>
               <div
                 id="card-total-optimization"
-                style="
-                  font-size: 1rem;
-                  font-weight: 700;
-                  color: var(--text-yellow-600);
-                "
+                style="font-size: 1rem; font-weight: 700"
               >
                 --
               </div>
@@ -1786,19 +1777,15 @@ td.truncate span {
                 <button
                   type="button"
                   class="tooltip-icon"
-                  data-tooltip="Percentage of the app's code base that is subject to symbol renaming. The reported score is from before optimization passes have occurred. By tracking this score, you can gauge the effectiveness of R8's obfuscation, which reduces your application's metadata footprint to save memory."
-                  aria-label="Percentage of the app's code base that is subject to symbol renaming. The reported score is from before optimization passes have occurred. By tracking this score, you can gauge the effectiveness of R8's obfuscation, which reduces your application's metadata footprint to save memory."
+                  data-tooltip="Percentage of the app's code base that is subject to symbol renaming. The reported score is from before optimization passes have occurred. By tracking this score, you can gauge the effectiveness of your obfuscation, which reduces your application's metadata footprint to save memory."
+                  aria-label="Percentage of the app's code base that is subject to symbol renaming. The reported score is from before optimization passes have occurred. By tracking this score, you can gauge the effectiveness of your obfuscation, which reduces your application's metadata footprint to save memory."
                 >
                   ?
                 </button>
               </div>
               <div
                 id="card-total-obfuscation"
-                style="
-                  font-size: 1rem;
-                  font-weight: 700;
-                  color: var(--text-yellow-600);
-                "
+                style="font-size: 1rem; font-weight: 700"
               >
                 --
               </div>
@@ -1949,9 +1936,9 @@ td.truncate span {
               padding: 0rem 0.5rem;
             "
           >
-            Keep rules prevent R8 from optimizing designated code segments.
-            Review the list below to identify and refine overly broad rules,
-            which will directly improve overall application performance.
+            Keep rules prevent optimization of designated code segments. Review
+            the list below to identify and refine overly broad rules, which will
+            directly improve overall application performance.
           </div>
         </div>
         <div class="table-container">
@@ -2479,240 +2466,3069 @@ td.truncate span {
         </div>
       </main>
     </div>
-    <script id="keepradius-proto" type="text/plain">// Copyright (c) 2026, the R8 project authors. Please see the AUTHORS file
-// for details. All rights reserved. Use of this source code is governed by a
-// BSD-style license that can be found in the LICENSE file.
-syntax = "proto3";
-
-package com.android.tools.r8.keepradius.proto;
-
-// Don't put all messages under the outer class.
-option java_multiple_files = true;
-
-// Camel-case the outer class name.
-option java_outer_classname = "KeepRadiusProtos";
-
-// Java package consistent with R8 convention.
-option java_package = "com.android.tools.r8.keepradius.proto";
-
-// Information about a single keep rule and its immediate keep radius.
-message KeepRuleKeepRadius {
-  int32 id = 1;
-  // Textual representation of the keep rule.
-  string source = 2;
-  // What this keep rule prohibits (e.g., optimization).
-  // Id into KeepConstraints.
-  int32 constraints_id = 3;
-  // Where this rule comes from.
-  TextFileOrigin origin = 4;
-  // Keep radius information.
-  KeepRadius keep_radius = 5;
-  // Keep rule tags.
-  repeated KeepRuleTag tags = 6;
-}
-
-enum KeepRuleTag {
-  PACKAGE_WIDE = 0;
-}
-
-message KeepRadius {
-  // Which rules subsume this rule. Note: This information could in principle
-  // be computed offline using the kept_by info of Kept*Info.
-  // Ids into KeepAnnotationKeepRadius and KeepRuleKeepRadius.
-  repeated int32 subsumed_by = 1;
-  // The immediate keep radius of this rule.
-  // - Ids into KeptClassInfo.
-  repeated int32 class_keep_radius = 2;
-  // - Ids into KeptFieldInfo.
-  repeated int32 field_keep_radius = 3;
-  // - Ids into KeptMethodInfo.
-  repeated int32 method_keep_radius = 4;
-}
-
-// The ids of GlobalKeepRuleKeepRadius and KeepRuleKeepRadius are
-// non-overlapping by design, so that a single int32 id can be used to
-// unambiguously reference a GlobalKeepRuleKeepRadius or KeepRuleKeepRadius.
-message GlobalKeepRuleKeepRadius {
-  int32 id = 1;
-  // Textual representation of the keep rule.
-  string source = 2;
-  // Where this rule comes from.
-  TextFileOrigin origin = 3;
-}
-
-// Information about the constraints of a single keep annotation or rule,
-// i.e., what is prohibited by it.
-//
-// This is encoded as a message to support keep constraints that cannot be
-// encoded as a bit in the future.
-message KeepConstraints {
-  int32 id = 1;
-  repeated KeepConstraint constraints = 2;
-}
-
-enum KeepConstraint {
-  DONT_OBFUSCATE = 0;
-  DONT_OPTIMIZE = 1;
-  DONT_SHRINK = 2;
-}
-
-// Information about a class in the app/library and which keep rules that
-// keep it.
-message KeptClassInfo {
-  int32 id = 1;
-  // Id into TypeReference.
-  int32 class_reference_id = 2;
-  // Id into FileOrigin or ClassFileInJarOrigin.
-  int32 file_origin_id = 3;
-  // Ids into KeepRuleKeepRadius, telling which rules keep this class.
-  // Allows reasoning about properties such as:
-  // - Which keep rules are fully subsumed by other keep rules?
-  // - Which keep rules keep the most classes/fields/methods
-  //   not kept by rules?
-  repeated int32 kept_by = 4;
-}
-
-message KeptFieldInfo {
-  int32 id = 1;
-  // Id into FieldReference.
-  int32 field_reference_id = 2;
-  // Id into FileOrigin or ClassFileInJarOrigin.
-  int32 file_origin_id = 3;
-  // Ids into KeepRuleKeepRadius, telling which rules keep this field.
-  repeated int32 kept_by = 4;
-}
-
-message KeptMethodInfo {
-  int32 id = 1;
-  // Id into MethodReference.
-  int32 method_reference_id = 2;
-  // Id into FileOrigin or ClassFileInJarOrigin.
-  int32 file_origin_id = 3;
-  // Ids into KeepRuleKeepRadius, telling which rules keep this method.
-  repeated int32 kept_by = 4;
-}
-
-// References:
-
-message FieldReference {
-  int32 id = 1;
-  // The class on which the field is declared.
-  // Id into TypeReference.
-  int32 class_reference_id = 2;
-  // The type of the field.
-  // Id into type reference.
-  int32 type_reference_id = 3;
-  // The name of the field.
-  string name = 4;
-}
-
-message MethodReference {
-  int32 id = 1;
-  // The class on which the method is declared.
-  // Id into TypeReference.
-  int32 class_reference_id = 2;
-  // The proto (return type, parameter types) of the method.
-  // Id into ProtoReference.
-  int32 proto_reference_id = 3;
-  // The name of the method.
-  string name = 4;
-}
-
-message ProtoReference {
-  int32 id = 1;
-  // Id into TypeReferenceList.
-  int32 parameters_id = 2;
-  // Id into TypeReference.
-  int32 return_type_id = 3;
-}
-
-message TypeReference {
-  int32 id = 1;
-  // The descriptor, e.g.,
-  // - Z
-  // - Ljava/lang/Object;
-  // - [[Ljava/lang/Object;
-  string java_descriptor = 2;
-}
-
-message TypeReferenceList {
-  int32 id = 1;
-  repeated int32 type_reference_ids = 2;
-}
-
-// Origins:
-
-message FileOrigin {
-  int32 id = 1;
-  string filename = 2;
-  MavenCoordinate maven_coordinate = 3;
-  bool provided_by_build_system = 4;
-}
-
-// The ids of ClassFileInJarOrigin and FileOrigin are non-overlapping
-// by design, so that a single int32 id can be used to
-// unambiguously reference a ClassFileInJarOrigin or FileOrigin.
-message ClassFileInJarOrigin {
-  int32 id = 1;
-  int32 file_origin_id = 2;
-  string entry = 3;
-}
-
-// Intentionally doesn't declare an id since each keep rule has its own
-// TextFileOrigin, i.e., there is no sharing of TextFileOrigin.
-message TextFileOrigin {
-  // Id into FileOrigin
-  int32 file_origin_id = 1;
-  int32 line_number = 2;
-  int32 column_number = 3;
-}
-
-message MavenCoordinate {
-  int32 id = 1;
-  string group_id = 2;
-  string artifact_id = 3;
-  string version = 4;
-}
-
-message BuildInfo {
-  int32 class_count = 1;
-  int32 field_count = 2;
-  int32 method_count = 3;
-  int32 live_class_count = 4;
-  int32 live_field_count = 5;
-  int32 live_method_count = 6;
-}
-
-// Container.
-
-message KeepRadiusContainer {
-  // Origins.
-  repeated FileOrigin file_origin_table = 1;
-  repeated ClassFileInJarOrigin class_file_in_jar_origin_table = 2;
-  repeated MavenCoordinate maven_coordinate_table = 3;
-
-  // References.
-  repeated FieldReference field_reference_table = 4;
-  repeated MethodReference method_reference_table = 5;
-  repeated ProtoReference proto_reference_table = 6;
-  repeated TypeReference type_reference_table = 7;
-  repeated TypeReferenceList type_reference_list_table = 8;
-
-  // Kept items.
-  repeated KeptClassInfo kept_class_info_table = 9;
-  repeated KeptFieldInfo kept_field_info_table = 10;
-  repeated KeptMethodInfo kept_method_info_table = 11;
-
-  // Keep specifications.
-  repeated KeepConstraints keep_constraints_table = 12;
-  repeated KeepRuleKeepRadius keep_rule_keep_radius_table = 13;
-  repeated GlobalKeepRuleKeepRadius global_keep_rule_keep_radius_table = 14;
-
-  // Build info.
-  BuildInfo build_info = 15;
-}
-</script>
-    <script id="keepradius-data" type="application/octet-stream">CvABEq0BL1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy9kZWNkODQxN2EzYjVkMjQ4ZWIwMDZlNGQwYTFlOTJiNC90cmFuc2Zvcm1lZC9zaHJpbmstcnVsZXMvbGliL01FVEEtSU5GL2NvbS5hbmRyb2lkLnRvb2xzL3I4L2tvdGxpbngtc2VyaWFsaXphdGlvbi1yOC5wcm8aPhIVb3JnLmpldGJyYWlucy5rb3RsaW54Gh5rb3RsaW54LXNlcmlhbGl6YXRpb24tY29yZS1qdm0iBTEuNy4zCvYBCAESsQEvVXNlcnMvYmhhcmF0aHZpc2hhbC8uZ3JhZGxlL2NhY2hlcy85LjYuMC90cmFuc2Zvcm1zL2RlY2Q4NDE3YTNiNWQyNDhlYjAwNmU0ZDBhMWU5MmI0L3RyYW5zZm9ybWVkL3Nocmluay1ydWxlcy9saWIvTUVUQS1JTkYvY29tLmFuZHJvaWQudG9vbHMvcjgva290bGlueC1zZXJpYWxpemF0aW9uLWNvbW1vbi5wcm8aPhIVb3JnLmpldGJyYWlucy5rb3RsaW54Gh5rb3RsaW54LXNlcmlhbGl6YXRpb24tY29yZS1qdm0iBTEuNy4zCrMBCAISfi9Vc2Vycy9iaGFyYXRodmlzaGFsLy5ncmFkbGUvY2FjaGVzLzkuNi4wL3RyYW5zZm9ybXMvMzAxNmI2NTkzOTM1ZTE5M2IzOThjMDk3NjAwMzI4OWEvdHJhbnNmb3JtZWQvbWF0ZXJpYWwtMS4xNC4wL3Byb2d1YXJkLnR4dBovEhtjb20uZ29vZ2xlLmFuZHJvaWQubWF0ZXJpYWwaCG1hdGVyaWFsIgYxLjE0LjAKpwEIAxJ9L1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy8wZTdmNmRkMjYxMDYyZDAzOTFhNTEwMjMzYWM0ZTIxZC90cmFuc2Zvcm1lZC9mcmFnbWVudC0xLjYuMS9wcm9ndWFyZC50eHQaJBIRYW5kcm9pZHguZnJhZ21lbnQaCGZyYWdtZW50IgUxLjYuMQqrAQgEEoQBL1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy9hMTI1ZmUyY2UyOWQ3NTMwMzIzYmVmY2U5MThhMTg3YS90cmFuc2Zvcm1lZC9qZXRpZmllZC13aW5kb3ctMS41LjAvcHJvZ3VhcmQudHh0GiASD2FuZHJvaWR4LndpbmRvdxoGd2luZG93IgUxLjUuMArJAQgFEooBL1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy8xODIzZWQwNjk4OGI2OWRiNGM0Nzc1MWExNjUzOWFhNS90cmFuc2Zvcm1lZC9qZXRpZmllZC1zYXZlZHN0YXRlLWNvbXBvc2UvcHJvZ3VhcmQudHh0GjgSE2FuZHJvaWR4LnNhdmVkc3RhdGUaGnNhdmVkc3RhdGUtY29tcG9zZS1hbmRyb2lkIgUxLjQuMAqsAQgGEqcBL1VzZXJzL2JoYXJhdGh2aXNoYWwvRG9jdW1lbnRzL0dpdEh1Yi9UZXh0RmlsZVZpZXdlci1mb3ItQW5kcm9pZC90ZXh0dmlld2VybW9kdWxlL2J1aWxkL2ludGVybWVkaWF0ZXMvZGVmYXVsdF9wcm9ndWFyZF9maWxlcy9nbG9iYWwvcHJvZ3VhcmQtYW5kcm9pZC1vcHRpbWl6ZS50eHQtOS40LjEK2wEIBxLWAS9Vc2Vycy9iaGFyYXRodmlzaGFsL0RvY3VtZW50cy9HaXRIdWIvVGV4dEZpbGVWaWV3ZXItZm9yLUFuZHJvaWQvdGV4dHZpZXdlcm1vZHVsZS9idWlsZC9pbnRlcm1lZGlhdGVzL2J1aWx0X2luX2tvdGxpbmMvcmVsZWFzZS9jb21waWxlUmVsZWFzZUtvdGxpbi9jbGFzc2VzL2NvbS9iaGFyYXRodmlzaGFsL3RleHRmaWxldmlld2VyL0NvbnN0YW50cy9Db25zdGFudHMuY2xhc3MK5gEICBLhAS9Vc2Vycy9iaGFyYXRodmlzaGFsL0RvY3VtZW50cy9HaXRIdWIvVGV4dEZpbGVWaWV3ZXItZm9yLUFuZHJvaWQvdGV4dHZpZXdlcm1vZHVsZS9idWlsZC9pbnRlcm1lZGlhdGVzL2J1aWx0X2luX2tvdGxpbmMvcmVsZWFzZS9jb21waWxlUmVsZWFzZUtvdGxpbi9jbGFzc2VzL2NvbS9iaGFyYXRodmlzaGFsL3RleHRmaWxldmlld2VyL01haW5Db21wb25lbnQvVGV4dFJlYWRlck1vZHVsZS5jbGFzcwrUAQgJEpUBL1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy8zNzRjMjE0YWZkYjQ1NjBmMDg3ZWVjMzcxMzllNzg5Yy90cmFuc2Zvcm1lZC9qZXRpZmllZC1wbGF5LXNlcnZpY2VzLWJhc2VtZW50LTE4LjkuMC9wcm9ndWFyZC50eHQaOBIWY29tLmdvb2dsZS5hbmRyb2lkLmdtcxoWcGxheS1zZXJ2aWNlcy1iYXNlbWVudCIGMTguOS4wCtEBCAoSnQEvVXNlcnMvYmhhcmF0aHZpc2hhbC8uZ3JhZGxlL2NhY2hlcy85LjYuMC90cmFuc2Zvcm1zLzRhMjQzYTQ3NzcwMmZkZGM2MWZjNTVhMWVkNTY5NWNlL3RyYW5zZm9ybWVkL3Nocmluay1ydWxlcy9saWIvTUVUQS1JTkYvcHJvZ3VhcmQvYW5kcm9pZHgtYW5ub3RhdGlvbnMucHJvGi0SE2FuZHJvaWR4LmFubm90YXRpb24aDmFubm90YXRpb24tanZtIgYxLjEwLjAKvgEICxKNAS9Vc2Vycy9iaGFyYXRodmlzaGFsLy5ncmFkbGUvY2FjaGVzLzkuNi4wL3RyYW5zZm9ybXMvMzZiZDNmMDM2M2E1MDZjOTU0ZmQ0NzRkMTBiMTY1YTkvdHJhbnNmb3JtZWQvamV0aWZpZWQtc3RhcnR1cC1ydW50aW1lLTEuMS4xL3Byb2d1YXJkLnR4dBoqEhBhbmRyb2lkeC5zdGFydHVwGg9zdGFydHVwLXJ1bnRpbWUiBTEuMS4xCrMBCAwSgwEvVXNlcnMvYmhhcmF0aHZpc2hhbC8uZ3JhZGxlL2NhY2hlcy85LjYuMC90cmFuc2Zvcm1zL2IyMTQ0OWU1MTNhZjZmYjlmZTU5ZDA0NmM4MDUzY2UwL3RyYW5zZm9ybWVkL2pldGlmaWVkLWdsaWRlLTUuMC45L3Byb2d1YXJkLnR4dBopEhljb20uZ2l0aHViLmJ1bXB0ZWNoLmdsaWRlGgVnbGlkZSIFNS4wLjkKxwEIDRKJAS9Vc2Vycy9iaGFyYXRodmlzaGFsLy5ncmFkbGUvY2FjaGVzLzkuNi4wL3RyYW5zZm9ybXMvZDc5NmZiNDhhZjZmY2FlY2QwMTljMWE3NjBkMmQ1ZmQvdHJhbnNmb3JtZWQvamV0aWZpZWQtbGlmZWN5Y2xlLXJ1bnRpbWUvcHJvZ3VhcmQudHh0GjcSEmFuZHJvaWR4LmxpZmVjeWNsZRoZbGlmZWN5Y2xlLXJ1bnRpbWUtYW5kcm9pZCIGMi4xMS4wCskBCA4SiAEvVXNlcnMvYmhhcmF0aHZpc2hhbC8uZ3JhZGxlL2NhY2hlcy85LjYuMC90cmFuc2Zvcm1zL2MxMzI1NDllN2YzMWU2OGQ3MjlhMTg2ZTcwY2RlNTM0L3RyYW5zZm9ybWVkL3ZlcnNpb25lZHBhcmNlbGFibGUtMS4xLjEvcHJvZ3VhcmQudHh0GjoSHGFuZHJvaWR4LnZlcnNpb25lZHBhcmNlbGFibGUaE3ZlcnNpb25lZHBhcmNlbGFibGUiBTEuMS4xCssBCA8SkgEvVXNlcnMvYmhhcmF0aHZpc2hhbC8uZ3JhZGxlL2NhY2hlcy85LjYuMC90cmFuc2Zvcm1zLzdmNDhkYTc2NmM4MzczOGEwNDM2NGExYTQ0YmQ5MzY5L3RyYW5zZm9ybWVkL2pldGlmaWVkLWZpcmViYXNlLWNvbXBvbmVudHMtMTguMC4wL3Byb2d1YXJkLnR4dBoyEhNjb20uZ29vZ2xlLmZpcmViYXNlGhNmaXJlYmFzZS1jb21wb25lbnRzIgYxOC4wLjAKoQEIEBKcAS9Vc2Vycy9iaGFyYXRodmlzaGFsL0RvY3VtZW50cy9HaXRIdWIvVGV4dEZpbGVWaWV3ZXItZm9yLUFuZHJvaWQvdGV4dHZpZXdlcm1vZHVsZS9idWlsZC9pbnRlcm1lZGlhdGVzL2NvbXBpbGVfcl9jbGFzc19qYXIvcmVsZWFzZS9nZW5lcmF0ZVJlbGVhc2VSRmlsZS9SLmphcgoNCBESCTx1bmtub3duPgq4AQgSErMBL1VzZXJzL2JoYXJhdGh2aXNoYWwvRG9jdW1lbnRzL0dpdEh1Yi9UZXh0RmlsZVZpZXdlci1mb3ItQW5kcm9pZC90ZXh0dmlld2VybW9kdWxlL2J1aWxkL2ludGVybWVkaWF0ZXMvYWFwdF9wcm9ndWFyZF9maWxlL3JlbGVhc2UvZ2VuZXJhdGVSZWxlYXNlTGlicmFyeVByb2d1YXJkUnVsZXMvYWFwdF9ydWxlcy50eHQK4gEIExLdAS9Vc2Vycy9iaGFyYXRodmlzaGFsL0RvY3VtZW50cy9HaXRIdWIvVGV4dEZpbGVWaWV3ZXItZm9yLUFuZHJvaWQvdGV4dHZpZXdlcm1vZHVsZS9idWlsZC9pbnRlcm1lZGlhdGVzL2phdmFjL3JlbGVhc2UvY29tcGlsZVJlbGVhc2VKYXZhV2l0aEphdmFjL2NsYXNzZXMvY29tL2JoYXJhdGh2aXNoYWwvdGV4dGZpbGV2aWV3ZXIvQWN0aXZpdGllcy9FeGFtcGxlQWN0aXZpdHlKYXZhLmNsYXNzCu8BCBQS6gEvVXNlcnMvYmhhcmF0aHZpc2hhbC9Eb2N1bWVudHMvR2l0SHViL1RleHRGaWxlVmlld2VyLWZvci1BbmRyb2lkL3RleHR2aWV3ZXJtb2R1bGUvYnVpbGQvaW50ZXJtZWRpYXRlcy9idWlsdF9pbl9rb3RsaW5jL3JlbGVhc2UvY29tcGlsZVJlbGVhc2VLb3RsaW4vY2xhc3Nlcy9jb20vYmhhcmF0aHZpc2hhbC90ZXh0ZmlsZXZpZXdlci9BY3Rpdml0aWVzL0V4YW1wbGVBY3Rpdml0eUtvdGxpbkNvbXBvc2UuY2xhc3MK5wEIFRLiAS9Vc2Vycy9iaGFyYXRodmlzaGFsL0RvY3VtZW50cy9HaXRIdWIvVGV4dEZpbGVWaWV3ZXItZm9yLUFuZHJvaWQvdGV4dHZpZXdlcm1vZHVsZS9idWlsZC9pbnRlcm1lZGlhdGVzL2J1aWx0X2luX2tvdGxpbmMvcmVsZWFzZS9jb21waWxlUmVsZWFzZUtvdGxpbi9jbGFzc2VzL2NvbS9iaGFyYXRodmlzaGFsL3RleHRmaWxldmlld2VyL0FjdGl2aXRpZXMvVGV4dFZpZXdNYWluQWN0aXZpdHkuY2xhc3MKtAEIFhKBAS9Vc2Vycy9iaGFyYXRodmlzaGFsLy5ncmFkbGUvY2FjaGVzLzkuNi4wL3RyYW5zZm9ybXMvZDE1MGEyMDc1NjRhODEwYmU3ZWU3ZWMyYTc1OTI3NDAvdHJhbnNmb3JtZWQvcmVjeWNsZXJ2aWV3LTEuMy4xL3Byb2d1YXJkLnR4dBosEhVhbmRyb2lkeC5yZWN5Y2xlcnZpZXcaDHJlY3ljbGVydmlldyIFMS4zLjEKqQEIFxJ6L1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy9mMjJjN2JjZmE0ODFmNTIwY2NkYjRlMjU3YjMyODMwNi90cmFuc2Zvcm1lZC9qZXRpZmllZC11aS9wcm9ndWFyZC50eHQaKRITYW5kcm9pZHguY29tcG9zZS51aRoKdWktYW5kcm9pZCIGMS4xMi4xCrsBCBgSiwEvVXNlcnMvYmhhcmF0aHZpc2hhbC8uZ3JhZGxlL2NhY2hlcy85LjYuMC90cmFuc2Zvcm1zL2U3ZDIzZTJhMmNlNGVmODk2YTU4MmI3ZjM1MzhjYTg2L3RyYW5zZm9ybWVkL2pldGlmaWVkLWdyYXBoaWNzLXBhdGgtMS4wLjEvcHJvZ3VhcmQudHh0GikSEWFuZHJvaWR4LmdyYXBoaWNzGg1ncmFwaGljcy1wYXRoIgUxLjAuMQqqAQgZEn4vVXNlcnMvYmhhcmF0aHZpc2hhbC8uZ3JhZGxlL2NhY2hlcy85LjYuMC90cmFuc2Zvcm1zLzQ2MjY0NDg3N2Y0ZWViZTc2NWYxNTZjYzcyMzU1Yzc5L3RyYW5zZm9ybWVkL2FwcGNvbXBhdC0xLjguMC9wcm9ndWFyZC50eHQaJhISYW5kcm9pZHguYXBwY29tcGF0GglhcHBjb21wYXQiBTEuOC4wCp0BCBoSei9Vc2Vycy9iaGFyYXRodmlzaGFsLy5ncmFkbGUvY2FjaGVzLzkuNi4wL3RyYW5zZm9ybXMvOGQyZTM3ZTJhYzAwZTBiYzgxZmE4MTA4ODc4NGVmM2UvdHJhbnNmb3JtZWQvY29yZS0xLjE5LjAvcHJvZ3VhcmQudHh0Gh0SDWFuZHJvaWR4LmNvcmUaBGNvcmUiBjEuMTkuMArGAQgbEpABL1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy9hYjE2MzE0Y2U2NjAzZDk3NTY1NmRkY2M4ODM0ZjFiZi90cmFuc2Zvcm1lZC9qZXRpZmllZC1saWZlY3ljbGUtcHJvY2Vzcy0yLjExLjAvcHJvZ3VhcmQudHh0Gi8SEmFuZHJvaWR4LmxpZmVjeWNsZRoRbGlmZWN5Y2xlLXByb2Nlc3MiBjIuMTEuMAraAQgcEpgBL1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy81ODEzODA2YmJlNzE1NmQ2YjI5ODZiODI4OTVkYjY3ZS90cmFuc2Zvcm1lZC9qZXRpZmllZC1wbGF5LXNlcnZpY2VzLW1lYXN1cmVtZW50LTIzLjIuMC9wcm9ndWFyZC50eHQaOxIWY29tLmdvb2dsZS5hbmRyb2lkLmdtcxoZcGxheS1zZXJ2aWNlcy1tZWFzdXJlbWVudCIGMjMuMi4wCrwBCB0SgwEvVXNlcnMvYmhhcmF0aHZpc2hhbC8uZ3JhZGxlL2NhY2hlcy85LjYuMC90cmFuc2Zvcm1zLzEyYzRjNDQyMTk4ZTEwYmI5NzA5ZTYyN2UzNzM4NmNjL3RyYW5zZm9ybWVkL2pldGlmaWVkLXVpLWdyYXBoaWNzL3Byb2d1YXJkLnR4dBoyEhNhbmRyb2lkeC5jb21wb3NlLnVpGhN1aS1ncmFwaGljcy1hbmRyb2lkIgYxLjEyLjEKrQEIHhJ/L1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy82YzkxMGNlZGQ4ZjIxMjAwMDYyNWY1MzRlYzk1ZTg1ZC90cmFuc2Zvcm1lZC90cmFuc2l0aW9uLTEuNS4wL3Byb2d1YXJkLnR4dBooEhNhbmRyb2lkeC50cmFuc2l0aW9uGgp0cmFuc2l0aW9uIgUxLjUuMArMAQgfEowBL1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy83MGZmNTZjZWY1Y2EwZGU2YjgxYTc0NDQ4NWY0MjA2OC90cmFuc2Zvcm1lZC92ZWN0b3JkcmF3YWJsZS1hbmltYXRlZC0xLjEuMC9wcm9ndWFyZC50eHQaORIXYW5kcm9pZHgudmVjdG9yZHJhd2FibGUaF3ZlY3RvcmRyYXdhYmxlLWFuaW1hdGVkIgUxLjEuMArMAQggEpEBL1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy84YTExZThhZmUxZGQzMThlNjA1Yjg1NDMyNTM3NzZjNS90cmFuc2Zvcm1lZC9qZXRpZmllZC1wbGF5LXNlcnZpY2VzLWJhc2UtMTguNS4wL3Byb2d1YXJkLnR4dBo0EhZjb20uZ29vZ2xlLmFuZHJvaWQuZ21zGhJwbGF5LXNlcnZpY2VzLWJhc2UiBjE4LjUuMAriAQghEp8BL1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy8wNWFmODg5ZjAzMGY1ZjM0MmU5OWRhZDdlNjg1YjBmYy90cmFuc2Zvcm1lZC9zaHJpbmstcnVsZXMvbGliL01FVEEtSU5GL2NvbS5hbmRyb2lkLnRvb2xzL3I4L2Nvcm91dGluZXMucHJvGjwSFW9yZy5qZXRicmFpbnMua290bGlueBoba290bGlueC1jb3JvdXRpbmVzLWNvcmUtanZtIgYxLjExLjAKywEIIhKLAS9Vc2Vycy9iaGFyYXRodmlzaGFsLy5ncmFkbGUvY2FjaGVzLzkuNi4wL3RyYW5zZm9ybXMvMGNjYThmYzE3NDEzZjJiMDQ0NWNmOWI2NWZlNTZkNjcvdHJhbnNmb3JtZWQvamV0aWZpZWQtbGlmZWN5Y2xlLXZpZXdtb2RlbC9wcm9ndWFyZC50eHQaORISYW5kcm9pZHgubGlmZWN5Y2xlGhtsaWZlY3ljbGUtdmlld21vZGVsLWFuZHJvaWQiBjIuMTEuMArhAQgjEpYBL1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy8wMjQxYTkzM2JkOTNiNGU3NDk4NzBjNjY5MGQ4MmE5NC90cmFuc2Zvcm1lZC9qZXRpZmllZC1saWZlY3ljbGUtdmlld21vZGVsLXNhdmVkc3RhdGUvcHJvZ3VhcmQudHh0GkQSEmFuZHJvaWR4LmxpZmVjeWNsZRombGlmZWN5Y2xlLXZpZXdtb2RlbC1zYXZlZHN0YXRlLWFuZHJvaWQiBjIuMTEuMAq5AQgkEoIBL1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy80YTg4ZTY2MmJlZWQzYjJmMDk1YzE2Y2FhYmE4MzgzMS90cmFuc2Zvcm1lZC9qZXRpZmllZC1zYXZlZHN0YXRlL3Byb2d1YXJkLnR4dBowEhNhbmRyb2lkeC5zYXZlZHN0YXRlGhJzYXZlZHN0YXRlLWFuZHJvaWQiBTEuNC4wCsIBCCUSggEvVXNlcnMvYmhhcmF0aHZpc2hhbC8uZ3JhZGxlL2NhY2hlcy85LjYuMC90cmFuc2Zvcm1zLzViY2RjZTNmZTY0OThiM2Q1YzNjMTg3NGI2ZmE4ZDA4L3RyYW5zZm9ybWVkL2pldGlmaWVkLWZvdW5kYXRpb24vcHJvZ3VhcmQudHh0GjkSG2FuZHJvaWR4LmNvbXBvc2UuZm91bmRhdGlvbhoSZm91bmRhdGlvbi1hbmRyb2lkIgYxLjEyLjEK0AEIJhKJAS9Vc2Vycy9iaGFyYXRodmlzaGFsLy5ncmFkbGUvY2FjaGVzLzkuNi4wL3RyYW5zZm9ybXMvZTJiY2FmYTM2ZDM4MGJkODY3YmE3OWNiZDgzMzVjZmMvdHJhbnNmb3JtZWQvamV0aWZpZWQtZm91bmRhdGlvbi1sYXlvdXQvcHJvZ3VhcmQudHh0GkASG2FuZHJvaWR4LmNvbXBvc2UuZm91bmRhdGlvbhoZZm91bmRhdGlvbi1sYXlvdXQtYW5kcm9pZCIGMS4xMi4xCrgBCCcSfy9Vc2Vycy9iaGFyYXRodmlzaGFsLy5ncmFkbGUvY2FjaGVzLzkuNi4wL3RyYW5zZm9ybXMvZmVmZjUxMzcyYmIxNTMzNmQxMjdjMWE5ZTE3MDQwNzcvdHJhbnNmb3JtZWQvamV0aWZpZWQtcnVudGltZS9wcm9ndWFyZC50eHQaMxIYYW5kcm9pZHguY29tcG9zZS5ydW50aW1lGg9ydW50aW1lLWFuZHJvaWQiBjEuMTIuMQq9AQgoEpABL1VzZXJzL2JoYXJhdGh2aXNoYWwvLmdyYWRsZS9jYWNoZXMvOS42LjAvdHJhbnNmb3Jtcy9hOGJlMWM3Yjg2MjViNzdkOTZjNzM2ODBmNmM5ODRlZi90cmFuc2Zvcm1lZC9zaHJpbmstcnVsZXMvbGliL01FVEEtSU5GL3Byb2d1YXJkL29raHR0cDMucHJvGiYSFGNvbS5zcXVhcmV1cC5va2h0dHAzGgZva2h0dHAiBjQuMTIuMCILGAMiByRzdGFibGUiIAgBGAQiGkZJTEVfUEFUSF9GSUxFX0ZST01fQlVORExFIhgIAhgEIhJGSUxFX1BBVEhfVFlQRV9VUkkiHwgDGAQiGUZJTEVfUEFUSF9VUklfRlJPTV9CVU5ETEUiIggEGAQiHEZJTEVfU0hPVUxEX1NIT1dfTElORV9MRU5HVEgiIggFGAQiHEZJTEVfU0hPVUxEX1NIT1dfTElORV9OVU1CRVIiDAgGIghJTlNUQU5DRSIeCAcYBCIYU0FWRURfSU5TVEFOQ0VfRklMRV9OQU1FIicICBgEIiFTQVZFRF9JTlNUQU5DRV9GSUxFX1BBVEhfTE9DQVRJT04iJggJGAQiIFNBVkVEX0lOU1RBTkNFX0ZJTEVfVVJJX0xPQ0FUSU9OIiYIChgEIiBTQVZFRF9JTlNUQU5DRV9TQ1JPTExfUkNfU0VUVElORyItCAsYBCInU0FWRURfSU5TVEFOQ0VfU0hPV19MSU5FX0xFTkdUSF9TRVRUSU5HIi0IDBgEIidTQVZFRF9JTlNUQU5DRV9TSE9XX0xJTkVfTlVNQkVSX1NFVFRJTkciJAgNGAQiHlNIT1VMRF9PUEVOX1RFWFRfRklMRV9TRUxFQ1RPUiISCA4YBCIMU1RSSU5HX0VNUFRZIhMIDxgEIg1TWU1CT0xfSFlQSEVOIg8IEBABGAMiByRzdGFibGUiEAgREAEYBCIIZmlsZVBhdGgiDwgSEAEYBSIHZmlsZVVyaSIYCBMQARgGIhBpc0RldmljZVdlYXJhYmxlIhEIFBABGAYiCWlzRmlsZVVyaSIQCBUQARgHIghtQ29udGV4dCIjCBYQARgGIhtzaG91bGRPcGVuRmlsZUNob29zZXJJbnRlbnQiHAgXEAEYBiIUc2hvdWxkU2hvd0xpbmVMZW5ndGgiHAgYEAEYBiIUc2hvdWxkU2hvd0xpbmVOdW1iZXIiDQgZEAkYAyIFYmxhY2siEggaEAkYAyIKcHVycGxlXzIwMCISCBsQCRgDIgpwdXJwbGVfNTAwIhIIHBAJGAMiCnB1cnBsZV83MDAiEAgdEAkYAyIIdGVhbF8yMDAiEAgeEAkYAyIIdGVhbF83MDAiDQgfEAkYAyIFd2hpdGUiEgggEAoYAyIKZmFiX21hcmdpbiIeCCEQCxgDIhZpY19sYXVuY2hlcl9iYWNrZ3JvdW5kIh4IIhALGAMiFmljX2xhdW5jaGVyX2ZvcmVncm91bmQiEggjEAwYAyIKbWFpbmxheW91dCITCCQQDRgDIgtpY19sYXVuY2hlciIZCCUQDRgDIhFpY19sYXVuY2hlcl9yb3VuZCIQCCYQDhgDIghhcHBfbmFtZSIcCCcQDhgDIhRmaXJzdF9mcmFnbWVudF9sYWJlbCIMCCgQDhgDIgRuZXh0IhAIKRAOGAMiCHByZXZpb3VzIh0IKhAOGAMiFXNlY29uZF9mcmFnbWVudF9sYWJlbCIdCCsQDhgDIhV0aXRsZV9hY3Rpdml0eV9zYW1wbGUiJAgsEA8YAyIcQmFzZV9UaGVtZV9UZXh0Vmlld2VyQW5kcm9pZCIfCC0QDxgDIhdUaGVtZV9UZXh0Vmlld2VyQW5kcm9pZCItCC4QDxgDIiVUaGVtZV9UZXh0Vmlld2VyQW5kcm9pZF9BcHBCYXJPdmVybGF5IisILxAPGAMiI1RoZW1lX1RleHRWaWV3ZXJBbmRyb2lkX05vQWN0aW9uQmFyIiwIMBAPGAMiJFRoZW1lX1RleHRWaWV3ZXJBbmRyb2lkX1BvcHVwT3ZlcmxheSIUCDEQEBgDIgxiYWNrdXBfcnVsZXMiFQgyEBAYAyINcHJvdmlkZXJwYXRocyoIIgY8aW5pdD4qDAgBEAEiBjxpbml0PioWCAIQASIQbGF1bmNoVGV4dFZpZXdlciolCAMQASIfbGF1bmNoVGV4dFZpZXdlcldpdGhGaWxlQ2hvb3NlcioSCAQQARgBIgpzZXRDb250ZXh0KhsIBRABGAIiE3NldERldmljZWlzV2VhcmFibGUqEwgGEAEYAyILc2V0RmlsZVBhdGgqEggHEAEYBCIKc2V0RmlsZVVyaSojCAgQARgFIhtzaG91bGRPcGVuRmlsZUNob29zZXJJbnRlbnQqHAgJEAEYAiIUc2hvdWxkU2hvd0xpbmVMZW5ndGgqHAgKEAEYAiIUc2hvdWxkU2hvd0xpbmVOdW1iZXIqEwgLEAEYBSILdXNlRmlsZVBhdGgqEggMEAEYBSIKdXNlRmlsZVVyaSoMCA0QCCIGPGluaXQ+KgwIDhAJIgY8aW5pdD4qDAgPEAoiBjxpbml0PioMCBAQCyIGPGluaXQ+KgwIERAMIgY8aW5pdD4qDAgSEA0iBjxpbml0PioMCBMQDiIGPGluaXQ+KgwIFBAPIgY8aW5pdD4qDAgVEBAiBjxpbml0PioMCBYQESIGPGluaXQ+KgwIFxASIgY8aW5pdD4qDAgYEBMiBjxpbml0PjICGAIyBggBEAEYATIGCAIQAhgBMgYIAxADGAEyBggEEAQYATIECAUYATo4EjZMY29tL2JoYXJhdGh2aXNoYWwvdGV4dGZpbGV2aWV3ZXIvQ29uc3RhbnRzL0NvbnN0YW50czs6RQgBEkFMY29tL2JoYXJhdGh2aXNoYWwvdGV4dGZpbGV2aWV3ZXIvTWFpbkNvbXBvbmVudC9UZXh0UmVhZGVyTW9kdWxlOzoFCAISAVY6BQgDEgFJOhYIBBISTGphdmEvbGFuZy9TdHJpbmc7OhUIBRIRTGFuZHJvaWQvbmV0L1VyaTs6BQgGEgFaOh0IBxIZTGFuZHJvaWQvY29udGVudC9Db250ZXh0OzooCAgSJExjb20vYmhhcmF0aHZpc2hhbC90ZXh0ZmlsZXZpZXdlci9SOzouCAkSKkxjb20vYmhhcmF0aHZpc2hhbC90ZXh0ZmlsZXZpZXdlci9SJGNvbG9yOzouCAoSKkxjb20vYmhhcmF0aHZpc2hhbC90ZXh0ZmlsZXZpZXdlci9SJGRpbWVuOzoxCAsSLUxjb20vYmhhcmF0aHZpc2hhbC90ZXh0ZmlsZXZpZXdlci9SJGRyYXdhYmxlOzovCAwSK0xjb20vYmhhcmF0aHZpc2hhbC90ZXh0ZmlsZXZpZXdlci9SJGxheW91dDs6LwgNEitMY29tL2JoYXJhdGh2aXNoYWwvdGV4dGZpbGV2aWV3ZXIvUiRtaXBtYXA7Oi8IDhIrTGNvbS9iaGFyYXRodmlzaGFsL3RleHRmaWxldmlld2VyL1Ikc3RyaW5nOzouCA8SKkxjb20vYmhhcmF0aHZpc2hhbC90ZXh0ZmlsZXZpZXdlci9SJHN0eWxlOzosCBASKExjb20vYmhhcmF0aHZpc2hhbC90ZXh0ZmlsZXZpZXdlci9SJHhtbDs6RQgREkFMY29tL2JoYXJhdGh2aXNoYWwvdGV4dGZpbGV2aWV3ZXIvQWN0aXZpdGllcy9FeGFtcGxlQWN0aXZpdHlKYXZhOzpOCBISSkxjb20vYmhhcmF0aHZpc2hhbC90ZXh0ZmlsZXZpZXdlci9BY3Rpdml0aWVzL0V4YW1wbGVBY3Rpdml0eUtvdGxpbkNvbXBvc2U7OkYIExJCTGNvbS9iaGFyYXRodmlzaGFsL3RleHRmaWxldmlld2VyL0FjdGl2aXRpZXMvVGV4dFZpZXdNYWluQWN0aXZpdHk7QgBCBQgBEgEHQgUIAhIBBkIFCAMSAQRCBQgEEgEFSgYYByICCgtKCggBEAEYCCICCgtKCQgCEAgYECIBFkoJCAMQCRgQIgEXSgkIBBAKGBAiARdKCQgFEAsYECIBF0oJCAYQDBgQIgEXSgkIBxANGBAiARdKCQgIEA4YECIBF0oJCAkQDxgQIgEXSgkIChAQGBAiARdKCQgLEBEYEyIBGkoJCAwQEhgUIgEbSgkIDRATGBUiARxSBRgHIgELUgkIARABGAciAQtSCQgCEAIYByIBC1IJCAMQAxgHIgELUgkIBBAEGAciAQtSCQgFEAUYByIBC1IJCAYQBhgHIgELUgkIBxAHGAciAQtSCQgIEAgYByIBC1IJCAkQCRgHIgELUgkIChAKGAciAQtSCQgLEAsYByIBC1IJCAwQDBgHIgELUgkIDRANGAciAQtSCQgOEA4YByIBC1IJCA8QDxgHIgELUgkIEBAQGAgiAQtSCQgREBEYCCIBC1IJCBIQEhgIIgELUgkIExATGAgiAQtSCQgUEBQYCCIBC1IJCBUQFRgIIgELUgkIFhAWGAgiAQtSCQgXEBcYCCIBC1IJCBgQGBgIIgELUgkIGRAZGBAiARdSCQgaEBoYECIBF1IJCBsQGxgQIgEXUgkIHBAcGBAiARdSCQgdEB0YECIBF1IJCB4QHhgQIgEXUgkIHxAfGBAiARdSCQggECAYECIBF1IJCCEQIRgQIgEXUgkIIhAiGBAiARdSCQgjECMYECIBF1IJCCQQJBgQIgEXUgkIJRAlGBAiARdSCQgmECYYECIBF1IJCCcQJxgQIgEXUgkIKBAoGBAiARdSCQgpECkYECIBF1IJCCoQKhgQIgEXUgkIKxArGBAiARdSCQgsECwYECIBF1IJCC0QLRgQIgEXUgkILhAuGBAiARdSCQgvEC8YECIBF1IJCDAQMBgQIgEXUgkIMRAxGBAiARdSCQgyEDIYECIBF1oGGAciAgoLWgoIARABGAgiAgoLWgkIAhACGAgiAQtaCQgDEAMYCCIBC1oJCAQQBBgIIgELWgkIBRAFGAgiAQtaCQgGEAYYCCIBC1oJCAcQBxgIIgELWgkICBAIGAgiAQtaCQgJEAkYCCIBC1oJCAoQChgIIgELWgkICxALGAgiAQtaCQgMEAwYCCIBC1oJCA0QDRgQIgEWWgkIDhAOGBAiARdaCQgPEA8YECIBF1oJCBAQEBgQIgEXWgkIERARGBAiARdaCQgSEBIYECIBF1oJCBMQExgQIgEXWgkIFBAUGBAiARdaCQgVEBUYECIBF1oJCBYQFhgTIgEaWgkIFxAXGBQiARtaCQgYEBgYFSIBHGIAYgcIARIDAAECYgYIAhICAQJiBQgDEgEBYgYIBBICAAFqmgESjwEtaWYgQGtvdGxpbnguc2VyaWFsaXphdGlvbi5TZXJpYWxpemFibGUgY2xhc3MgKioKIC1rZWVwLCBhbGxvd3Nocmlua2luZywgYWxsb3dvcHRpbWl6YXRpb24sIGFsbG93b2JmdXNjYXRpb24sIGFsbG93YWNjZXNzbW9kaWZpY2F0aW9uIGNsYXNzIDwxPiIEEAsYAioAaoQBCAESdC1pZiBAa290bGlueC5zZXJpYWxpemF0aW9uLlNlcmlhbGl6YWJsZSBjbGFzcyAqKgota2VlcGNsYXNzbWVtYmVycyBjbGFzcyA8MT4gewogICAgc3RhdGljIDwxPiRDb21wYW5pb24gQ29tcGFuaW9uOwp9GAEiBggBEAMYASoAatsBCAISygEtaWYgQGtvdGxpbnguc2VyaWFsaXphdGlvbi5TZXJpYWxpemFibGUgY2xhc3MgKiogewogICAgcHVibGljIHN0YXRpYyAqKiBJTlNUQU5DRTsKfQota2VlcGNsYXNzbWVtYmVycyBjbGFzcyA8MT4gewogICAgcHVibGljIHN0YXRpYyA8MT4gSU5TVEFOQ0U7CiAgICBrb3RsaW54LnNlcmlhbGl6YXRpb24uS1NlcmlhbGl6ZXIgc2VyaWFsaXplciguLi4pOwp9GAEiBggBEBEYASoAarMBCAMSogEtaWYgQGtvdGxpbnguc2VyaWFsaXphdGlvbi5TZXJpYWxpemFibGUgY2xhc3MgKiogewogICAgc3RhdGljICoqJCogKjsKfQota2VlcGNsYXNzbWVtYmVycyBjbGFzcyA8Mj4kPDM+IHsKICAgIGtvdGxpbnguc2VyaWFsaXphdGlvbi5LU2VyaWFsaXplciBzZXJpYWxpemVyKC4uLik7Cn0YASIGCAEQCRgBKgBqpgEIBBKVAS1pZiBjbGFzcyBhbmRyb2lkeC5hcHBjb21wYXQuYXBwLkFwcENvbXBhdFZpZXdJbmZsYXRlcgota2VlcCBjbGFzcyBjb20uZ29vZ2xlLmFuZHJvaWQubWF0ZXJpYWwudGhlbWUuTWF0ZXJpYWxDb21wb25lbnRzVmlld0luZmxhdGVyIHsKICAgIDxpbml0PigpOwp9GAEiBggCECoYASoAau8BCAUS3gEtaWYgY2xhc3MgYW5kcm9pZHguZnJhZ21lbnQuYXBwLkZyYWdtZW50VHJhbnNpdGlvbiB7CiAgIHByaXZhdGUgc3RhdGljIGFuZHJvaWR4LmZyYWdtZW50LmFwcC5GcmFnbWVudFRyYW5zaXRpb25JbXBsIHJlc29sdmVTdXBwb3J0SW1wbCgpOwp9Ci1rZWVwIGNsYXNzIGFuZHJvaWR4LnRyYW5zaXRpb24uRnJhZ21lbnRUcmFuc2l0aW9uU3VwcG9ydCB7CiAgICBwdWJsaWMgPGluaXQ+KCk7Cn0YASIGCAMQGBgBKgBqqwQIBhKaBC1pZiBjbGFzcyBhbmRyb2lkeC53aW5kb3cubGF5b3V0LmFkYXB0ZXIuc2lkZWNhci5TaWRlY2FyQ29tcGF0IHsKICBwdWJsaWMgKioqIHNldEV4dGVuc2lvbkNhbGxiYWNrKGFuZHJvaWR4LndpbmRvdy5sYXlvdXQuYWRhcHRlci5zaWRlY2FyLkV4dGVuc2lvbkludGVyZmFjZUNvbXBhdCRFeHRlbnNpb25DYWxsYmFja0ludGVyZmFjZSk7Cn0KLWtlZXAgY2xhc3MgYW5kcm9pZHgud2luZG93LmxheW91dC5hZGFwdGVyLnNpZGVjYXIuU2lkZWNhckNvbXBhdCRUcmFuc2xhdGluZ0NhbGxiYWNrLAogYW5kcm9pZHgud2luZG93LmxheW91dC5hZGFwdGVyLnNpZGVjYXIuRGlzdGluY3RFbGVtZW50U2lkZWNhckNhbGxiYWNrIHsKICBwdWJsaWMgKioqIG9uRGV2aWNlU3RhdGVDaGFuZ2VkKGFuZHJvaWR4LndpbmRvdy5zaWRlY2FyLlNpZGVjYXJEZXZpY2VTdGF0ZSk7CiAgcHVibGljICoqKiBvbldpbmRvd0xheW91dENoYW5nZWQoYW5kcm9pZC5vcy5JQmluZGVyLCBhbmRyb2lkeC53aW5kb3cuc2lkZWNhci5TaWRlY2FyV2luZG93TGF5b3V0SW5mbyk7Cn0YASIGCAQQEhgBKgBqngEIBxKNAS1pZiBwdWJsaWMgY2xhc3MgKiogZXh0ZW5kcyBhbmRyb2lkeC5mcmFnbWVudC5hcHAuRnJhZ21lbnQKLWtlZXBjbGFzc2Vzd2l0aG1lbWJlcnMsYWxsb3dvYmZ1c2NhdGlvbiBwdWJsaWMgY2xhc3MgPDE+IHsKICAgIHB1YmxpYyA8aW5pdD4oKTsKfRgCIgYIAxAQGAEqAGquAggIEp0CLWlmIHB1YmxpYyBjbGFzcyBhbmRyb2lkeC5jb21wb3NlLnVpLnBsYXRmb3JtLkFuZHJvaWRDb21wb3NpdGlvbkxvY2Fsc19hbmRyb2lkS3QgewogICAgcHVibGljIHN0YXRpYyAqKiogZ2V0TG9jYWxTYXZlZFN0YXRlUmVnaXN0cnlPd25lcigpOwp9Ci1rZWVwIHB1YmxpYyBjbGFzcyBhbmRyb2lkeC5jb21wb3NlLnVpLnBsYXRmb3JtLkFuZHJvaWRDb21wb3NpdGlvbkxvY2Fsc19hbmRyb2lkS3QgewogICAgcHVibGljIHN0YXRpYyAqKiogZ2V0TG9jYWxTYXZlZFN0YXRlUmVnaXN0cnlPd25lcigpOwp9GAEiBggFEA0YASoAakMICRIzLWtlZXAgQGFuZHJvaWQuc3VwcG9ydC5hbm5vdGF0aW9uLktlZXAgY2xhc3MgKiB7Kjt9GAEiBggGEEYYASoAakIIChInLWtlZXAgQGFuZHJvaWR4LmFubm90YXRpb24uS2VlcCBjbGFzcyAqGAEiBggJECsYASoLCgELEgIAASICAAFqaggLEiwta2VlcCBAYW5kcm9pZHguYW5ub3RhdGlvbi5LZWVwIGNsYXNzICogeyo7fRgBIgYIChACGAEqLhICAAEaGQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgiDQABAgMEBQYHCAkKCwxqfwgMEm8ta2VlcCBAY29tLmdvb2dsZS5hbmRyb2lkLmdtcy5jb21tb24udXRpbC5EeW5hbWl0ZUFwaSBwdWJsaWMgY2xhc3MgKiB7CiAgcHVibGljIDxmaWVsZHM+OwogIHB1YmxpYyA8bWV0aG9kcz47Cn0YASIGCAkQRhgBKgBqQAgNEjAta2VlcCBAaW50ZXJmYWNlIGFuZHJvaWQuc3VwcG9ydC5hbm5vdGF0aW9uLktlZXAYASIGCAkQKhgBKgBqOQgOEikta2VlcCBAaW50ZXJmYWNlIGFuZHJvaWR4LmFubm90YXRpb24uS2VlcBgBIgYICRA0GAEqAGpSCA8SQi1rZWVwIEBpbnRlcmZhY2UgY29tLmdvb2dsZS5hbmRyb2lkLmdtcy5jb21tb24uYW5ub3RhdGlvbi5LZWVwTmFtZRgBIgYICRA+GAEqAGpPCBASPy1rZWVwIEBpbnRlcmZhY2UgY29tLmdvb2dsZS5hbmRyb2lkLmdtcy5jb21tb24udXRpbC5EeW5hbWl0ZUFwaRgBIgYICRBFGAEqAGqxAQgREqABLWtlZXAgY2xhc3MgKiBleHRlbmRzIGFuZHJvaWR4LnN0YXJ0dXAuSW5pdGlhbGl6ZXIgewogICAgIyBLZWVwIHRoZSBwdWJsaWMgbm8tYXJndW1lbnQgY29uc3RydWN0b3Igd2hpbGUgYWxsb3dpbmcgb3RoZXIgbWV0aG9kcyB0byBiZSBvcHRpbWl6ZWQuCiAgICA8aW5pdD4oKTsKfRgBIgYICxAHGAEqAGpgCBISUC1rZWVwIGNsYXNzICogZXh0ZW5kcyBjb20uYnVtcHRlY2guZ2xpZGUubW9kdWxlLkFwcEdsaWRlTW9kdWxlIHsKIDxpbml0PiguLi4pOwp9GAEiBggMEAIYASoAamEIExJRLWtlZXAgY2xhc3MgKiBpbXBsZW1lbnRzIGFuZHJvaWR4LmxpZmVjeWNsZS5HZW5lcmF0ZWRBZGFwdGVyIHsKICAgIDxpbml0PiguLi4pOwp9GAEiBggNEAoYASoAalkIFBJJLWtlZXAgY2xhc3MgKiBpbXBsZW1lbnRzIGFuZHJvaWR4LnZlcnNpb25lZHBhcmNlbGFibGUuVmVyc2lvbmVkUGFyY2VsYWJsZRgBIgYIDhABGAEqAGpaCBUSSi1rZWVwIGNsYXNzICogaW1wbGVtZW50cyBjb20uZ29vZ2xlLmZpcmViYXNlLmNvbXBvbmVudHMuQ29tcG9uZW50UmVnaXN0cmFyGAEiBggPEAQYASoAaiYIFhIQLWtlZXAgY2xhc3MgKiouUhgBIgYIERABGAEqBhIBAiIBDWpXCBcSFy1rZWVwIGNsYXNzICoqLlIkKiB7Kjt9GAEiBggREAIYASowEggDBAUGBwgJChoaGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIiCA4PEBESExQVajsIGBIrLWtlZXAgY2xhc3MgYW5kcm9pZC5zdXBwb3J0LmFubm90YXRpb24uS2VlcBgBIgYIBhBEGAEqAGpPCBkSPy1rZWVwIGNsYXNzIGFuZHJvaWR4LmNvcmUuY29udGVudC5GaWxlUHJvdmlkZXIgeyA8aW5pdD4oLi4uKTsgfRgBIgYIEhACGAEqAGpyCBoSXC1rZWVwIGNsYXNzIGNvbS5iaGFyYXRodmlzaGFsLnRleHRmaWxldmlld2VyLkFjdGl2aXRpZXMuRXhhbXBsZUFjdGl2aXR5SmF2YSB7IDxpbml0PiguLi4pOyB9GAEiBggSEAMYASoGEgELIgEWansIGxJlLWtlZXAgY2xhc3MgY29tLmJoYXJhdGh2aXNoYWwudGV4dGZpbGV2aWV3ZXIuQWN0aXZpdGllcy5FeGFtcGxlQWN0aXZpdHlLb3RsaW5Db21wb3NlIHsgPGluaXQ+KC4uLik7IH0YASIGCBIQBBgBKgYSAQwiARdqcwgcEl0ta2VlcCBjbGFzcyBjb20uYmhhcmF0aHZpc2hhbC50ZXh0ZmlsZXZpZXdlci5BY3Rpdml0aWVzLlRleHRWaWV3TWFpbkFjdGl2aXR5IHsgPGluaXQ+KC4uLik7IH0YASIGCBIQBRgBKgYSAQ0iARhqdQgdEmUta2VlcCBjbGFzcyBjb20uYmhhcmF0aHZpc2hhbC50ZXh0ZmlsZXZpZXdlci5BY3Rpdml0aWVzLlRleHRWaWV3TWFpbkFjdGl2aXR5V2VhcmFibGUgeyA8aW5pdD4oLi4uKTsgfRgBIgYIEhAGGAEqAGp6CB4Sai1rZWVwIGNsYXNzIGNvbS5idW1wdGVjaC5nbGlkZS5sb2FkLmRhdGEuUGFyY2VsRmlsZURlc2NyaXB0b3JSZXdpbmRlciRJbnRlcm5hbFJld2luZGVyIHsKICAqKiogcmV3aW5kKCk7Cn0YASIGCAwQCRgBKgBqVggfEkYta2VlcCBjbGFzcyBjb20uZ29vZ2xlLmFuZHJvaWQuZ21zLmNvbW1vbi5pbnRlcm5hbC5SZWZsZWN0ZWRQYXJjZWxhYmxlGAEiBggJECMYASoAamEIIBJRLWtlZXAgY2xhc3MgY29tLmdvb2dsZS5hbmRyb2lkLm1hdGVyaWFsLmZvY3VzLkZvY3VzUmluZ0RyYXdhYmxlIHsKICAgIDxpbml0PigpOwp9GAEiBggCEC8YASoAak4IIRI7LWtlZXAgaW50ZXJmYWNlIGFuZHJvaWR4LndpbmRvdy5hcmVhLnJlZmxlY3Rpb25ndWFyZC4qIHsqO30YASIGCAQQGxgBKgAyAQBqYggiElIta2VlcCBpbnRlcmZhY2UgYW5kcm9pZHgud2luZG93LnJlZmxlY3Rpb24uQ29uc3VtZXIyIHsKICBwdWJsaWMgKioqIGFjY2VwdCgqKiopOwp9GAEiBggEECAYASoAamIIIxJSLWtlZXAgaW50ZXJmYWNlIGFuZHJvaWR4LndpbmRvdy5yZWZsZWN0aW9uLkpGdW5jdGlvbjIgewogIHB1YmxpYyAqKiogYXBwbHkoKioqKTsKfRgBIgYIBBAmGAEqAGphCCQSUS1rZWVwIGludGVyZmFjZSBhbmRyb2lkeC53aW5kb3cucmVmbGVjdGlvbi5QcmVkaWNhdGUyIHsKICBwdWJsaWMgKioqIHRlc3QoKioqKTsKfRgBIgYIBBAjGAEqAGrKAQglErkBLWtlZXAgcHVibGljIGNsYXNzICogZXh0ZW5kcyBhbmRyb2lkeC5jb29yZGluYXRvcmxheW91dC53aWRnZXQuQ29vcmRpbmF0b3JMYXlvdXQkQmVoYXZpb3IgewogICAgcHVibGljIDxpbml0PihhbmRyb2lkLmNvbnRlbnQuQ29udGV4dCwgYW5kcm9pZC51dGlsLkF0dHJpYnV0ZVNldCk7CiAgICBwdWJsaWMgPGluaXQ+KCk7Cn0YASIGCAIQEBgBKgBqzwEIJhK+AS1rZWVwIHB1YmxpYyBjbGFzcyAqIGV4dGVuZHMgYW5kcm9pZHgucmVjeWNsZXJ2aWV3LndpZGdldC5SZWN5Y2xlclZpZXckTGF5b3V0TWFuYWdlciB7CiAgICBwdWJsaWMgPGluaXQ+KGFuZHJvaWQuY29udGVudC5Db250ZXh0LCBhbmRyb2lkLnV0aWwuQXR0cmlidXRlU2V0LCBpbnQsIGludCk7CiAgICBwdWJsaWMgPGluaXQ+KCk7Cn0YASIGCBYQERgBKgBqVQgnEkUta2VlcCBwdWJsaWMgY2xhc3MgKiBpbXBsZW1lbnRzIGNvbS5idW1wdGVjaC5nbGlkZS5tb2R1bGUuR2xpZGVNb2R1bGUYASIGCAwQARgBKgBqRggoEjYta2VlcCBwdWJsaWMgY2xhc3MgYW5kcm9pZC5zdXBwb3J0LioqUGFyY2VsaXplciB7ICo7IH0YASIGCA4QAhgBKgBqPwgpEi8ta2VlcCBwdWJsaWMgY2xhc3MgYW5kcm9pZHguKipQYXJjZWxpemVyIHsgKjsgfRgBIgYIDhADGAEqAGpKCCoSOi1rZWVwIHB1YmxpYyBjbGFzcyBhbmRyb2lkeC52ZXJzaW9uZWRwYXJjZWxhYmxlLlBhcmNlbEltcGwYASIGCA4QBBgBKgBqUggrEkIta2VlcCBwdWJsaWMgY2xhc3MgY29tLmFuZHJvaWQudmVuZGluZy5saWNlbnNpbmcuSUxpY2Vuc2luZ1NlcnZpY2UYASIGCAYQFhgBKgBqWQgsEkkta2VlcCBwdWJsaWMgY2xhc3MgY29tLmdvb2dsZS5hbmRyb2lkLnZlbmRpbmcubGljZW5zaW5nLklMaWNlbnNpbmdTZXJ2aWNlGAEiBggGEBcYASoAalEILRJBLWtlZXAgcHVibGljIGNsYXNzIGNvbS5nb29nbGUudmVuZGluZy5saWNlbnNpbmcuSUxpY2Vuc2luZ1NlcnZpY2UYASIGCAYQFRgBKgBqbgguEl4ta2VlcCBwdWJsaWMgZW51bSBjb20uYnVtcHRlY2guZ2xpZGUubG9hZC5JbWFnZUhlYWRlclBhcnNlciQqKiB7CiAgKipbXSAkVkFMVUVTOwogIHB1YmxpYyAqOwp9GAEiBggMEAUYASoAakoILxI6LWtlZXAsYWxsb3dvYmZ1c2NhdGlvbiBAaW50ZXJmYWNlIGFuZHJvaWR4LmFubm90YXRpb24uS2VlcBgCIgYIChABGAEqAGpyCDASYi1rZWVwLGFsbG93b2JmdXNjYXRpb24sYWxsb3dzaHJpbmtpbmcgY2xhc3MgKiBleHRlbmRzIGFuZHJvaWR4LmNvbXBvc2UudWkubm9kZS5Nb2RpZmllck5vZGVFbGVtZW50GAMiBggXECEYASoAaq4BCDESnQEta2VlcCxhbGxvd3Nocmlua2luZyBjbGFzcyBhbmRyb2lkeC53aW5kb3cubGF5b3V0LmFkYXB0ZXIuZXh0ZW5zaW9ucy5NdWx0aWNhc3RDb25zdW1lciB7CiAgdm9pZCBhY2NlcHQoYW5kcm9pZHgud2luZG93LmV4dGVuc2lvbnMubGF5b3V0LldpbmRvd0xheW91dEluZm8pOwp9GAQiBggEEB0YASoAamAIMhJQLWtlZXAsYWxsb3dzaHJpbmtpbmcgaW50ZXJmYWNlIGNvbS5nb29nbGUuZmlyZWJhc2UuY29tcG9uZW50cy5Db21wb25lbnRSZWdpc3RyYXIYBCIGCA8QBRgBKgBqZggzElYta2VlcGNsYXNzZXN3aXRobWVtYmVybmFtZXMsaW5jbHVkZWRlc2NyaXB0b3JjbGFzc2VzIGNsYXNzICogewogICAgbmF0aXZlIDxtZXRob2RzPjsKfRgEIgYIBhAdGAEqAGpiCDQSUi1rZWVwY2xhc3Nlc3dpdGhtZW1iZXJzIGNsYXNzICogewogICAgQGFuZHJvaWQuc3VwcG9ydC5hbm5vdGF0aW9uLktlZXAgPGZpZWxkcz47Cn0YASIGCAYQTBgBKgBqZQg1ElUta2VlcGNsYXNzZXN3aXRobWVtYmVycyBjbGFzcyAqIHsKICAgIEBhbmRyb2lkLnN1cHBvcnQuYW5ub3RhdGlvbi5LZWVwIDxpbml0PiguLi4pOwp9GAEiBggGEFAYASoAamMINhJTLWtlZXBjbGFzc2Vzd2l0aG1lbWJlcnMgY2xhc3MgKiB7CiAgICBAYW5kcm9pZC5zdXBwb3J0LmFubm90YXRpb24uS2VlcCA8bWV0aG9kcz47Cn0YASIGCAYQSBgBKgBqXgg3Ek4ta2VlcGNsYXNzZXN3aXRobWVtYmVycyBjbGFzcyAqIHsKICAgIEBhbmRyb2lkeC5hbm5vdGF0aW9uLktlZXAgPGluaXQ+KC4uLik7Cn0YASIGCAoQDBgBKgBqWQg4Ekkta2VlcGNsYXNzZXN3aXRobWVtYmVycyBjbGFzcyAqIHsKICBAYW5kcm9pZHguYW5ub3RhdGlvbi5LZWVwIDxmaWVsZHM+Owp9GAEiBggJECwYASoAaloIORJKLWtlZXBjbGFzc2Vzd2l0aG1lbWJlcnMgY2xhc3MgKiB7CiAgQGFuZHJvaWR4LmFubm90YXRpb24uS2VlcCA8bWV0aG9kcz47Cn0YASIGCAkQLxgBKgBqZAg6ElEta2VlcGNsYXNzZXN3aXRobWVtYmVycyBjbGFzcyBhbmRyb2lkeC5ncmFwaGljcy5wYXRoLioqIHsKICAgIG5hdGl2ZSA8bWV0aG9kcz47Cn0YASIGCBgQARgBKgAyAQBqgAEIOxJwLWtlZXBjbGFzc2Vzd2l0aG1lbWJlcnMsYWxsb3dvYmZ1c2NhdGlvbiBwdWJsaWMgY2xhc3MgYW5kcm9pZHgubGlmZWN5Y2xlLlJlcG9ydEZyYWdtZW50IHsKICAgIHB1YmxpYyA8aW5pdD4oKTsKfRgCIgYIDRAUGAEqAGppCDwSWS1rZWVwY2xhc3NtZW1iZXJuYW1lcyBjbGFzcyAqIHsKICBAY29tLmdvb2dsZS5hbmRyb2lkLmdtcy5jb21tb24uYW5ub3RhdGlvbi5LZWVwTmFtZSAqOwp9GAQiBggJEEAYASoAap0BCD0SjAEta2VlcGNsYXNzbWVtYmVybmFtZXMsYWxsb3dvYmZ1c2NhdGlvbixhbGxvd3Nocmlua2luZyBjbGFzcyBhbmRyb2lkeC5hcHBjb21wYXQud2lkZ2V0LkFwcENvbXBhdFRleHRWaWV3QXV0b1NpemVIZWxwZXIkSW1wbCogewogIDxtZXRob2RzPjsKfRgDIgYIGRAQGAEqAGqMAQg+Enwta2VlcGNsYXNzbWVtYmVybmFtZXMsYWxsb3dvYmZ1c2NhdGlvbixhbGxvd3Nocmlua2luZyBjbGFzcyBhbmRyb2lkeC5jb3JlLmFwcC5Ob3RpZmljYXRpb25Db21wYXQkKiRBcGkqSW1wbCB7CiAgPG1ldGhvZHM+Owp9GAMiBggaEAgYASoAaocBCD8Sdy1rZWVwY2xhc3NtZW1iZXJuYW1lcyxhbGxvd29iZnVzY2F0aW9uLGFsbG93c2hyaW5raW5nIGNsYXNzIGFuZHJvaWR4LmNvcmUub3MuVXNlckhhbmRsZUNvbXBhdCRBcGkqSW1wbCB7CiAgPG1ldGhvZHM+Owp9GAMiBggaEAsYASoAan8IQBJvLWtlZXBjbGFzc21lbWJlcm5hbWVzLGFsbG93b2JmdXNjYXRpb24sYWxsb3dzaHJpbmtpbmcgY2xhc3MgYW5kcm9pZHguY29yZS52aWV3LlZpZXdDb21wYXQkQXBpKiB7CiAgPG1ldGhvZHM+Owp9GAMiBggaEAIYASoAaokBCEESeS1rZWVwY2xhc3NtZW1iZXJuYW1lcyxhbGxvd29iZnVzY2F0aW9uLGFsbG93c2hyaW5raW5nIGNsYXNzIGFuZHJvaWR4LmNvcmUudmlldy5XaW5kb3dJbnNldHNDb21wYXQkKkltcGwqIHsKICA8bWV0aG9kcz47Cn0YAyIGCBoQBRgBKgBqiwEIQhJ7LWtlZXBjbGFzc21lbWJlcm5hbWVzLGFsbG93b2JmdXNjYXRpb24sYWxsb3dzaHJpbmtpbmcgY2xhc3MgYW5kcm9pZHguY29yZS53aWRnZXQuRWRnZUVmZmVjdENvbXBhdCRBcGkqSW1wbCB7CiAgPG1ldGhvZHM+Owp9GAMiBggaEA4YASoAanAIQxJgLWtlZXBjbGFzc21lbWJlcnMgY2xhc3MgKiBleHRlbmRzIGFuZHJvaWQuYXBwLkFjdGl2aXR5IHsKICAgIHB1YmxpYyB2b2lkICooYW5kcm9pZC52aWV3LlZpZXcpOwp9GAEiBggGECgYASoAamsIRBJbLWtlZXBjbGFzc21lbWJlcnMgY2xhc3MgKiBleHRlbmRzIGFuZHJvaWR4LmxpZmVjeWNsZS5FbXB0eUFjdGl2aXR5TGlmZWN5Y2xlQ2FsbGJhY2tzIHsgKjsgfRgBIgYIGxACGAEqAGpzCEUSYy1rZWVwY2xhc3NtZW1iZXJzIGNsYXNzICogZXh0ZW5kcyBjb20uZ29vZ2xlLmFuZHJvaWQuZ21zLmludGVybmFsLm1lYXN1cmVtZW50Lnp6YWR1IHsKICA8ZmllbGRzPjsKfRgBIgYIHBAEGAEqAGpyCEYSYi1rZWVwY2xhc3NtZW1iZXJzIGNsYXNzICogaW1wbGVtZW50cyBhbmRyb2lkLm9zLlBhcmNlbGFibGUgewogICAgcHVibGljIHN0YXRpYyBmaW5hbCAqKiBDUkVBVE9SOwp9GAEiBggGEDIYASoAanEIRxJhLWtlZXBjbGFzc21lbWJlcnMgY2xhc3MgKiBpbXBsZW1lbnRzIGFuZHJvaWQub3MuUGFyY2VsYWJsZSB7CiAgcHVibGljIHN0YXRpYyBmaW5hbCAqKiogQ1JFQVRPUjsKfRgBIgYICRAlGAEqAGpgCEgSUC1rZWVwY2xhc3NtZW1iZXJzIGNsYXNzICogewogICAgQGFuZHJvaWQud2Via2l0LkphdmFzY3JpcHRJbnRlcmZhY2UgPG1ldGhvZHM+Owp9GAEiBggGEDcYASoAaloISRJKLWtlZXBjbGFzc21lbWJlcnMgY2xhc3MgKiogewogICAgQGFuZHJvaWR4LmxpZmVjeWNsZS5PbkxpZmVjeWNsZUV2ZW50ICo7Cn0YASIGCA0QDhgBKgBqvgEIShKtAS1rZWVwY2xhc3NtZW1iZXJzIGNsYXNzIGFuZHJvaWR4LmNvbXBvc2UudWkuZ3JhcGhpY3MubGF5ZXIudmlldy5QbGFjZWhvbGRlckhhcmR3YXJlQ2FudmFzIHsKICAgIHB1YmxpYyBpbnQgZHJhd1JlbmRlck5vZGUoLi4uKTsKICAgIHB1YmxpYyBib29sZWFuIGlzSGFyZHdhcmVBY2NlbGVyYXRlZCgpOwp9GAEiBggdEBwYASoAapQBCEsSgwEta2VlcGNsYXNzbWVtYmVycyBjbGFzcyBhbmRyb2lkeC5jb21wb3NlLnVpLmdyYXBoaWNzLmxheWVyLnZpZXcuVmlld0xheWVyQ29udGFpbmVyIHsKICAgIHByb3RlY3RlZCB2b2lkIGRpc3BhdGNoR2V0RGlzcGxheUxpc3QoKTsKfRgBIgYIHRAZGAEqAGqbAQhMEooBLWtlZXBjbGFzc21lbWJlcnMgY2xhc3MgYW5kcm9pZHguY29tcG9zZS51aS5wbGF0Zm9ybS5BbmRyb2lkQ29tcG9zZVZpZXcgewogICAgYW5kcm9pZC52aWV3LlZpZXcgZmluZFZpZXdCeUFjY2Vzc2liaWxpdHlJZFRyYXZlcnNhbChpbnQpOwp9GAEiBggXEBoYASoAaogBCE0SeC1rZWVwY2xhc3NtZW1iZXJzIGNsYXNzIGFuZHJvaWR4LmNvbXBvc2UudWkucGxhdGZvcm0uVmlld0xheWVyQ29udGFpbmVyIHsKICAgIHByb3RlY3RlZCB2b2lkIGRpc3BhdGNoR2V0RGlzcGxheUxpc3QoKTsKfRgBIgYIFxAWGAEqAGpjCE4SUy1rZWVwY2xhc3NtZW1iZXJzIGNsYXNzIGFuZHJvaWR4LmxpZmVjeWNsZS5SZXBvcnRGcmFnbWVudCRMaWZlY3ljbGVDYWxsYmFja3MgeyAqOyB9GAEiBggNEBoYASoAaqgBCE8SlwEta2VlcGNsYXNzbWVtYmVycyBjbGFzcyBhbmRyb2lkeC5yZWN5Y2xlcnZpZXcud2lkZ2V0LlJlY3ljbGVyVmlldyB7CiAgICBwdWJsaWMgdm9pZCBzdXBwcmVzc0xheW91dChib29sZWFuKTsKICAgIHB1YmxpYyBib29sZWFuIGlzTGF5b3V0U3VwcHJlc3NlZCgpOwp9GAEiBggWEBYYASoAarwBCFASqwEta2VlcGNsYXNzbWVtYmVycyBjbGFzcyBhbmRyb2lkeC50cmFuc2l0aW9uLkNoYW5nZUJvdW5kcyQqIGV4dGVuZHMgYW5kcm9pZC5hbmltYXRpb24uQW5pbWF0b3JMaXN0ZW5lckFkYXB0ZXIgewogIGFuZHJvaWR4LnRyYW5zaXRpb24uQ2hhbmdlQm91bmRzJFZpZXdCb3VuZHMgbVZpZXdCb3VuZHM7Cn0YASIGCB4QEBgBKgBqjgEIURJ+LWtlZXBjbGFzc21lbWJlcnMgY2xhc3MgYW5kcm9pZHgudmVjdG9yZHJhd2FibGUuZ3JhcGhpY3MuZHJhd2FibGUuVmVjdG9yRHJhd2FibGVDb21wYXQkKiB7CiAgIHZvaWQgc2V0KigqKiopOwogICAqKiogZ2V0KigpOwp9GAEiBggfEBAYASoAatIBCFISwQEta2VlcGNsYXNzbWVtYmVycyBjbGFzcyBjb20uZ29vZ2xlLmFuZHJvaWQuZ21zLmNvbW1vbi5hcGkuaW50ZXJuYWwuQmFzZVBlbmRpbmdSZXN1bHQgewogIGNvbS5nb29nbGUuYW5kcm9pZC5nbXMuY29tbW9uLmFwaS5pbnRlcm5hbC5CYXNlUGVuZGluZ1Jlc3VsdCRSZWxlYXNhYmxlUmVzdWx0R3VhcmRpYW4gbVJlc3VsdEd1YXJkaWFuOwp9GAEiBgggEAIYASoAamUIUxJVLWtlZXBjbGFzc21lbWJlcnMgY2xhc3Mga290bGluLmNvcm91dGluZXMuU2FmZUNvbnRpbnVhdGlvbiB7CiAgICB2b2xhdGlsZSA8ZmllbGRzPjsKfRgBIgYIIRALGAEqAGpbCFQSSC1rZWVwY2xhc3NtZW1iZXJzIGNsYXNzIGtvdGxpbnguY29yb3V0aW5lcy4qKiB7CiAgICB2b2xhdGlsZSA8ZmllbGRzPjsKfRgBIgYIIRAGGAEqADIBAGp2CFUSZi1rZWVwY2xhc3NtZW1iZXJzIGNsYXNzIGtvdGxpbnguY29yb3V0aW5lcy5mbG93LlJlYWRvbmx5U2hhcmVkRmxvdyB7CiAgICBrb3RsaW54LmNvcm91dGluZXMuSm9iIGpvYjsKfRgBIgYIIRAeGAEqAGp1CFYSZS1rZWVwY2xhc3NtZW1iZXJzIGNsYXNzIGtvdGxpbnguY29yb3V0aW5lcy5mbG93LlJlYWRvbmx5U3RhdGVGbG93IHsKICAgIGtvdGxpbnguY29yb3V0aW5lcy5Kb2Igam9iOwp9GAEiBgghECEYASoAan0IVxJtLWtlZXBjbGFzc21lbWJlcnMgZW51bSAqIHsKICAgIHB1YmxpYyBzdGF0aWMgKipbXSB2YWx1ZXMoKTsKICAgIHB1YmxpYyBzdGF0aWMgKiogdmFsdWVPZihqYXZhLmxhbmcuU3RyaW5nKTsKfRgBIgYIBhAtGAEqAGpbCFgSSy1rZWVwY2xhc3NtZW1iZXJzIGVudW0gYW5kcm9pZHgubGlmZWN5Y2xlLkxpZmVjeWNsZSRFdmVudCB7CiAgICA8ZmllbGRzPjsKfRgBIgYIDRAGGAEqAGpyCFkSYi1rZWVwY2xhc3NtZW1iZXJzIHB1YmxpYyBjbGFzcyAqIGV4dGVuZHMgYW5kcm9pZC52aWV3LlZpZXcgewogICAgdm9pZCBzZXQqKCoqKik7CiAgICAqKiogZ2V0KigpOwp9GAEiBggGECIYASoAalwIWhJMLWtlZXBjbGFzc21lbWJlcnMgcHVibGljIGNsYXNzICoqJCRzZXJpYWxpemVyIHsKICAgIHByaXZhdGUgKiogZGVzY3JpcHRvcjsKfRgBIgYIARAnGAEqAGqWAQhbEoUBLWtlZXBjbGFzc21lbWJlcnMgcHVibGljIGNsYXNzIGNvbS5nb29nbGUuYW5kcm9pZC5nbXMuY29tbW9uLmludGVybmFsLnNhZmVwYXJjZWwuU2FmZVBhcmNlbGFibGUgewogICAgcHVibGljIHN0YXRpYyBmaW5hbCAqKiogTlVMTDsKfRgBIgYICRAdGAEqAGqPAQhcEn8ta2VlcGNsYXNzbWVtYmVycyxhbGxvd29iZnVzY2F0aW9uIGNsYXNzICogZXh0ZW5kcyBhbmRyb2lkeC5saWZlY3ljbGUuQW5kcm9pZFZpZXdNb2RlbCB7CiAgICA8aW5pdD4oYW5kcm9pZC5hcHAuQXBwbGljYXRpb24pOwp9GAIiBggiEAUYASoAarQBCF0SowEta2VlcGNsYXNzbWVtYmVycyxhbGxvd29iZnVzY2F0aW9uIGNsYXNzICogZXh0ZW5kcyBhbmRyb2lkeC5saWZlY3ljbGUuQW5kcm9pZFZpZXdNb2RlbCB7CiAgICA8aW5pdD4oYW5kcm9pZC5hcHAuQXBwbGljYXRpb24sYW5kcm9pZHgubGlmZWN5Y2xlLlNhdmVkU3RhdGVIYW5kbGUpOwp9GAIiBggjEAUYASoAanEIXhJhLWtlZXBjbGFzc21lbWJlcnMsYWxsb3dvYmZ1c2NhdGlvbiBjbGFzcyAqIGV4dGVuZHMgYW5kcm9pZHgubGlmZWN5Y2xlLlZpZXdNb2RlbCB7CiAgICA8aW5pdD4oKTsKfRgCIgYIIhABGAEqAGqVAQhfEoQBLWtlZXBjbGFzc21lbWJlcnMsYWxsb3dvYmZ1c2NhdGlvbiBjbGFzcyAqIGV4dGVuZHMgYW5kcm9pZHgubGlmZWN5Y2xlLlZpZXdNb2RlbCB7CiAgICA8aW5pdD4oYW5kcm9pZHgubGlmZWN5Y2xlLlNhdmVkU3RhdGVIYW5kbGUpOwp9GAIiBggjEAEYASoAaowBCGASfC1rZWVwY2xhc3NtZW1iZXJzLGFsbG93b2JmdXNjYXRpb24gY2xhc3MgKiBpbXBsZW1lbnRzIGFuZHJvaWR4LnNhdmVkc3RhdGUuU2F2ZWRTdGF0ZVJlZ2lzdHJ5JEF1dG9SZWNyZWF0ZWQgewogICAgPGluaXQ+KCk7Cn0YAiIGCCQQDxgBKgBqbAhhElwta2VlcGNsYXNzbWVtYmVycyxhbGxvd29iZnVzY2F0aW9uIGNsYXNzICogewogIEBhbmRyb2lkeC5hbm5vdGF0aW9uLkRvTm90SW5saW5lIDxtZXRob2RzPjsKfRgCIgYIChAQGAEqAGrcAQhiEssBLWtlZXBjbGFzc21lbWJlcnMsYWxsb3dzaHJpbmtpbmcsYWxsb3dvYmZ1c2NhdGlvbiBjbGFzcyBhbmRyb2lkeC5jb21wb3NlLioqLiogewogICAgc3RhdGljIHZvaWQgdGhyb3cqRXhjZXB0aW9uKC4uLik7CiAgICAjIEZvciBtZXRob2RzIHJldHVybmluZyBOb3RoaW5nCiAgICBzdGF0aWMgamF2YS5sYW5nLlZvaWQgdGhyb3cqRXhjZXB0aW9uKC4uLik7Cn0YAyIGCCUQEhgBKgBq2QMIYxLIAy1rZWVwY2xhc3NtZW1iZXJzLGFsbG93c2hyaW5raW5nLGFsbG93b2JmdXNjYXRpb24gY2xhc3MgYW5kcm9pZHguY29tcG9zZS4qKi4qIHsKICAgIHN0YXRpYyB2b2lkIHRocm93KkV4Y2VwdGlvbiguLi4pOwogICAgc3RhdGljIHZvaWQgdGhyb3cqRXhjZXB0aW9uRm9yTnVsbENoZWNrKC4uLik7CiAgICAjIEZvciBtZXRob2RzIHJldHVybmluZyBOb3RoaW5nCiAgICBzdGF0aWMgamF2YS5sYW5nLlZvaWQgdGhyb3cqRXhjZXB0aW9uKC4uLik7CiAgICBzdGF0aWMgamF2YS5sYW5nLlZvaWQgdGhyb3cqRXhjZXB0aW9uRm9yTnVsbENoZWNrKC4uLik7CiAgICAjIEZvciBmdW5jdGlvbnMgZ2VuZXJhdGluZyBlcnJvciBtZXNzYWdlcwogICAgc3RhdGljIGphdmEubGFuZy5TdHJpbmcgZXhjZXB0aW9uTWVzc2FnZSooLi4uKTsKICAgIGphdmEubGFuZy5TdHJpbmcgZXhjZXB0aW9uTWVzc2FnZSooLi4uKTsKfRgDIgYIFxAmGAEqAGrKAghkErkCLWtlZXBjbGFzc21lbWJlcnMsYWxsb3dzaHJpbmtpbmcsYWxsb3dvYmZ1c2NhdGlvbiBjbGFzcyBhbmRyb2lkeC5jb21wb3NlLioqLiogewogICAgc3RhdGljIHZvaWQgdGhyb3cqRXhjZXB0aW9uKC4uLik7CiAgICBzdGF0aWMgdm9pZCB0aHJvdypFeGNlcHRpb25Gb3JOdWxsQ2hlY2soLi4uKTsKICAgICMgRm9yIG1ldGhvZHMgcmV0dXJuaW5nIE5vdGhpbmcKICAgIHN0YXRpYyBqYXZhLmxhbmcuVm9pZCB0aHJvdypFeGNlcHRpb24oLi4uKTsKICAgIHN0YXRpYyBqYXZhLmxhbmcuVm9pZCB0aHJvdypFeGNlcHRpb25Gb3JOdWxsQ2hlY2soLi4uKTsKfRgDIgYIJhASGAEqAGrRBAhlEsAELWtlZXBjbGFzc21lbWJlcnMsYWxsb3dzaHJpbmtpbmcsYWxsb3dvYmZ1c2NhdGlvbiBjbGFzcyBhbmRyb2lkeC5jb21wb3NlLnJ1bnRpbWUuKiogewogICAgIyBqYXZhLmxhbmcuVm9pZCA9PSBtZXRob2RzIHRoYXQgcmV0dXJuIE5vdGhpbmcKICAgIHN0YXRpYyB2b2lkIHRocm93KkV4Y2VwdGlvbiguLi4pOwogICAgc3RhdGljIHZvaWQgdGhyb3cqRXhjZXB0aW9uRm9yTnVsbENoZWNrKC4uLik7CiAgICBzdGF0aWMgamF2YS5sYW5nLlZvaWQgdGhyb3cqRXhjZXB0aW9uKC4uLik7CiAgICBzdGF0aWMgamF2YS5sYW5nLlZvaWQgdGhyb3cqRXhjZXB0aW9uRm9yTnVsbENoZWNrKC4uLik7CgogICAgIyBGb3IgZnVuY3Rpb25zIGdlbmVyYXRpbmcgZXJyb3IgbWVzc2FnZXMKICAgIHN0YXRpYyBqYXZhLmxhbmcuU3RyaW5nIGV4Y2VwdGlvbk1lc3NhZ2UqKC4uLik7CiAgICBqYXZhLmxhbmcuU3RyaW5nIGV4Y2VwdGlvbk1lc3NhZ2UqKC4uLik7CgogICAgc3RhdGljIHZvaWQgY29tcG9zZSpSdW50aW1lRXJyb3IoLi4uKTsKICAgIHN0YXRpYyBqYXZhLmxhbmcuVm9pZCBjb21wb3NlKlJ1bnRpbWVFcnJvciguLi4pOwp9GAMiBggnEBQYASoAalUIZhJFLWtlZXBuYW1lcyBAY29tLmdvb2dsZS5hbmRyb2lkLmdtcy5jb21tb24uYW5ub3RhdGlvbi5LZWVwTmFtZSBjbGFzcyAqGAQiBggJED8YASoAakcIZxI3LWtlZXBuYW1lcyBjbGFzcyAqIGV4dGVuZHMgYW5kcm9pZHguc3RhcnR1cC5Jbml0aWFsaXplchgEIgYICxACGAEqAGpoCGgSWC1rZWVwbmFtZXMgY2xhc3MgKiBpbXBsZW1lbnRzIGNvbS5nb29nbGUuYW5kcm9pZC5nbXMuY29tbW9uLmludGVybmFsLlJlZmxlY3RlZFBhcmNlbGFibGUYBCIGCAkQJBgBKgBqZghpElYta2VlcG5hbWVzIGNsYXNzIGFuZHJvaWR4LmNvbXBvc2UudWkuaW5wdXQucG9pbnRlci5Qb2ludGVySW5wdXRFdmVudEhhbmRsZXIgewogICAgKjsKfRgEIgYIFxA0GAEqAGpTCGoSQy1rZWVwbmFtZXMgY2xhc3Mgb2todHRwMy5pbnRlcm5hbC5wdWJsaWNzdWZmaXguUHVibGljU3VmZml4RGF0YWJhc2UYBCIGCCgQBRgBKgB6DggbEGUYjgEgGShhMIAB</script>
+    <script id="keepradius-data" type="application/json">{
+  "fileOriginTable": [{
+    "id": 1,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/67e57f5a4499d870cbc40ea2975eb406/transformed/shrink-rules/lib/META-INF/com.android.tools/r8/kotlinx-serialization-r8.pro",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "org.jetbrains.kotlinx",
+      "artifactId": "kotlinx-serialization-core-jvm",
+      "version": "1.7.3"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 2,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/67e57f5a4499d870cbc40ea2975eb406/transformed/shrink-rules/lib/META-INF/com.android.tools/r8/kotlinx-serialization-common.pro",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "org.jetbrains.kotlinx",
+      "artifactId": "kotlinx-serialization-core-jvm",
+      "version": "1.7.3"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 3,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/6d46a39cfec18966952b847546c0bdda/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "com.google.android.material",
+      "artifactId": "material",
+      "version": "1.14.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 4,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/36c0cafe1e06c9b30d75e3b36a3da6c9/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.fragment",
+      "artifactId": "fragment",
+      "version": "1.9.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 5,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/63a70ca13a084dea57d727e6f01ab096/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.window",
+      "artifactId": "window",
+      "version": "1.5.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 6,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/480fe986f8aad109f42eb85f12557947/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.savedstate",
+      "artifactId": "savedstate-compose-android",
+      "version": "1.5.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 7,
+    "filename": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-9.5.3",
+    "providedByBuildSystem": false
+  }, {
+    "id": 8,
+    "filename": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/build/intermediates/built_in_kotlinc/release/compileReleaseKotlin/classes/com/bharathvishal/textfileviewer/Constants/Constants.class",
+    "providedByBuildSystem": false
+  }, {
+    "id": 9,
+    "filename": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/build/intermediates/built_in_kotlinc/release/compileReleaseKotlin/classes/com/bharathvishal/textfileviewer/MainComponent/TextReaderModule.class",
+    "providedByBuildSystem": false
+  }, {
+    "id": 10,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/6e6ea5df441b097d6d265a36c8be2ba7/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "com.google.android.gms",
+      "artifactId": "play-services-basement",
+      "version": "18.9.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 11,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/6cb6009c1e267ad3374ce70f54345ad0/transformed/shrink-rules/lib/META-INF/proguard/androidx-annotations.pro",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.annotation",
+      "artifactId": "annotation-jvm",
+      "version": "1.11.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 12,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/8b317a963aec63c06bcbfb9e2d347671/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.startup",
+      "artifactId": "startup-runtime",
+      "version": "1.1.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 13,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/d19a1ce88d75263d7a0bdd849bd79eed/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "com.github.bumptech.glide",
+      "artifactId": "glide",
+      "version": "5.0.10"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 14,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/1d8529ae7c6e7acd3a95e3e96b71de0f/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.lifecycle",
+      "artifactId": "lifecycle-runtime-android",
+      "version": "2.11.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 15,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/f2fba0454010869f08499fed25ca838d/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.versionedparcelable",
+      "artifactId": "versionedparcelable",
+      "version": "1.1.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 16,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/ff7f33d117bcdc80634eb403b987bdb7/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "com.google.firebase",
+      "artifactId": "firebase-components",
+      "version": "20.0.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 17,
+    "filename": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/build/intermediates/compile_r_class_jar/release/generateReleaseRFile/R.jar",
+    "providedByBuildSystem": false
+  }, {
+    "id": 18,
+    "filename": "\u003cunknown\u003e",
+    "providedByBuildSystem": false
+  }, {
+    "id": 19,
+    "filename": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/build/intermediates/aapt_proguard_file/release/generateReleaseLibraryProguardRules/aapt_rules.txt",
+    "providedByBuildSystem": false
+  }, {
+    "id": 20,
+    "filename": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/build/intermediates/javac/release/compileReleaseJavaWithJavac/classes/com/bharathvishal/textfileviewer/Activities/ExampleActivityJava.class",
+    "providedByBuildSystem": false
+  }, {
+    "id": 21,
+    "filename": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/build/intermediates/built_in_kotlinc/release/compileReleaseKotlin/classes/com/bharathvishal/textfileviewer/Activities/ExampleActivityKotlinCompose.class",
+    "providedByBuildSystem": false
+  }, {
+    "id": 22,
+    "filename": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/build/intermediates/built_in_kotlinc/release/compileReleaseKotlin/classes/com/bharathvishal/textfileviewer/Activities/TextViewMainActivity.class",
+    "providedByBuildSystem": false
+  }, {
+    "id": 23,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/c2f1df36a98515d860fd13ad62c5b2cc/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.recyclerview",
+      "artifactId": "recyclerview",
+      "version": "1.3.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 24,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/5513978cf2160001b4e4ea38ad1ab6ee/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.compose.ui",
+      "artifactId": "ui-android",
+      "version": "1.13.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 25,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/8c34f6866a71920e6f0fa9520f50f978/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.graphics",
+      "artifactId": "graphics-path",
+      "version": "1.1.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 26,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/f38a96970a8ca2b1880ea9ca485c7698/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.appcompat",
+      "artifactId": "appcompat",
+      "version": "1.8.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 27,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/83a639ec58edf11b019bcbc0563f3bf1/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.core",
+      "artifactId": "core",
+      "version": "1.19.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 28,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/ad3ac7c00d41a0962c3ba4a739b8cbfb/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.datastore",
+      "artifactId": "datastore-preferences-core-android",
+      "version": "1.1.7"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 29,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/8e7f9e5fd48b7b88d88e12d086f3e820/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.lifecycle",
+      "artifactId": "lifecycle-process",
+      "version": "2.11.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 30,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/d48d7e6c902f254e4e9eb3dbb37a4708/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "com.google.android.gms",
+      "artifactId": "play-services-measurement",
+      "version": "24.0.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 31,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/d49c140adf2c953e4d1d23adfe39e081/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.compose.ui",
+      "artifactId": "ui-graphics-android",
+      "version": "1.13.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 32,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/47fafe0a5f3d97e7562ef9b2d3ad7d18/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.transition",
+      "artifactId": "transition",
+      "version": "1.5.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 33,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/4791b6a86ce744dae2a57e4540312327/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.vectordrawable",
+      "artifactId": "vectordrawable-animated",
+      "version": "1.1.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 34,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/bb5585df598d22b7d3e7919103f115bf/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "com.google.android.gms",
+      "artifactId": "play-services-base",
+      "version": "18.5.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 35,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/208e8d790e6cde8627d4e75c26ad0531/transformed/shrink-rules/lib/META-INF/com.android.tools/r8/coroutines.pro",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "org.jetbrains.kotlinx",
+      "artifactId": "kotlinx-coroutines-core-jvm",
+      "version": "1.11.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 36,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/f65c463bbb750aa1c34b9b808919ed6f/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.lifecycle",
+      "artifactId": "lifecycle-viewmodel-android",
+      "version": "2.11.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 37,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/1001cdf709e70350f8a52f9d16fbfef0/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.lifecycle",
+      "artifactId": "lifecycle-viewmodel-savedstate-android",
+      "version": "2.11.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 38,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/23729d4cbcd8e79794ab7a27db5b8bf4/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.savedstate",
+      "artifactId": "savedstate-android",
+      "version": "1.5.0"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 39,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/e322b0e98f49a3ee018a165ce260978e/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.compose.foundation",
+      "artifactId": "foundation-android",
+      "version": "1.13.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 40,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/ef6e44fe281ee4821f1f28ce5a420482/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.compose.foundation",
+      "artifactId": "foundation-layout-android",
+      "version": "1.13.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 41,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/c55477bd9c447ba27a76c59af89e47cf/transformed/proguard.txt",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "androidx.compose.runtime",
+      "artifactId": "runtime-android",
+      "version": "1.13.1"
+    },
+    "providedByBuildSystem": false
+  }, {
+    "id": 42,
+    "filename": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/20d2c96ab92cec0fa8550935a885de19/transformed/shrink-rules/lib/META-INF/proguard/okhttp3.pro",
+    "mavenCoordinate": {
+      "id": 0,
+      "groupId": "com.squareup.okhttp3",
+      "artifactId": "okhttp",
+      "version": "4.12.0"
+    },
+    "providedByBuildSystem": false
+  }],
+  "classFileInJarOriginTable": [],
+  "mavenCoordinateTable": [],
+  "fieldReferenceTable": [{
+    "id": 1,
+    "classReferenceId": 1,
+    "typeReferenceId": 4,
+    "name": "$stable"
+  }, {
+    "id": 2,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "FILE_PATH_FILE_FROM_BUNDLE"
+  }, {
+    "id": 3,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "FILE_PATH_TYPE_URI"
+  }, {
+    "id": 4,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "FILE_PATH_URI_FROM_BUNDLE"
+  }, {
+    "id": 5,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "FILE_SHOULD_SHOW_LINE_LENGTH"
+  }, {
+    "id": 6,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "FILE_SHOULD_SHOW_LINE_NUMBER"
+  }, {
+    "id": 7,
+    "classReferenceId": 1,
+    "typeReferenceId": 1,
+    "name": "INSTANCE"
+  }, {
+    "id": 8,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "SAVED_INSTANCE_FILE_NAME"
+  }, {
+    "id": 9,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "SAVED_INSTANCE_FILE_PATH_LOCATION"
+  }, {
+    "id": 10,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "SAVED_INSTANCE_FILE_URI_LOCATION"
+  }, {
+    "id": 11,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "SAVED_INSTANCE_SCROLL_RC_SETTING"
+  }, {
+    "id": 12,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "SAVED_INSTANCE_SHOW_LINE_LENGTH_SETTING"
+  }, {
+    "id": 13,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "SAVED_INSTANCE_SHOW_LINE_NUMBER_SETTING"
+  }, {
+    "id": 14,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "SHOULD_OPEN_TEXT_FILE_SELECTOR"
+  }, {
+    "id": 15,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "STRING_EMPTY"
+  }, {
+    "id": 16,
+    "classReferenceId": 1,
+    "typeReferenceId": 5,
+    "name": "SYMBOL_HYPHEN"
+  }, {
+    "id": 17,
+    "classReferenceId": 2,
+    "typeReferenceId": 4,
+    "name": "$stable"
+  }, {
+    "id": 18,
+    "classReferenceId": 2,
+    "typeReferenceId": 5,
+    "name": "filePath"
+  }, {
+    "id": 19,
+    "classReferenceId": 2,
+    "typeReferenceId": 6,
+    "name": "fileUri"
+  }, {
+    "id": 20,
+    "classReferenceId": 2,
+    "typeReferenceId": 7,
+    "name": "isDeviceWearable"
+  }, {
+    "id": 21,
+    "classReferenceId": 2,
+    "typeReferenceId": 7,
+    "name": "isFileUri"
+  }, {
+    "id": 22,
+    "classReferenceId": 2,
+    "typeReferenceId": 8,
+    "name": "mContext"
+  }, {
+    "id": 23,
+    "classReferenceId": 2,
+    "typeReferenceId": 7,
+    "name": "shouldOpenFileChooserIntent"
+  }, {
+    "id": 24,
+    "classReferenceId": 2,
+    "typeReferenceId": 7,
+    "name": "shouldShowLineLength"
+  }, {
+    "id": 25,
+    "classReferenceId": 2,
+    "typeReferenceId": 7,
+    "name": "shouldShowLineNumber"
+  }, {
+    "id": 26,
+    "classReferenceId": 10,
+    "typeReferenceId": 4,
+    "name": "black"
+  }, {
+    "id": 27,
+    "classReferenceId": 10,
+    "typeReferenceId": 4,
+    "name": "purple_200"
+  }, {
+    "id": 28,
+    "classReferenceId": 10,
+    "typeReferenceId": 4,
+    "name": "purple_500"
+  }, {
+    "id": 29,
+    "classReferenceId": 10,
+    "typeReferenceId": 4,
+    "name": "purple_700"
+  }, {
+    "id": 30,
+    "classReferenceId": 10,
+    "typeReferenceId": 4,
+    "name": "teal_200"
+  }, {
+    "id": 31,
+    "classReferenceId": 10,
+    "typeReferenceId": 4,
+    "name": "teal_700"
+  }, {
+    "id": 32,
+    "classReferenceId": 10,
+    "typeReferenceId": 4,
+    "name": "white"
+  }, {
+    "id": 33,
+    "classReferenceId": 11,
+    "typeReferenceId": 4,
+    "name": "fab_margin"
+  }, {
+    "id": 34,
+    "classReferenceId": 12,
+    "typeReferenceId": 4,
+    "name": "ic_launcher_background"
+  }, {
+    "id": 35,
+    "classReferenceId": 12,
+    "typeReferenceId": 4,
+    "name": "ic_launcher_foreground"
+  }, {
+    "id": 36,
+    "classReferenceId": 13,
+    "typeReferenceId": 4,
+    "name": "mainlayout"
+  }, {
+    "id": 37,
+    "classReferenceId": 14,
+    "typeReferenceId": 4,
+    "name": "ic_launcher"
+  }, {
+    "id": 38,
+    "classReferenceId": 14,
+    "typeReferenceId": 4,
+    "name": "ic_launcher_round"
+  }, {
+    "id": 39,
+    "classReferenceId": 15,
+    "typeReferenceId": 4,
+    "name": "app_name"
+  }, {
+    "id": 40,
+    "classReferenceId": 15,
+    "typeReferenceId": 4,
+    "name": "first_fragment_label"
+  }, {
+    "id": 41,
+    "classReferenceId": 15,
+    "typeReferenceId": 4,
+    "name": "next"
+  }, {
+    "id": 42,
+    "classReferenceId": 15,
+    "typeReferenceId": 4,
+    "name": "previous"
+  }, {
+    "id": 43,
+    "classReferenceId": 15,
+    "typeReferenceId": 4,
+    "name": "second_fragment_label"
+  }, {
+    "id": 44,
+    "classReferenceId": 15,
+    "typeReferenceId": 4,
+    "name": "title_activity_sample"
+  }, {
+    "id": 45,
+    "classReferenceId": 16,
+    "typeReferenceId": 4,
+    "name": "Base_Theme_TextViewerAndroid"
+  }, {
+    "id": 46,
+    "classReferenceId": 16,
+    "typeReferenceId": 4,
+    "name": "Theme_TextViewerAndroid"
+  }, {
+    "id": 47,
+    "classReferenceId": 16,
+    "typeReferenceId": 4,
+    "name": "Theme_TextViewerAndroid_AppBarOverlay"
+  }, {
+    "id": 48,
+    "classReferenceId": 16,
+    "typeReferenceId": 4,
+    "name": "Theme_TextViewerAndroid_NoActionBar"
+  }, {
+    "id": 49,
+    "classReferenceId": 16,
+    "typeReferenceId": 4,
+    "name": "Theme_TextViewerAndroid_PopupOverlay"
+  }, {
+    "id": 50,
+    "classReferenceId": 17,
+    "typeReferenceId": 4,
+    "name": "backup_rules"
+  }, {
+    "id": 51,
+    "classReferenceId": 17,
+    "typeReferenceId": 4,
+    "name": "providerpaths"
+  }],
+  "methodReferenceTable": [{
+    "id": 1,
+    "classReferenceId": 1,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 2,
+    "classReferenceId": 2,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 3,
+    "classReferenceId": 2,
+    "protoReferenceId": 1,
+    "name": "launchTextViewer"
+  }, {
+    "id": 4,
+    "classReferenceId": 2,
+    "protoReferenceId": 1,
+    "name": "launchTextViewerWithFileChooser"
+  }, {
+    "id": 5,
+    "classReferenceId": 2,
+    "protoReferenceId": 2,
+    "name": "setContext"
+  }, {
+    "id": 6,
+    "classReferenceId": 2,
+    "protoReferenceId": 3,
+    "name": "setDeviceisWearable"
+  }, {
+    "id": 7,
+    "classReferenceId": 2,
+    "protoReferenceId": 4,
+    "name": "setFilePath"
+  }, {
+    "id": 8,
+    "classReferenceId": 2,
+    "protoReferenceId": 5,
+    "name": "setFileUri"
+  }, {
+    "id": 9,
+    "classReferenceId": 2,
+    "protoReferenceId": 6,
+    "name": "shouldOpenFileChooserIntent"
+  }, {
+    "id": 10,
+    "classReferenceId": 2,
+    "protoReferenceId": 3,
+    "name": "shouldShowLineLength"
+  }, {
+    "id": 11,
+    "classReferenceId": 2,
+    "protoReferenceId": 3,
+    "name": "shouldShowLineNumber"
+  }, {
+    "id": 12,
+    "classReferenceId": 2,
+    "protoReferenceId": 6,
+    "name": "useFilePath"
+  }, {
+    "id": 13,
+    "classReferenceId": 2,
+    "protoReferenceId": 6,
+    "name": "useFileUri"
+  }, {
+    "id": 14,
+    "classReferenceId": 9,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 15,
+    "classReferenceId": 10,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 16,
+    "classReferenceId": 11,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 17,
+    "classReferenceId": 12,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 18,
+    "classReferenceId": 13,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 19,
+    "classReferenceId": 14,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 20,
+    "classReferenceId": 15,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 21,
+    "classReferenceId": 16,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 22,
+    "classReferenceId": 17,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 23,
+    "classReferenceId": 18,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 24,
+    "classReferenceId": 19,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }, {
+    "id": 25,
+    "classReferenceId": 20,
+    "protoReferenceId": 1,
+    "name": "\u003cinit\u003e"
+  }],
+  "protoReferenceTable": [{
+    "id": 1,
+    "parametersId": 1,
+    "returnTypeId": 3
+  }, {
+    "id": 2,
+    "parametersId": 2,
+    "returnTypeId": 2
+  }, {
+    "id": 3,
+    "parametersId": 3,
+    "returnTypeId": 2
+  }, {
+    "id": 4,
+    "parametersId": 4,
+    "returnTypeId": 2
+  }, {
+    "id": 5,
+    "parametersId": 5,
+    "returnTypeId": 2
+  }, {
+    "id": 6,
+    "parametersId": 1,
+    "returnTypeId": 2
+  }],
+  "typeReferenceTable": [{
+    "id": 1,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/Constants/Constants;"
+  }, {
+    "id": 2,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/MainComponent/TextReaderModule;"
+  }, {
+    "id": 3,
+    "javaDescriptor": "V"
+  }, {
+    "id": 4,
+    "javaDescriptor": "I"
+  }, {
+    "id": 5,
+    "javaDescriptor": "Ljava/lang/String;"
+  }, {
+    "id": 6,
+    "javaDescriptor": "Landroid/net/Uri;"
+  }, {
+    "id": 7,
+    "javaDescriptor": "Z"
+  }, {
+    "id": 8,
+    "javaDescriptor": "Landroid/content/Context;"
+  }, {
+    "id": 9,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/R;"
+  }, {
+    "id": 10,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/R$color;"
+  }, {
+    "id": 11,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/R$dimen;"
+  }, {
+    "id": 12,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/R$drawable;"
+  }, {
+    "id": 13,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/R$layout;"
+  }, {
+    "id": 14,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/R$mipmap;"
+  }, {
+    "id": 15,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/R$string;"
+  }, {
+    "id": 16,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/R$style;"
+  }, {
+    "id": 17,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/R$xml;"
+  }, {
+    "id": 18,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/Activities/ExampleActivityJava;"
+  }, {
+    "id": 19,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/Activities/ExampleActivityKotlinCompose;"
+  }, {
+    "id": 20,
+    "javaDescriptor": "Lcom/bharathvishal/textfileviewer/Activities/TextViewMainActivity;"
+  }],
+  "typeReferenceListTable": [{
+    "id": 1,
+    "typeReferenceIds": []
+  }, {
+    "id": 2,
+    "typeReferenceIds": [8]
+  }, {
+    "id": 3,
+    "typeReferenceIds": [7]
+  }, {
+    "id": 4,
+    "typeReferenceIds": [5]
+  }, {
+    "id": 5,
+    "typeReferenceIds": [6]
+  }],
+  "keptClassInfoTable": [{
+    "id": 1,
+    "classReferenceId": 1,
+    "fileOriginId": 8,
+    "keptBy": [11, 12]
+  }, {
+    "id": 2,
+    "classReferenceId": 2,
+    "fileOriginId": 9,
+    "keptBy": [11, 12]
+  }, {
+    "id": 3,
+    "classReferenceId": 9,
+    "fileOriginId": 17,
+    "keptBy": [23]
+  }, {
+    "id": 4,
+    "classReferenceId": 10,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 5,
+    "classReferenceId": 11,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 6,
+    "classReferenceId": 12,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 7,
+    "classReferenceId": 13,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 8,
+    "classReferenceId": 14,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 9,
+    "classReferenceId": 15,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 10,
+    "classReferenceId": 16,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 11,
+    "classReferenceId": 17,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 12,
+    "classReferenceId": 18,
+    "fileOriginId": 20,
+    "keptBy": [27]
+  }, {
+    "id": 13,
+    "classReferenceId": 19,
+    "fileOriginId": 21,
+    "keptBy": [28]
+  }, {
+    "id": 14,
+    "classReferenceId": 20,
+    "fileOriginId": 22,
+    "keptBy": [29]
+  }],
+  "keptFieldInfoTable": [{
+    "id": 1,
+    "fieldReferenceId": 1,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 2,
+    "fieldReferenceId": 2,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 3,
+    "fieldReferenceId": 3,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 4,
+    "fieldReferenceId": 4,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 5,
+    "fieldReferenceId": 5,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 6,
+    "fieldReferenceId": 6,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 7,
+    "fieldReferenceId": 7,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 8,
+    "fieldReferenceId": 8,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 9,
+    "fieldReferenceId": 9,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 10,
+    "fieldReferenceId": 10,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 11,
+    "fieldReferenceId": 11,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 12,
+    "fieldReferenceId": 12,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 13,
+    "fieldReferenceId": 13,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 14,
+    "fieldReferenceId": 14,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 15,
+    "fieldReferenceId": 15,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 16,
+    "fieldReferenceId": 16,
+    "fileOriginId": 8,
+    "keptBy": [12]
+  }, {
+    "id": 17,
+    "fieldReferenceId": 17,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 18,
+    "fieldReferenceId": 18,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 19,
+    "fieldReferenceId": 19,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 20,
+    "fieldReferenceId": 20,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 21,
+    "fieldReferenceId": 21,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 22,
+    "fieldReferenceId": 22,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 23,
+    "fieldReferenceId": 23,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 24,
+    "fieldReferenceId": 24,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 25,
+    "fieldReferenceId": 25,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 26,
+    "fieldReferenceId": 26,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 27,
+    "fieldReferenceId": 27,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 28,
+    "fieldReferenceId": 28,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 29,
+    "fieldReferenceId": 29,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 30,
+    "fieldReferenceId": 30,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 31,
+    "fieldReferenceId": 31,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 32,
+    "fieldReferenceId": 32,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 33,
+    "fieldReferenceId": 33,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 34,
+    "fieldReferenceId": 34,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 35,
+    "fieldReferenceId": 35,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 36,
+    "fieldReferenceId": 36,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 37,
+    "fieldReferenceId": 37,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 38,
+    "fieldReferenceId": 38,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 39,
+    "fieldReferenceId": 39,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 40,
+    "fieldReferenceId": 40,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 41,
+    "fieldReferenceId": 41,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 42,
+    "fieldReferenceId": 42,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 43,
+    "fieldReferenceId": 43,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 44,
+    "fieldReferenceId": 44,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 45,
+    "fieldReferenceId": 45,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 46,
+    "fieldReferenceId": 46,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 47,
+    "fieldReferenceId": 47,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 48,
+    "fieldReferenceId": 48,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 49,
+    "fieldReferenceId": 49,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 50,
+    "fieldReferenceId": 50,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 51,
+    "fieldReferenceId": 51,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }],
+  "keptMethodInfoTable": [{
+    "id": 1,
+    "methodReferenceId": 1,
+    "fileOriginId": 8,
+    "keptBy": [11, 12]
+  }, {
+    "id": 2,
+    "methodReferenceId": 2,
+    "fileOriginId": 9,
+    "keptBy": [11, 12]
+  }, {
+    "id": 3,
+    "methodReferenceId": 3,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 4,
+    "methodReferenceId": 4,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 5,
+    "methodReferenceId": 5,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 6,
+    "methodReferenceId": 6,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 7,
+    "methodReferenceId": 7,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 8,
+    "methodReferenceId": 8,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 9,
+    "methodReferenceId": 9,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 10,
+    "methodReferenceId": 10,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 11,
+    "methodReferenceId": 11,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 12,
+    "methodReferenceId": 12,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 13,
+    "methodReferenceId": 13,
+    "fileOriginId": 9,
+    "keptBy": [12]
+  }, {
+    "id": 14,
+    "methodReferenceId": 14,
+    "fileOriginId": 17,
+    "keptBy": [23]
+  }, {
+    "id": 15,
+    "methodReferenceId": 15,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 16,
+    "methodReferenceId": 16,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 17,
+    "methodReferenceId": 17,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 18,
+    "methodReferenceId": 18,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 19,
+    "methodReferenceId": 19,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 20,
+    "methodReferenceId": 20,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 21,
+    "methodReferenceId": 21,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 22,
+    "methodReferenceId": 22,
+    "fileOriginId": 17,
+    "keptBy": [24]
+  }, {
+    "id": 23,
+    "methodReferenceId": 23,
+    "fileOriginId": 20,
+    "keptBy": [27]
+  }, {
+    "id": 24,
+    "methodReferenceId": 24,
+    "fileOriginId": 21,
+    "keptBy": [28]
+  }, {
+    "id": 25,
+    "methodReferenceId": 25,
+    "fileOriginId": 22,
+    "keptBy": [29]
+  }],
+  "keepConstraintsTable": [{
+    "id": 1,
+    "constraints": []
+  }, {
+    "id": 2,
+    "constraints": ["DONT_OBFUSCATE", "DONT_OPTIMIZE", "DONT_SHRINK"]
+  }, {
+    "id": 3,
+    "constraints": ["DONT_OPTIMIZE", "DONT_SHRINK"]
+  }, {
+    "id": 4,
+    "constraints": ["DONT_OPTIMIZE"]
+  }, {
+    "id": 5,
+    "constraints": ["DONT_OBFUSCATE", "DONT_OPTIMIZE"]
+  }],
+  "keepRuleKeepRadiusTable": [{
+    "id": 1,
+    "source": "-if @kotlinx.serialization.Serializable class **\n -keep, allowshrinking, allowoptimization, allowobfuscation, allowaccessmodification class \u003c1\u003e",
+    "constraintsId": 1,
+    "origin": {
+      "fileOriginId": 1,
+      "lineNumber": 11,
+      "columnNumber": 2
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 2,
+    "source": "-if @kotlinx.serialization.Serializable class **\n-keepclassmembers class \u003c1\u003e {\n    static \u003c1\u003e$Companion Companion;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 2,
+      "lineNumber": 3,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 3,
+    "source": "-if @kotlinx.serialization.Serializable class ** {\n    public static ** INSTANCE;\n}\n-keepclassmembers class \u003c1\u003e {\n    public static \u003c1\u003e INSTANCE;\n    kotlinx.serialization.KSerializer serializer(...);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 2,
+      "lineNumber": 17,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 4,
+    "source": "-if @kotlinx.serialization.Serializable class ** {\n    static **$* *;\n}\n-keepclassmembers class \u003c2\u003e$\u003c3\u003e {\n    kotlinx.serialization.KSerializer serializer(...);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 2,
+      "lineNumber": 9,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 5,
+    "source": "-if class androidx.appcompat.app.AppCompatViewInflater\n-keep class com.google.android.material.theme.MaterialComponentsViewInflater {\n    \u003cinit\u003e();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 3,
+      "lineNumber": 42,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 6,
+    "source": "-if class androidx.fragment.app.FragmentTransition {\n   private static androidx.fragment.app.FragmentTransitionImpl resolveSupportImpl();\n}\n-keep class androidx.transition.FragmentTransitionSupport {\n    public \u003cinit\u003e();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 4,
+      "lineNumber": 24,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 7,
+    "source": "-if class androidx.window.layout.adapter.sidecar.SidecarCompat {\n  public *** setExtensionCallback(androidx.window.layout.adapter.sidecar.ExtensionInterfaceCompat$ExtensionCallbackInterface);\n}\n-keep class androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback,\n androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback {\n  public *** onDeviceStateChanged(androidx.window.sidecar.SidecarDeviceState);\n  public *** onWindowLayoutChanged(android.os.IBinder, androidx.window.sidecar.SidecarWindowLayoutInfo);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 5,
+      "lineNumber": 18,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 8,
+    "source": "-if public class ** extends androidx.fragment.app.Fragment\n-keepclasseswithmembers,allowobfuscation public class \u003c1\u003e {\n    public \u003cinit\u003e();\n}",
+    "constraintsId": 3,
+    "origin": {
+      "fileOriginId": 4,
+      "lineNumber": 16,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 9,
+    "source": "-if public class androidx.compose.ui.platform.AndroidCompositionLocals_androidKt {\n    public static *** getLocalSavedStateRegistryOwner();\n}\n-keep public class androidx.compose.ui.platform.AndroidCompositionLocals_androidKt {\n    public static *** getLocalSavedStateRegistryOwner();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 6,
+      "lineNumber": 13,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 10,
+    "source": "-keep @android.support.annotation.Keep class * {*;}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 70,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 11,
+    "source": "-keep @androidx.annotation.Keep class *",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 43,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [12],
+      "classKeepRadius": [1, 2],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": [1, 2]
+    },
+    "tags": []
+  }, {
+    "id": 12,
+    "source": "-keep @androidx.annotation.Keep class * {*;}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 11,
+      "lineNumber": 2,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [1, 2],
+      "fieldKeepRadius": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
+      "methodKeepRadius": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    },
+    "tags": []
+  }, {
+    "id": 13,
+    "source": "-keep @com.google.android.gms.common.util.DynamiteApi public class * {\n  public \u003cfields\u003e;\n  public \u003cmethods\u003e;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 70,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 14,
+    "source": "-keep @interface android.support.annotation.Keep",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 42,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 15,
+    "source": "-keep @interface androidx.annotation.Keep",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 52,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 16,
+    "source": "-keep @interface com.google.android.gms.common.annotation.KeepName",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 62,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 17,
+    "source": "-keep @interface com.google.android.gms.common.util.DynamiteApi",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 69,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 18,
+    "source": "-keep class * extends androidx.startup.Initializer {\n    # Keep the public no-argument constructor while allowing other methods to be optimized.\n    \u003cinit\u003e();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 12,
+      "lineNumber": 7,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 19,
+    "source": "-keep class * extends com.bumptech.glide.module.AppGlideModule {\n \u003cinit\u003e(...);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 13,
+      "lineNumber": 2,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 20,
+    "source": "-keep class * implements androidx.lifecycle.GeneratedAdapter {\n    \u003cinit\u003e(...);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 14,
+      "lineNumber": 10,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 21,
+    "source": "-keep class * implements androidx.versionedparcelable.VersionedParcelable",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 15,
+      "lineNumber": 1,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 22,
+    "source": "-keep class * implements com.google.firebase.components.ComponentRegistrar { void \u003cinit\u003e(); }",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 16,
+      "lineNumber": 4,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 23,
+    "source": "-keep class **.R",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 18,
+      "lineNumber": 1,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [3],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": [14]
+    },
+    "tags": []
+  }, {
+    "id": 24,
+    "source": "-keep class **.R$* {*;}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 18,
+      "lineNumber": 2,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [4, 5, 6, 7, 8, 9, 10, 11],
+      "fieldKeepRadius": [26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51],
+      "methodKeepRadius": [15, 16, 17, 18, 19, 20, 21, 22]
+    },
+    "tags": []
+  }, {
+    "id": 25,
+    "source": "-keep class android.support.annotation.Keep",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 68,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 26,
+    "source": "-keep class androidx.core.content.FileProvider { \u003cinit\u003e(...); }",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 19,
+      "lineNumber": 2,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 27,
+    "source": "-keep class com.bharathvishal.textfileviewer.Activities.ExampleActivityJava { \u003cinit\u003e(...); }",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 19,
+      "lineNumber": 3,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [12],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": [23]
+    },
+    "tags": []
+  }, {
+    "id": 28,
+    "source": "-keep class com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose { \u003cinit\u003e(...); }",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 19,
+      "lineNumber": 4,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [13],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": [24]
+    },
+    "tags": []
+  }, {
+    "id": 29,
+    "source": "-keep class com.bharathvishal.textfileviewer.Activities.TextViewMainActivity { \u003cinit\u003e(...); }",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 19,
+      "lineNumber": 5,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [14],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": [25]
+    },
+    "tags": []
+  }, {
+    "id": 30,
+    "source": "-keep class com.bharathvishal.textfileviewer.Activities.TextViewMainActivityWearable { \u003cinit\u003e(...); }",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 19,
+      "lineNumber": 6,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 31,
+    "source": "-keep class com.bumptech.glide.load.data.ParcelFileDescriptorRewinder$InternalRewinder {\n  *** rewind();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 13,
+      "lineNumber": 9,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 32,
+    "source": "-keep class com.google.android.gms.common.internal.ReflectedParcelable",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 35,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 33,
+    "source": "-keep class com.google.android.material.focus.FocusRingDrawable {\n    \u003cinit\u003e();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 3,
+      "lineNumber": 47,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 34,
+    "source": "-keep interface androidx.window.area.reflectionguard.* {*;}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 5,
+      "lineNumber": 27,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": ["PACKAGE_WIDE"]
+  }, {
+    "id": 35,
+    "source": "-keep interface androidx.window.reflection.Consumer2 {\n  public *** accept(***);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 5,
+      "lineNumber": 32,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 36,
+    "source": "-keep interface androidx.window.reflection.JFunction2 {\n  public *** apply(***);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 5,
+      "lineNumber": 38,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 37,
+    "source": "-keep interface androidx.window.reflection.Predicate2 {\n  public *** test(***);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 5,
+      "lineNumber": 35,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 38,
+    "source": "-keep public class * extends androidx.coordinatorlayout.widget.CoordinatorLayout$Behavior {\n    public \u003cinit\u003e(android.content.Context, android.util.AttributeSet);\n    public \u003cinit\u003e();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 3,
+      "lineNumber": 16,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 39,
+    "source": "-keep public class * extends androidx.recyclerview.widget.RecyclerView$LayoutManager {\n    public \u003cinit\u003e(android.content.Context, android.util.AttributeSet, int, int);\n    public \u003cinit\u003e();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 23,
+      "lineNumber": 17,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 40,
+    "source": "-keep public class * implements com.bumptech.glide.module.GlideModule",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 13,
+      "lineNumber": 1,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 41,
+    "source": "-keep public class android.support.**Parcelizer { *; }",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 15,
+      "lineNumber": 2,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 42,
+    "source": "-keep public class androidx.**Parcelizer { *; }",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 15,
+      "lineNumber": 3,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 43,
+    "source": "-keep public class androidx.versionedparcelable.ParcelImpl",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 15,
+      "lineNumber": 4,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 44,
+    "source": "-keep public class com.android.vending.licensing.ILicensingService",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 22,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 45,
+    "source": "-keep public class com.google.android.vending.licensing.ILicensingService",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 23,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 46,
+    "source": "-keep public class com.google.vending.licensing.ILicensingService",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 21,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 47,
+    "source": "-keep public enum com.bumptech.glide.load.ImageHeaderParser$** {\n  **[] $VALUES;\n  public *;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 13,
+      "lineNumber": 5,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 48,
+    "source": "-keep,allowobfuscation @interface androidx.annotation.Keep",
+    "constraintsId": 3,
+    "origin": {
+      "fileOriginId": 11,
+      "lineNumber": 1,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 49,
+    "source": "-keep,allowobfuscation,allowshrinking class * extends androidx.compose.ui.node.ModifierNodeElement",
+    "constraintsId": 4,
+    "origin": {
+      "fileOriginId": 24,
+      "lineNumber": 33,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 50,
+    "source": "-keep,allowshrinking class androidx.window.layout.adapter.extensions.MulticastConsumer {\n  void accept(androidx.window.extensions.layout.WindowLayoutInfo);\n}",
+    "constraintsId": 5,
+    "origin": {
+      "fileOriginId": 5,
+      "lineNumber": 29,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 51,
+    "source": "-keep,allowshrinking interface com.google.firebase.components.ComponentRegistrar",
+    "constraintsId": 5,
+    "origin": {
+      "fileOriginId": 16,
+      "lineNumber": 5,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 52,
+    "source": "-keepclasseswithmembernames,includedescriptorclasses class * {\n    native \u003cmethods\u003e;\n}",
+    "constraintsId": 5,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 29,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 53,
+    "source": "-keepclasseswithmembers class * {\n    @android.support.annotation.Keep \u003cfields\u003e;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 76,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 54,
+    "source": "-keepclasseswithmembers class * {\n    @android.support.annotation.Keep \u003cinit\u003e(...);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 80,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 55,
+    "source": "-keepclasseswithmembers class * {\n    @android.support.annotation.Keep \u003cmethods\u003e;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 72,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 56,
+    "source": "-keepclasseswithmembers class * {\n    @androidx.annotation.Keep \u003cinit\u003e(...);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 11,
+      "lineNumber": 12,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 57,
+    "source": "-keepclasseswithmembers class * {\n  @androidx.annotation.Keep \u003cfields\u003e;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 44,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 58,
+    "source": "-keepclasseswithmembers class * {\n  @androidx.annotation.Keep \u003cmethods\u003e;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 47,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 59,
+    "source": "-keepclasseswithmembers class androidx.graphics.path.** {\n    native \u003cmethods\u003e;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 25,
+      "lineNumber": 1,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": ["PACKAGE_WIDE"]
+  }, {
+    "id": 60,
+    "source": "-keepclasseswithmembers,allowobfuscation public class androidx.lifecycle.ReportFragment {\n    public \u003cinit\u003e();\n}",
+    "constraintsId": 3,
+    "origin": {
+      "fileOriginId": 14,
+      "lineNumber": 20,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 61,
+    "source": "-keepclassmembernames class * {\n  @com.google.android.gms.common.annotation.KeepName *;\n}",
+    "constraintsId": 5,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 64,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 62,
+    "source": "-keepclassmembernames,allowobfuscation,allowshrinking class androidx.appcompat.widget.AppCompatTextViewAutoSizeHelper$Impl* {\n  \u003cmethods\u003e;\n}",
+    "constraintsId": 4,
+    "origin": {
+      "fileOriginId": 26,
+      "lineNumber": 16,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 63,
+    "source": "-keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.app.NotificationCompat$*$Api*Impl {\n  \u003cmethods\u003e;\n}",
+    "constraintsId": 4,
+    "origin": {
+      "fileOriginId": 27,
+      "lineNumber": 8,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 64,
+    "source": "-keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.os.UserHandleCompat$Api*Impl {\n  \u003cmethods\u003e;\n}",
+    "constraintsId": 4,
+    "origin": {
+      "fileOriginId": 27,
+      "lineNumber": 11,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 65,
+    "source": "-keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.view.ViewCompat$Api* {\n  \u003cmethods\u003e;\n}",
+    "constraintsId": 4,
+    "origin": {
+      "fileOriginId": 27,
+      "lineNumber": 2,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 66,
+    "source": "-keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.view.WindowInsetsCompat$*Impl* {\n  \u003cmethods\u003e;\n}",
+    "constraintsId": 4,
+    "origin": {
+      "fileOriginId": 27,
+      "lineNumber": 5,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 67,
+    "source": "-keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.widget.EdgeEffectCompat$Api*Impl {\n  \u003cmethods\u003e;\n}",
+    "constraintsId": 4,
+    "origin": {
+      "fileOriginId": 27,
+      "lineNumber": 14,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 68,
+    "source": "-keepclassmembers class * extends android.app.Activity {\n    public void *(android.view.View);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 40,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 69,
+    "source": "-keepclassmembers class * extends androidx.datastore.preferences.protobuf.GeneratedMessageLite {\n    \u003cfields\u003e;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 28,
+      "lineNumber": 1,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 70,
+    "source": "-keepclassmembers class * extends androidx.lifecycle.EmptyActivityLifecycleCallbacks { *; }",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 29,
+      "lineNumber": 2,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 71,
+    "source": "-keepclassmembers class * extends com.google.android.gms.internal.measurement.zzafv {\n  \u003cfields\u003e;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 30,
+      "lineNumber": 4,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 72,
+    "source": "-keepclassmembers class * implements android.os.Parcelable {\n    public static final ** CREATOR;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 50,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 73,
+    "source": "-keepclassmembers class * implements android.os.Parcelable {\n  public static final *** CREATOR;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 37,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 74,
+    "source": "-keepclassmembers class * {\n    @android.webkit.JavascriptInterface \u003cmethods\u003e;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 55,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 75,
+    "source": "-keepclassmembers class ** {\n    @androidx.lifecycle.OnLifecycleEvent *;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 14,
+      "lineNumber": 14,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 76,
+    "source": "-keepclassmembers class androidx.compose.ui.graphics.layer.view.PlaceholderHardwareCanvas {\n    public int drawRenderNode(...);\n    public boolean isHardwareAccelerated();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 31,
+      "lineNumber": 28,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 77,
+    "source": "-keepclassmembers class androidx.compose.ui.graphics.layer.view.ViewLayerContainer {\n    protected void dispatchGetDisplayList();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 31,
+      "lineNumber": 25,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 78,
+    "source": "-keepclassmembers class androidx.compose.ui.platform.AndroidComposeView {\n    android.view.View findViewByAccessibilityIdTraversal(int);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 24,
+      "lineNumber": 26,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 79,
+    "source": "-keepclassmembers class androidx.compose.ui.platform.ViewLayerContainer {\n    protected void dispatchGetDisplayList();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 24,
+      "lineNumber": 22,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 80,
+    "source": "-keepclassmembers class androidx.lifecycle.ReportFragment$LifecycleCallbacks { *; }",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 14,
+      "lineNumber": 26,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 81,
+    "source": "-keepclassmembers class androidx.recyclerview.widget.RecyclerView {\n    public void suppressLayout(boolean);\n    public boolean isLayoutSuppressed();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 23,
+      "lineNumber": 22,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 82,
+    "source": "-keepclassmembers class androidx.transition.ChangeBounds$* extends android.animation.AnimatorListenerAdapter {\n  androidx.transition.ChangeBounds$ViewBounds mViewBounds;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 32,
+      "lineNumber": 16,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 83,
+    "source": "-keepclassmembers class androidx.vectordrawable.graphics.drawable.VectorDrawableCompat$* {\n   void set*(***);\n   *** get*();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 33,
+      "lineNumber": 16,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 84,
+    "source": "-keepclassmembers class com.google.android.gms.common.api.internal.BasePendingResult {\n  com.google.android.gms.common.api.internal.BasePendingResult$ReleasableResultGuardian mResultGuardian;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 34,
+      "lineNumber": 2,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 85,
+    "source": "-keepclassmembers class kotlin.coroutines.SafeContinuation {\n    volatile \u003cfields\u003e;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 35,
+      "lineNumber": 11,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 86,
+    "source": "-keepclassmembers class kotlinx.coroutines.** {\n    volatile \u003cfields\u003e;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 35,
+      "lineNumber": 6,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": ["PACKAGE_WIDE"]
+  }, {
+    "id": 87,
+    "source": "-keepclassmembers class kotlinx.coroutines.flow.ReadonlySharedFlow {\n    kotlinx.coroutines.Job job;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 35,
+      "lineNumber": 30,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 88,
+    "source": "-keepclassmembers class kotlinx.coroutines.flow.ReadonlyStateFlow {\n    kotlinx.coroutines.Job job;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 35,
+      "lineNumber": 33,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 89,
+    "source": "-keepclassmembers enum * {\n    public static **[] values();\n    public static ** valueOf(java.lang.String);\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 45,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 90,
+    "source": "-keepclassmembers enum androidx.lifecycle.Lifecycle$Event {\n    \u003cfields\u003e;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 14,
+      "lineNumber": 6,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 91,
+    "source": "-keepclassmembers public class * extends android.view.View {\n    void set*(***);\n    *** get*();\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 7,
+      "lineNumber": 34,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 92,
+    "source": "-keepclassmembers public class **$$serializer {\n    private ** descriptor;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 2,
+      "lineNumber": 39,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 93,
+    "source": "-keepclassmembers public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {\n    public static final *** NULL;\n}",
+    "constraintsId": 2,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 29,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 94,
+    "source": "-keepclassmembers,allowobfuscation class * extends androidx.lifecycle.AndroidViewModel {\n    \u003cinit\u003e(android.app.Application);\n}",
+    "constraintsId": 3,
+    "origin": {
+      "fileOriginId": 36,
+      "lineNumber": 5,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 95,
+    "source": "-keepclassmembers,allowobfuscation class * extends androidx.lifecycle.AndroidViewModel {\n    \u003cinit\u003e(android.app.Application,androidx.lifecycle.SavedStateHandle);\n}",
+    "constraintsId": 3,
+    "origin": {
+      "fileOriginId": 37,
+      "lineNumber": 5,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 96,
+    "source": "-keepclassmembers,allowobfuscation class * extends androidx.lifecycle.ViewModel {\n    \u003cinit\u003e();\n}",
+    "constraintsId": 3,
+    "origin": {
+      "fileOriginId": 36,
+      "lineNumber": 1,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 97,
+    "source": "-keepclassmembers,allowobfuscation class * extends androidx.lifecycle.ViewModel {\n    \u003cinit\u003e(androidx.lifecycle.SavedStateHandle);\n}",
+    "constraintsId": 3,
+    "origin": {
+      "fileOriginId": 37,
+      "lineNumber": 1,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 98,
+    "source": "-keepclassmembers,allowobfuscation class * implements androidx.savedstate.SavedStateRegistry$AutoRecreated {\n    \u003cinit\u003e();\n}",
+    "constraintsId": 3,
+    "origin": {
+      "fileOriginId": 38,
+      "lineNumber": 15,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 99,
+    "source": "-keepclassmembers,allowobfuscation,allowshrinking class * {\n  @androidx.annotation.DoNotInline \u003cmethods\u003e;\n  @androidx.annotation.DoNotInline \u003cfields\u003e;\n}",
+    "constraintsId": 4,
+    "origin": {
+      "fileOriginId": 11,
+      "lineNumber": 16,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 100,
+    "source": "-keepclassmembers,allowshrinking,allowobfuscation class androidx.compose.**.* {\n    static void throw*Exception(...);\n    # For methods returning Nothing\n    static java.lang.Void throw*Exception(...);\n}",
+    "constraintsId": 4,
+    "origin": {
+      "fileOriginId": 39,
+      "lineNumber": 18,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 101,
+    "source": "-keepclassmembers,allowshrinking,allowobfuscation class androidx.compose.**.* {\n    static void throw*Exception(...);\n    static void throw*ExceptionForNullCheck(...);\n    # For methods returning Nothing\n    static java.lang.Void throw*Exception(...);\n    static java.lang.Void throw*ExceptionForNullCheck(...);\n    # For functions generating error messages\n    static java.lang.String exceptionMessage*(...);\n    java.lang.String exceptionMessage*(...);\n}",
+    "constraintsId": 4,
+    "origin": {
+      "fileOriginId": 24,
+      "lineNumber": 38,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 102,
+    "source": "-keepclassmembers,allowshrinking,allowobfuscation class androidx.compose.**.* {\n    static void throw*Exception(...);\n    static void throw*ExceptionForNullCheck(...);\n    # For methods returning Nothing\n    static java.lang.Void throw*Exception(...);\n    static java.lang.Void throw*ExceptionForNullCheck(...);\n}",
+    "constraintsId": 4,
+    "origin": {
+      "fileOriginId": 40,
+      "lineNumber": 18,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 103,
+    "source": "-keepclassmembers,allowshrinking,allowobfuscation class androidx.compose.runtime.** {\n    # java.lang.Void \u003d\u003d methods that return Nothing\n    static void throw*Exception(...);\n    static void throw*ExceptionForNullCheck(...);\n    static java.lang.Void throw*Exception(...);\n    static java.lang.Void throw*ExceptionForNullCheck(...);\n\n    # For functions generating error messages\n    static java.lang.String exceptionMessage*(...);\n    java.lang.String exceptionMessage*(...);\n\n    static void compose*RuntimeError(...);\n    static java.lang.Void compose*RuntimeError(...);\n}",
+    "constraintsId": 4,
+    "origin": {
+      "fileOriginId": 41,
+      "lineNumber": 20,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 104,
+    "source": "-keepnames @com.google.android.gms.common.annotation.KeepName class *",
+    "constraintsId": 5,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 63,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 105,
+    "source": "-keepnames class * extends androidx.startup.Initializer",
+    "constraintsId": 5,
+    "origin": {
+      "fileOriginId": 12,
+      "lineNumber": 2,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 106,
+    "source": "-keepnames class * implements com.google.android.gms.common.internal.ReflectedParcelable",
+    "constraintsId": 5,
+    "origin": {
+      "fileOriginId": 10,
+      "lineNumber": 36,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 107,
+    "source": "-keepnames class androidx.compose.ui.input.pointer.PointerInputEventHandler {\n    *;\n}",
+    "constraintsId": 5,
+    "origin": {
+      "fileOriginId": 24,
+      "lineNumber": 52,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }, {
+    "id": 108,
+    "source": "-keepnames class okhttp3.internal.publicsuffix.PublicSuffixDatabase",
+    "constraintsId": 5,
+    "origin": {
+      "fileOriginId": 42,
+      "lineNumber": 5,
+      "columnNumber": 1
+    },
+    "keepRadius": {
+      "subsumedBy": [],
+      "classKeepRadius": [],
+      "fieldKeepRadius": [],
+      "methodKeepRadius": []
+    },
+    "tags": []
+  }],
+  "globalKeepRuleKeepRadiusTable": [],
+  "buildInfo": {
+    "classCount": 27,
+    "fieldCount": 101,
+    "methodCount": 142,
+    "liveClassCount": 25,
+    "liveFieldCount": 97,
+    "liveMethodCount": 128
+  },
+  "title": "R8 Configuration Analyzer"
+}</script>
     <script>// Copyright (c) 2026, the R8 project authors. Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
@@ -3005,8 +5821,8 @@ const App = {
   init() {
     // Initialize Report (Main Grid)
     ReportApp.init();
-    // Load Protobuf Data in the Background
-    this.loadProtoData();
+    // Load JSON Data in the Background
+    this.loadJsonData();
     const headerLink = document.getElementById("header-link");
     if (headerLink) {
       headerLink.addEventListener("click", (e) => {
@@ -3777,27 +6593,12 @@ const App = {
         });
     }
   },
-  async loadProtoData() {
-    const embeddedProtoSchemaSource =
-      document.getElementById("keepradius-proto");
-    const embeddedProtoDataSource = document.getElementById("keepradius-data");
+  async loadJsonData() {
+    const embeddedJsonDataSource = document.getElementById("keepradius-data");
     try {
-      const root = protobuf.parse(embeddedProtoSchemaSource.textContent).root;
-      const data = embeddedProtoDataSource.textContent.trim();
-      const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
-      const KeepRadiusContainer = root.lookupType(
-        "com.android.tools.r8.keepradius.proto.KeepRadiusContainer",
+      this.keepRadiusData = JSON.parse(
+        embeddedJsonDataSource.textContent.trim(),
       );
-      const message = KeepRadiusContainer.decode(bytes);
-      this.keepRadiusData = KeepRadiusContainer.toObject(message, {
-        longs: String,
-        enums: String,
-        bytes: String,
-        defaults: true,
-        arrays: true,
-        objects: true,
-        oneofs: true,
-      });
       // Extract and strip common prefix from file names
       if (this.keepRadiusData.fileOriginTable) {
         const filenames = this.keepRadiusData.fileOriginTable
@@ -3931,7 +6732,15 @@ const ReportApp = {
       toggleBlockedByRuleCb: getById("toggle-blocked-by-rule-cb"),
     };
   },
-  populateHeaderInfo() {},
+  populateHeaderInfo() {
+    if (App.keepRadiusData?.title) {
+      document.title = App.keepRadiusData.title;
+      const headerLink = document.getElementById("header-link");
+      if (headerLink) {
+        headerLink.textContent = App.keepRadiusData.title;
+      }
+    }
+  },
   /**
    * Initializes all filters (Variants, Modules, etc.)
    */
@@ -4741,7 +7550,7 @@ const ReportApp = {
     `;
     if (module) {
       // Drilled Down Path
-      html += `<span class="${linkClass}" data-action="reset">R8 Optimization Levels</span>`;
+      html += `<span class="${linkClass}" data-action="reset">Optimization Levels</span>`;
       html += sep;
       if (pkg) {
         html += `<span class="${linkClass}" data-action="module" data-val="${escapeHTML(module)}">${escapeHTML(module)}</span>`;
@@ -4752,12 +7561,12 @@ const ReportApp = {
       }
     } else {
       // Global View
-      html = `<span class="${textClass}">R8 Optimization Levels</span>`;
+      html = `<span class="${textClass}">Optimization Levels</span>`;
     }
 
     const subtextHtml = `
       <div style="font-size: 0.75rem; color: var(--text-gray-500); font-weight: 400; margin-top: 0.25rem; text-transform: none; letter-spacing: normal; padding: 0rem 0.5rem;">
-        The percentage of your app’s codebase that R8 is allowed to shrink, optimize, and obfuscate. Achieving a higher percentage indicates a leaner, more performant application. The percentage here reflect the initial evaluation of the keep rules before optimizations. Although this percentage will change after further optimization, it is a very good proxy for analyzing the impact of keep rules. For the final percentage after all optimizations, build your app bundle, and see r8.json.
+        The percentage of your app’s codebase that the compiler is allowed to shrink, optimize, and obfuscate. Achieving a higher percentage indicates a leaner, more performant application. The percentage here reflects the initial evaluation of the keep rules before optimizations. Although this percentage will change after further optimization, it is a very good proxy for analyzing the impact of keep rules. For the final percentage after all optimizations, build your app bundle, and see r8.json.
       </div>
     `;
     bc.style.display = "flex";
@@ -4793,6 +7602,7 @@ const ReportApp = {
     });
   },
   render() {
+    this.populateHeaderInfo();
     this.updateBreadcrumbs();
     if (this.state.currentView === CONSTANTS.VIEWS.FILE_DETAILS) {
       App.renderFileDetailsView(this.state.drillContext.fileOriginId);
@@ -4888,6 +7698,14 @@ const ReportApp = {
         const perc = total > 0 ? 100 - (disallowCount / total) * 100 : 100;
         if (el) {
           el.textContent = perc.toFixed(1) + "%";
+          const colorClass = UIUtils.getScoreClass(perc);
+          if (colorClass.includes("green")) {
+            el.style.color = "var(--text-green-600)";
+          } else if (colorClass.includes("yellow")) {
+            el.style.color = "var(--text-yellow-600)";
+          } else if (colorClass.includes("red")) {
+            el.style.color = "var(--text-red-600)";
+          }
         }
         return perc;
       };
@@ -5730,7 +8548,7 @@ function getScore(data, constraintName) {
                 </svg>
               </div>
               <div class="legend-item-content">
-                % of classes/fields/methods R8 was free to rename. Higher =
+                % of classes/fields/methods that can be renamed. Higher =
                 better.
               </div>
             </div>
@@ -5756,7 +8574,7 @@ function getScore(data, constraintName) {
                 </svg>
               </div>
               <div class="legend-item-content">
-                % of classes/fields/methods R8 was free to optimize. Higher =
+                % of classes/fields/methods that can be optimized. Higher =
                 better.
               </div>
             </div>
@@ -5782,7 +8600,7 @@ function getScore(data, constraintName) {
                 </svg>
               </div>
               <div class="legend-item-content">
-                % of classes/fields/methods R8 was free to remove. Higher =
+                % of classes/fields/methods that can be removed. Higher =
                 better.
               </div>
             </div>

@@ -7,13 +7,17 @@ plugins {
 
 extensions.configure<ApplicationExtension>  {
     namespace="com.example.textviewerexamplemobile"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     defaultConfig {
         applicationId ="com.example.textviewerexamplemobile"
         vectorDrawables {
             useSupportLibrary = true
         }
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"

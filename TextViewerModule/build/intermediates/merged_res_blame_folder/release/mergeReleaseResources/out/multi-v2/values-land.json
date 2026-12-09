@@ -1,18 +1,8 @@
 {
     "logs": [
         {
-            "outputFile": "com.bharathvishal.textfileviewer.textviewermodule-release-59:/values-land/values-land.xml",
+            "outputFile": "com.bharathvishal.textfileviewer.textviewermodule-mergeReleaseResources-60:/values-land/values-land.xml",
             "map": [
-                {
-                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/462644877f4eebe765f156cc72355c79/transformed/appcompat-1.8.0/res/values-land/values-land.xml",
-                    "from": {
-                        "startLines": "2,3,4",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "55,125,196",
-                        "endColumns": "69,70,67",
-                        "endOffsets": "120,191,259"
-                    }
-                },
                 {
                     "source": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/src/main/res/values-land/dimens.xml",
                     "from": {
@@ -31,7 +21,7 @@
                     }
                 },
                 {
-                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/3016b6593935e193b398c0976003289a/transformed/material-1.14.0/res/values-land/values-land.xml",
+                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/93ff65da2858a9b8b57caba42d3526cf/transformed/material-1.14.0/res/values-land/values-land.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,22,28,34,46,52",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -47,23 +37,23 @@
                         "endLines": "6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,25,31,37,49,55,58",
                         "endColumns": "74,73,64,66,69,71,68,68,81,89,75,67,66,77,64,66,10,10,10,10,10,10",
                         "endOffsets": "376,450,515,582,652,724,793,862,944,1034,1110,1178,1245,1323,1388,1455,1627,2069,2415,3130,3445,3673"
+                    }
+                },
+                {
+                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/32cb23c1458e56f6593d76c0c0bcbd60/transformed/appcompat-1.8.0/res/values-land/values-land.xml",
+                    "from": {
+                        "startLines": "2,3,4",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,125,196",
+                        "endColumns": "69,70,67",
+                        "endOffsets": "120,191,259"
                     }
                 }
             ]
         },
         {
-            "outputFile": "com.bharathvishal.textfileviewer.textviewermodule-mergeReleaseResources-57:/values-land/values-land.xml",
+            "outputFile": "com.bharathvishal.textfileviewer.textviewermodule-release-62:/values-land/values-land.xml",
             "map": [
-                {
-                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/462644877f4eebe765f156cc72355c79/transformed/appcompat-1.8.0/res/values-land/values-land.xml",
-                    "from": {
-                        "startLines": "2,3,4",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "55,125,196",
-                        "endColumns": "69,70,67",
-                        "endOffsets": "120,191,259"
-                    }
-                },
                 {
                     "source": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/src/main/res/values-land/dimens.xml",
                     "from": {
@@ -82,7 +72,7 @@
                     }
                 },
                 {
-                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/3016b6593935e193b398c0976003289a/transformed/material-1.14.0/res/values-land/values-land.xml",
+                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/93ff65da2858a9b8b57caba42d3526cf/transformed/material-1.14.0/res/values-land/values-land.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,22,28,34,46,52",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -98,6 +88,16 @@
                         "endLines": "6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,25,31,37,49,55,58",
                         "endColumns": "74,73,64,66,69,71,68,68,81,89,75,67,66,77,64,66,10,10,10,10,10,10",
                         "endOffsets": "376,450,515,582,652,724,793,862,944,1034,1110,1178,1245,1323,1388,1455,1627,2069,2415,3130,3445,3673"
+                    }
+                },
+                {
+                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/32cb23c1458e56f6593d76c0c0bcbd60/transformed/appcompat-1.8.0/res/values-land/values-land.xml",
+                    "from": {
+                        "startLines": "2,3,4",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,125,196",
+                        "endColumns": "69,70,67",
+                        "endOffsets": "120,191,259"
                     }
                 }
             ]

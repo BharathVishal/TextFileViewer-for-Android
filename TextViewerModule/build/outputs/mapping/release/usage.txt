@@ -10,6 +10,7 @@ com.bharathvishal.textfileviewer.Utilities.Utilities:
 com.bharathvishal.textfileviewer.databinding.MainlayoutBinding
 com.bharathvishal.textfileviewer.Activities.ComposableSingletons$TextViewMainActivityKt:
     public static final com.bharathvishal.textfileviewer.Activities.ComposableSingletons$TextViewMainActivityKt INSTANCE
+    static void <clinit>()
     public void <init>()
 com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose:
     public static final int $stable
@@ -28,7 +29,7 @@ com.bharathvishal.textfileviewer.Activities.TextViewMainActivity$loadTextFile$1:
 com.bharathvishal.textfileviewer.Activities.TextViewMainActivity:
     public static final int $stable
     static void <clinit>()
-    public final void loadTextFile(android.content.Context,boolean)
+    public final void loadTextFile(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,boolean)
 com.bharathvishal.textfileviewer.Classes.TextLineRepresentation:
     public static final int $stable
     static void <clinit>()
