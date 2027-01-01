@@ -1,6 +1,6 @@
 # Text File Viewer for Android [![Release](https://jitpack.io/v/BharathVishal/TextFileViewerAndroid.svg)](https://jitpack.io/#BharathVishal/TextFileViewerAndroid)
 
-A Text viewer for Android written in Kotlin. Allows viewing of .txt, .html, .xml, .css and .csv file types. Makes use of JetPack Compose's LazyColumn and fully implemented in Jetpack compose using Material You 3.0 dynamic theming. 
+A Text viewer for Android written in Kotlin. Allows viewing of .txt, .html, .xml, .css and .csv file types. Makes use of JetPack Compose's LazyColumn and fully implemented in Jetpack compose using Material 3 Expressive with dynamic theming. 
 
 &nbsp;
 ### Adding Dependency:
@@ -103,7 +103,7 @@ Min SDK : 24  | Target SDK : 37 | Gradle : 9.6.0  | Kotlin | Jetpack Compose
 
 
 #### Android Studio Version : 
-Android Studio Rabbit 3 | 2026.2.3
+Android Studio Rabbit 3 | 2026.2.3 Patch 1
 
 
 
@@ -122,6 +122,6 @@ Android is a trademark of Google LLC.
 &nbsp;
 &nbsp;
 
-© 2023-2026. Developed by Bharath Vishal G (https://github.com/BharathVishal).
+© 2023-2027. Developed by Bharath Vishal G (https://github.com/BharathVishal).
 
 Thank you. :slightly_smiling_face:
