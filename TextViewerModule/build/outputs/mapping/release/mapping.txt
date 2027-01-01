@@ -2,37 +2,38 @@
 # compiler_version: 9.5.29
 # common_typos_disable
 # {"id":"com.android.tools.r8.mapping","version":"2.2"}
-# pg_map_id: 11d5f9e9c6afe326bfc986e88593f974082de40cb9dc029b6a35d9880d8cf984
-# pg_map_hash: SHA-256 11d5f9e9c6afe326bfc986e88593f974082de40cb9dc029b6a35d9880d8cf984
+# pg_map_id: fa148497624c53734f325b3247d6a4185809dfb35fb4937424c1edf94328fbad
+# pg_map_hash: SHA-256 fa148497624c53734f325b3247d6a4185809dfb35fb4937424c1edf94328fbad
 com.bharathvishal.textfileviewer.Activities.ComposableSingletons$TextViewMainActivityKt -> com.bharathvishal.textfileviewer.Activities.a:
 # {"id":"sourceFile","fileName":"TextViewMainActivity.kt"}
-    kotlin.jvm.functions.Function2 lambda$-1565490422 -> a
+    kotlin.jvm.functions.Function2 lambda$604670641 -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Landroidx/compose/runtime/internal/ComposableLambda;"}
-    1:1:kotlin.jvm.functions.Function2 getLambda$-1565490422$textviewermodule():332:332 -> a
-    2:2:kotlin.Unit _get_lambda__1565490422_$lambda$0(androidx.compose.runtime.Composer,int):333:333 -> a
-    3:5:kotlin.Unit _get_lambda__1565490422_$lambda$0(androidx.compose.runtime.Composer,int):332:334 -> a
+    1:1:kotlin.jvm.functions.Function2 getLambda$604670641$textviewermodule():337:337 -> a
+    2:2:kotlin.Unit _get_lambda_604670641_$lambda$0(androidx.compose.runtime.Composer,int):339:339 -> a
+    3:3:kotlin.Unit _get_lambda_604670641_$lambda$0(androidx.compose.runtime.Composer,int):338:338 -> a
+    4:9:kotlin.Unit _get_lambda_604670641_$lambda$0(androidx.compose.runtime.Composer,int):337:342 -> a
 com.bharathvishal.textfileviewer.Activities.ExampleActivityJava -> com.bharathvishal.textfileviewer.Activities.ExampleActivityJava:
 # {"id":"sourceFile","fileName":"ExampleActivityJava.java"}
     1:1:void <init>():35:35 -> <init>
     1:6:void onCreate(android.os.Bundle):39:44 -> onCreate
 com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose -> com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose:
 # {"id":"sourceFile","fileName":"ExampleActivityKotlinCompose.kt"}
-    1:1:void <init>():42:42 -> <init>
+    1:1:void <init>():44:44 -> <init>
     1:1:kotlin.Unit TextViewHere$lambda$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,int,androidx.compose.runtime.Composer,int):0:0 -> a
-    2:2:kotlin.Unit onCreate$lambda$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):47:47 -> a
-    3:12:kotlin.Unit onCreate$lambda$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):46:55 -> a
-    13:24:void TextViewHere(androidx.compose.runtime.Composer,int):63:74 -> a
-    25:26:void TextViewHere(androidx.compose.runtime.Composer,int):68:69 -> a
-    27:27:void TextViewHere(androidx.compose.runtime.Composer,int):64:64 -> a
-    28:37:void TextViewHere(androidx.compose.runtime.Composer,int):63:72 -> a
-    1:1:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):50:50 -> b
-    2:2:kotlin.Unit onCreate$lambda$0$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):51:51 -> b
-    2:2:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):51 -> b
-    3:3:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):49:49 -> b
-    4:11:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):47:54 -> b
-    1:1:kotlin.Unit onCreate$lambda$0$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):52:52 -> c
-    2:4:kotlin.Unit onCreate$lambda$0$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):51:53 -> c
-    1:15:void onCreate(android.os.Bundle):44:58 -> onCreate
+    2:2:kotlin.Unit onCreate$lambda$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):50:50 -> a
+    3:12:kotlin.Unit onCreate$lambda$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):49:58 -> a
+    13:25:void TextViewHere(androidx.compose.runtime.Composer,int):66:78 -> a
+    26:27:void TextViewHere(androidx.compose.runtime.Composer,int):72:73 -> a
+    28:28:void TextViewHere(androidx.compose.runtime.Composer,int):67:67 -> a
+    29:39:void TextViewHere(androidx.compose.runtime.Composer,int):66:76 -> a
+    1:1:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):53:53 -> b
+    2:2:kotlin.Unit onCreate$lambda$0$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):54:54 -> b
+    2:2:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):54 -> b
+    3:3:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):52:52 -> b
+    4:11:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):50:57 -> b
+    1:1:kotlin.Unit onCreate$lambda$0$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):55:55 -> c
+    2:4:kotlin.Unit onCreate$lambda$0$0$0(com.bharathvishal.textfileviewer.Activities.ExampleActivityKotlinCompose,androidx.compose.runtime.Composer,int):54:56 -> c
+    1:16:void onCreate(android.os.Bundle):46:61 -> onCreate
 com.bharathvishal.textfileviewer.Activities.TextViewMainActivity -> com.bharathvishal.textfileviewer.Activities.TextViewMainActivity:
 # {"id":"sourceFile","fileName":"TextViewMainActivity.kt"}
     kotlinx.coroutines.CoroutineScope $$delegate_0 -> a
@@ -47,431 +48,443 @@ com.bharathvishal.textfileviewer.Activities.TextViewMainActivity -> com.bharathv
     androidx.compose.runtime.MutableState fileNameTextFile -> i
     androidx.compose.runtime.MutableState showProgressBar -> j
     androidx.activity.result.ActivityResultLauncher resultLauncherPickTextFile -> k
-    1:14:void <init>():58:71 -> <init>
+    1:14:void <init>():59:72 -> <init>
     1:1:kotlin.Unit ComposableCardViewApp$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,java.lang.String,int,androidx.compose.runtime.Composer,int):0:0 -> a
     2:2:kotlin.Unit ComposableCardViewApp$lambda$3(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,java.lang.String,java.lang.String,int,androidx.compose.runtime.Composer,int):0:0 -> a
     3:3:kotlin.Unit ComposableCardViewApp$lambda$5(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,java.lang.String,java.lang.String,java.lang.String,int,androidx.compose.runtime.Composer,int):0:0 -> a
-    4:4:kotlin.Unit LazyColumnView$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,int,androidx.compose.runtime.Composer,int):0:0 -> a
-    5:10:void resultLauncherPickTextFile$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.activity.result.ActivityResult):72:77 -> a
-    11:24:void resultLauncherPickTextFile$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.activity.result.ActivityResult):77:90 -> a
-    25:25:void resultLauncherPickTextFile$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.activity.result.ActivityResult):90:90 -> a
-    26:29:void loadTextFile(android.content.Context,boolean,boolean):222:225 -> a
-    26:29:void resultLauncherPickTextFile$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.activity.result.ActivityResult):90 -> a
-    30:31:void resultLauncherPickTextFile$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.activity.result.ActivityResult):93:94 -> a
-    32:38:void resultLauncherPickTextFile$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.activity.result.ActivityResult):92:98 -> a
-    39:49:void openFileTxt():202:212 -> a
-    50:50:kotlin.Unit TopAppBarMain$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):321:321 -> a
-    51:55:kotlin.Unit TopAppBarMain$lambda$1$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):328:332 -> a
-    56:442:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):361:747 -> a
-    443:850:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):366:773 -> a
-    851:876:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):751:776 -> a
-    877:1307:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):372:802 -> a
-    1308:1308:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):780:780 -> a
-    1309:1310:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):379:380 -> a
-    1311:1311:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):381:381 -> a
-    1311:1311:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):381 -> a
-    1312:1747:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):377:812 -> a
-    1748:1748:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):359:359 -> a
-    1749:1749:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):394:394 -> a
-    1749:1749:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):394 -> a
-    1803:1803:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):448:448 -> a
-    1803:1803:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):448 -> a
-    1805:1805:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):450:450 -> a
-    1805:1805:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):450 -> a
-    1806:1806:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):451:451 -> a
-    1806:1806:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):451 -> a
-    1807:1807:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):452:452 -> a
-    1807:1807:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):452 -> a
-    1808:1808:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):879:879 -> a
-    1809:1809:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):453:453 -> a
-    1809:1809:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):453 -> a
-    1810:1810:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):454:454 -> a
-    1810:1810:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):454 -> a
-    1811:1811:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):455:455 -> a
-    1811:1811:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):455 -> a
-    1812:1836:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):881:905 -> a
-    1837:1862:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):883:908 -> a
-    1863:1863:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):459:459 -> a
-    1863:1863:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):459 -> a
-    1864:1864:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):460:460 -> a
-    1864:1864:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):460 -> a
-    1865:1865:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):461:461 -> a
-    1865:1865:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):461 -> a
-    1866:1866:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):462:462 -> a
-    1866:1866:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):462 -> a
-    1867:1891:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):910:934 -> a
-    1892:1892:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):912:912 -> a
-    1893:1893:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):467:467 -> a
-    1893:1893:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):467 -> a
-    1894:1894:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):468:468 -> a
-    1894:1894:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):468 -> a
-    1895:1895:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):469:469 -> a
-    1895:1895:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):469 -> a
-    1896:1896:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):470:470 -> a
-    1896:1896:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):470 -> a
-    1897:1897:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):464:464 -> a
-    1897:1897:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):464 -> a
-    1908:1908:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):475:475 -> a
-    1908:1908:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):475 -> a
-    1909:1909:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):476:476 -> a
-    1909:1909:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):476 -> a
-    1910:1910:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):477:477 -> a
-    1910:1910:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):477 -> a
-    1911:1911:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):473:473 -> a
-    1911:1911:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):473 -> a
-    1912:1919:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):937:944 -> a
-    1920:1920:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):445:445 -> a
-    1920:1920:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):445 -> a
-    1965:1965:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):490:490 -> a
-    1965:1965:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):490 -> a
-    1972:1972:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):497:497 -> a
-    1972:1972:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):497 -> a
-    1974:1974:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):499:499 -> a
-    1974:1974:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):499 -> a
-    1975:1975:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):500:500 -> a
-    1975:1975:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):500 -> a
-    1976:1976:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):501:501 -> a
-    1976:1976:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):501 -> a
-    1977:1977:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):945:945 -> a
-    1978:1978:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):502:502 -> a
-    1978:1978:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):502 -> a
-    1979:1979:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):503:503 -> a
-    1979:1979:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):503 -> a
-    1980:1980:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):504:504 -> a
-    1980:1980:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):504 -> a
-    1981:2005:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):947:971 -> a
-    2006:2031:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):949:974 -> a
-    2032:2032:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):508:508 -> a
-    2032:2032:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):508 -> a
-    2033:2033:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):509:509 -> a
-    2033:2033:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):509 -> a
-    2034:2034:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):510:510 -> a
-    2034:2034:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):510 -> a
-    2035:2035:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):511:511 -> a
-    2035:2035:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):511 -> a
-    2036:2060:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):976:1000 -> a
-    2061:2061:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):978:978 -> a
-    2062:2062:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):516:516 -> a
-    2062:2062:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):516 -> a
-    2063:2063:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):517:517 -> a
-    2063:2063:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):517 -> a
-    2064:2064:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):518:518 -> a
-    2064:2064:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):518 -> a
-    2065:2065:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):519:519 -> a
-    2065:2065:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):519 -> a
-    2066:2066:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):513:513 -> a
-    2066:2066:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):513 -> a
-    2077:2077:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):524:524 -> a
-    2077:2077:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):524 -> a
-    2078:2078:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):525:525 -> a
-    2078:2078:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):525 -> a
-    2079:2079:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):526:526 -> a
-    2079:2079:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):526 -> a
-    2080:2080:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):522:522 -> a
-    2080:2080:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):522 -> a
-    2098:2098:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):540:540 -> a
-    2098:2098:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):540 -> a
-    2099:2099:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):541:541 -> a
-    2099:2099:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):541 -> a
-    2100:2100:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):542:542 -> a
-    2100:2100:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):542 -> a
-    2101:2101:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):543:543 -> a
-    2101:2101:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):543 -> a
-    2102:2102:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):537:537 -> a
-    2102:2102:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):537 -> a
-    2103:2110:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):1003:1010 -> a
-    2111:2111:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):493:493 -> a
-    2111:2111:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):493 -> a
-    2166:2166:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):548:548 -> a
-    2166:2166:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):548 -> a
-    2170:2170:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):552:552 -> a
-    2170:2170:void LazyColumnView(androidx.compose.runtime.Composer,int):552 -> a
-    2171:2171:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):553:553 -> a
-    2171:2171:void LazyColumnView(androidx.compose.runtime.Composer,int):553 -> a
-    2173:2173:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):555:555 -> a
-    2173:2173:void LazyColumnView(androidx.compose.runtime.Composer,int):555 -> a
-    2174:2174:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):556:556 -> a
-    2174:2174:void LazyColumnView(androidx.compose.runtime.Composer,int):556 -> a
-    2175:2175:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):557:557 -> a
-    2175:2175:void LazyColumnView(androidx.compose.runtime.Composer,int):557 -> a
-    2176:2176:void LazyColumnView(androidx.compose.runtime.Composer,int):1011:1011 -> a
-    2177:2177:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):558:558 -> a
-    2177:2177:void LazyColumnView(androidx.compose.runtime.Composer,int):558 -> a
-    2178:2178:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):559:559 -> a
-    2178:2178:void LazyColumnView(androidx.compose.runtime.Composer,int):559 -> a
-    2179:2179:void LazyColumnView(androidx.compose.runtime.Composer,int):1012:1012 -> a
-    2180:2180:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):559:559 -> a
-    2180:2180:void LazyColumnView(androidx.compose.runtime.Composer,int):559 -> a
-    2182:2182:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):561:561 -> a
-    2182:2182:void LazyColumnView(androidx.compose.runtime.Composer,int):561 -> a
-    2183:2184:void LazyColumnView(androidx.compose.runtime.Composer,int):1013:1014 -> a
-    2185:2185:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):561:561 -> a
-    2185:2185:void LazyColumnView(androidx.compose.runtime.Composer,int):561 -> a
-    2186:2186:void LazyColumnView(androidx.compose.runtime.Composer,int):1016:1016 -> a
-    2187:2187:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):561:561 -> a
-    2187:2187:void LazyColumnView(androidx.compose.runtime.Composer,int):561 -> a
-    2188:2188:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):554:554 -> a
-    2188:2188:void LazyColumnView(androidx.compose.runtime.Composer,int):554 -> a
-    2189:2189:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):552:552 -> a
-    2189:2189:void LazyColumnView(androidx.compose.runtime.Composer,int):552 -> a
-    2226:2226:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):589:589 -> a
-    2226:2226:void LazyColumnView(androidx.compose.runtime.Composer,int):589 -> a
-    2227:2227:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):562:562 -> a
-    2227:2227:kotlin.Unit LazyColumnView$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.lazy.LazyListScope):562 -> a
-    2228:2228:kotlin.Unit LazyColumnView$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.lazy.LazyListScope):1145:1145 -> a
-    2229:2233:kotlin.Unit LazyColumnView$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.lazy.LazyListScope):1144:1148 -> a
-    2234:2234:kotlin.Unit LazyColumnView$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.lazy.LazyListScope):1144:1144 -> a
-    2235:2235:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):588:588 -> a
-    2235:2235:kotlin.Unit LazyColumnView$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.lazy.LazyListScope):588 -> a
+    4:4:kotlin.Unit LazyColumnView$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.layout.PaddingValues,int,int,androidx.compose.runtime.Composer,int):0:0 -> a
+    5:5:kotlin.Unit MainViewImplementation$lambda$2(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,int,androidx.compose.runtime.Composer,int):0:0 -> a
+    6:6:kotlin.Unit TopAppBarMain$lambda$2(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.material3.TopAppBarScrollBehavior,int,int,androidx.compose.runtime.Composer,int):0:0 -> a
+    7:12:void resultLauncherPickTextFile$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.activity.result.ActivityResult):73:78 -> a
+    13:26:void resultLauncherPickTextFile$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.activity.result.ActivityResult):78:91 -> a
+    27:27:void resultLauncherPickTextFile$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.activity.result.ActivityResult):91:91 -> a
+    28:31:void loadTextFile(android.content.Context,boolean,boolean):221:224 -> a
+    28:31:void resultLauncherPickTextFile$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.activity.result.ActivityResult):91 -> a
+    32:33:void resultLauncherPickTextFile$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.activity.result.ActivityResult):94:95 -> a
+    34:40:void resultLauncherPickTextFile$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.activity.result.ActivityResult):93:99 -> a
+    41:51:void openFileTxt():201:211 -> a
+    52:52:void TopAppBarMain(androidx.compose.material3.TopAppBarScrollBehavior,androidx.compose.runtime.Composer,int,int):318:318 -> a
+    53:53:kotlin.Unit TopAppBarMain$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):320:320 -> a
+    53:53:void TopAppBarMain(androidx.compose.material3.TopAppBarScrollBehavior,androidx.compose.runtime.Composer,int,int):320 -> a
+    54:54:void TopAppBarMain(androidx.compose.material3.TopAppBarScrollBehavior,androidx.compose.runtime.Composer,int,int):327:327 -> a
+    55:55:void TopAppBarMain(androidx.compose.material3.TopAppBarScrollBehavior,androidx.compose.runtime.Composer,int,int):319:319 -> a
+    56:84:void TopAppBarMain(androidx.compose.material3.TopAppBarScrollBehavior,androidx.compose.runtime.Composer,int,int):318:346 -> a
+    85:87:kotlin.Unit TopAppBarMain$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):322:324 -> a
+    88:88:kotlin.Unit TopAppBarMain$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):321:321 -> a
+    89:95:kotlin.Unit TopAppBarMain$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):320:326 -> a
+    96:100:kotlin.Unit TopAppBarMain$lambda$1$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):331:335 -> a
+    101:488:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):370:757 -> a
+    489:897:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):375:783 -> a
+    898:923:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):761:786 -> a
+    924:1355:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):381:812 -> a
+    1356:1356:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):790:790 -> a
+    1357:1358:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):388:389 -> a
+    1359:1359:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):390:390 -> a
+    1359:1359:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):390 -> a
+    1360:1796:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):386:822 -> a
+    1797:1797:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):368:368 -> a
+    1798:1798:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):403:403 -> a
+    1798:1798:void ComposableCardViewApp(java.lang.String,androidx.compose.runtime.Composer,int):403 -> a
+    1852:1852:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):457:457 -> a
+    1852:1852:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):457 -> a
+    1854:1854:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):459:459 -> a
+    1854:1854:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):459 -> a
+    1855:1855:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):460:460 -> a
+    1855:1855:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):460 -> a
+    1856:1856:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):461:461 -> a
+    1856:1856:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):461 -> a
+    1857:1857:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):889:889 -> a
+    1858:1858:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):462:462 -> a
+    1858:1858:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):462 -> a
+    1859:1859:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):463:463 -> a
+    1859:1859:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):463 -> a
+    1860:1860:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):464:464 -> a
+    1860:1860:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):464 -> a
+    1861:1885:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):891:915 -> a
+    1886:1911:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):893:918 -> a
+    1912:1912:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):468:468 -> a
+    1912:1912:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):468 -> a
+    1913:1913:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):469:469 -> a
+    1913:1913:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):469 -> a
+    1914:1914:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):470:470 -> a
+    1914:1914:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):470 -> a
+    1915:1915:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):471:471 -> a
+    1915:1915:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):471 -> a
+    1916:1940:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):920:944 -> a
+    1941:1941:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):922:922 -> a
+    1942:1942:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):476:476 -> a
+    1942:1942:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):476 -> a
+    1943:1943:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):477:477 -> a
+    1943:1943:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):477 -> a
+    1944:1944:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):478:478 -> a
+    1944:1944:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):478 -> a
+    1945:1945:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):479:479 -> a
+    1945:1945:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):479 -> a
+    1946:1946:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):473:473 -> a
+    1946:1946:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):473 -> a
+    1957:1957:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):484:484 -> a
+    1957:1957:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):484 -> a
+    1958:1958:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):485:485 -> a
+    1958:1958:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):485 -> a
+    1959:1959:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):486:486 -> a
+    1959:1959:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):486 -> a
+    1960:1960:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):482:482 -> a
+    1960:1960:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):482 -> a
+    1961:1968:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):947:954 -> a
+    1969:1969:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):454:454 -> a
+    1969:1969:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):454 -> a
+    2014:2014:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):499:499 -> a
+    2014:2014:void ComposableCardViewApp(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):499 -> a
+    2021:2021:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):506:506 -> a
+    2021:2021:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):506 -> a
+    2023:2023:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):508:508 -> a
+    2023:2023:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):508 -> a
+    2024:2024:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):509:509 -> a
+    2024:2024:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):509 -> a
+    2025:2025:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):510:510 -> a
+    2025:2025:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):510 -> a
+    2026:2026:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):955:955 -> a
+    2027:2027:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):511:511 -> a
+    2027:2027:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):511 -> a
+    2028:2028:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):512:512 -> a
+    2028:2028:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):512 -> a
+    2029:2029:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):513:513 -> a
+    2029:2029:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):513 -> a
+    2030:2054:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):957:981 -> a
+    2055:2080:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):959:984 -> a
+    2081:2081:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):517:517 -> a
+    2081:2081:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):517 -> a
+    2082:2082:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):518:518 -> a
+    2082:2082:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):518 -> a
+    2083:2083:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):519:519 -> a
+    2083:2083:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):519 -> a
+    2084:2084:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):520:520 -> a
+    2084:2084:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):520 -> a
+    2085:2109:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):986:1010 -> a
+    2110:2110:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):988:988 -> a
+    2111:2111:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):525:525 -> a
+    2111:2111:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):525 -> a
+    2112:2112:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):526:526 -> a
+    2112:2112:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):526 -> a
+    2113:2113:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):527:527 -> a
+    2113:2113:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):527 -> a
+    2114:2114:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):528:528 -> a
+    2114:2114:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):528 -> a
+    2115:2115:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):522:522 -> a
+    2115:2115:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):522 -> a
+    2126:2126:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):533:533 -> a
+    2126:2126:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):533 -> a
+    2127:2127:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):534:534 -> a
+    2127:2127:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):534 -> a
+    2128:2128:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):535:535 -> a
+    2128:2128:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):535 -> a
+    2129:2129:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):531:531 -> a
+    2129:2129:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):531 -> a
+    2147:2147:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):549:549 -> a
+    2147:2147:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):549 -> a
+    2148:2148:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):550:550 -> a
+    2148:2148:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):550 -> a
+    2149:2149:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):551:551 -> a
+    2149:2149:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):551 -> a
+    2150:2150:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):552:552 -> a
+    2150:2150:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):552 -> a
+    2151:2151:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):546:546 -> a
+    2151:2151:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):546 -> a
+    2152:2159:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):1013:1020 -> a
+    2160:2160:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):502:502 -> a
+    2160:2160:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):502 -> a
+    2215:2215:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):557:557 -> a
+    2215:2215:void ComposableCardViewApp(java.lang.String,java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):557 -> a
+    2219:2219:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):561:561 -> a
+    2219:2219:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):561 -> a
+    2220:2220:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):1021:1021 -> a
+    2221:2221:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):561:561 -> a
+    2221:2221:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):561 -> a
+    2222:2222:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):562:562 -> a
+    2222:2222:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):562 -> a
+    2224:2224:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):564:564 -> a
+    2224:2224:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):564 -> a
+    2225:2225:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):565:565 -> a
+    2225:2225:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):565 -> a
+    2226:2226:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):566:566 -> a
+    2226:2226:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):566 -> a
+    2228:2228:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):568:568 -> a
+    2228:2228:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):568 -> a
+    2229:2229:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):1022:1022 -> a
+    2230:2230:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):568:568 -> a
+    2230:2230:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):568 -> a
+    2232:2232:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):570:570 -> a
+    2232:2232:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):570 -> a
+    2233:2234:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):1023:1024 -> a
+    2235:2235:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):570:570 -> a
+    2235:2235:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):570 -> a
+    2236:2236:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):1026:1026 -> a
+    2237:2237:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):570:570 -> a
+    2237:2237:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):570 -> a
+    2238:2238:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):563:563 -> a
+    2238:2238:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):563 -> a
+    2239:2239:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):561:561 -> a
+    2239:2239:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):561 -> a
+    2276:2276:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):598:598 -> a
+    2276:2276:void LazyColumnView(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):598 -> a
+    2277:2277:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):571:571 -> a
+    2277:2277:kotlin.Unit LazyColumnView$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.lazy.LazyListScope):571 -> a
+    2278:2278:kotlin.Unit LazyColumnView$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.lazy.LazyListScope):1081:1081 -> a
+    2279:2283:kotlin.Unit LazyColumnView$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.lazy.LazyListScope):1080:1084 -> a
+    2284:2284:kotlin.Unit LazyColumnView$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.lazy.LazyListScope):1080:1080 -> a
+    2285:2285:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):597:597 -> a
+    2285:2285:kotlin.Unit LazyColumnView$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.lazy.LazyListScope):597 -> a
+    2316:2316:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):628:628 -> a
+    2316:2316:void MainViewImplementation(androidx.compose.runtime.Composer,int):628 -> a
+    2317:2317:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):629:629 -> a
+    2317:2317:void MainViewImplementation(androidx.compose.runtime.Composer,int):629 -> a
+    2319:2319:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):631:631 -> a
+    2319:2319:void MainViewImplementation(androidx.compose.runtime.Composer,int):631 -> a
+    2320:2320:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):632:632 -> a
+    2320:2320:void MainViewImplementation(androidx.compose.runtime.Composer,int):632 -> a
+    2321:2321:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):633:633 -> a
+    2321:2321:void MainViewImplementation(androidx.compose.runtime.Composer,int):633 -> a
+    2322:2322:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):634:634 -> a
+    2322:2322:void MainViewImplementation(androidx.compose.runtime.Composer,int):634 -> a
+    2323:2323:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):635:635 -> a
+    2323:2323:void MainViewImplementation(androidx.compose.runtime.Composer,int):635 -> a
+    2324:2324:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):636:636 -> a
+    2324:2324:void MainViewImplementation(androidx.compose.runtime.Composer,int):636 -> a
+    2325:2325:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):630:630 -> a
+    2325:2325:void MainViewImplementation(androidx.compose.runtime.Composer,int):630 -> a
+    2326:2326:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):628:628 -> a
+    2326:2326:void MainViewImplementation(androidx.compose.runtime.Composer,int):628 -> a
+    2342:2342:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):644:644 -> a
+    2342:2342:void MainViewImplementation(androidx.compose.runtime.Composer,int):644 -> a
+    2343:2343:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):634:634 -> a
+    2343:2343:kotlin.Unit MainViewImplementation$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.material3.TopAppBarScrollBehavior,androidx.compose.runtime.Composer,int):634 -> a
+    2346:2346:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):637:637 -> a
+    2346:2346:kotlin.Unit MainViewImplementation$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int):637 -> a
+    2347:2347:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):638:638 -> a
+    2347:2347:kotlin.Unit MainViewImplementation$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int):638 -> a
+    2348:2376:kotlin.Unit MainViewImplementation$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int):1088:1116 -> a
+    2377:2377:kotlin.Unit MainViewImplementation$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int):1094:1094 -> a
+    2378:2378:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):639:639 -> a
+    2378:2378:kotlin.Unit MainViewImplementation$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int):639 -> a
+    2379:2379:kotlin.Unit MainViewImplementation$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int):1119:1119 -> a
+    2380:2380:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):638:638 -> a
+    2380:2380:kotlin.Unit MainViewImplementation$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int):638 -> a
+    2384:2384:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):642:642 -> a
+    2384:2384:kotlin.Unit MainViewImplementation$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int):642 -> a
+    2385:2385:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):636:636 -> a
+    2385:2385:kotlin.Unit MainViewImplementation$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int):636 -> a
+    2392:2392:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):643:643 -> a
+    2392:2392:kotlin.Unit MainViewImplementation$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int):643 -> a
     1:1:kotlin.Unit ComposableCardViewAppCustom$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,java.lang.String,java.lang.String,int,androidx.compose.runtime.Composer,int):0:0 -> b
-    2:2:kotlin.Unit MainViewImplementation$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,int,androidx.compose.runtime.Composer,int):0:0 -> b
-    3:806:kotlin.Unit TopAppBarMain$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):326:1129 -> b
-    807:1612:kotlin.Unit TopAppBarMain$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):326:1131 -> b
-    1613:1613:kotlin.Unit TopAppBarMain$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):326:326 -> b
-    1614:1624:kotlin.Unit TopAppBarMain$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):325:335 -> b
-    1625:2375:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):384:1134 -> b
-    2376:2377:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):387:388 -> b
-    2378:2378:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):382:382 -> b
-    2379:2389:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):381:391 -> b
-    2398:2398:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):400:400 -> b
-    2398:2398:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):400 -> b
-    2400:2400:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):402:402 -> b
-    2400:2400:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):402 -> b
-    2401:2401:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):403:403 -> b
-    2401:2401:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):403 -> b
-    2402:2402:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):404:404 -> b
-    2402:2402:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):404 -> b
-    2403:2403:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):813:813 -> b
-    2404:2404:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):405:405 -> b
-    2404:2404:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):405 -> b
-    2405:2405:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):406:406 -> b
-    2405:2405:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):406 -> b
-    2406:2406:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):407:407 -> b
-    2406:2406:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):407 -> b
-    2407:2431:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):815:839 -> b
-    2432:2457:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):817:842 -> b
-    2458:2458:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):411:411 -> b
-    2458:2458:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):411 -> b
-    2459:2459:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):412:412 -> b
-    2459:2459:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):412 -> b
-    2460:2460:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):413:413 -> b
-    2460:2460:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):413 -> b
-    2461:2461:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):414:414 -> b
-    2461:2461:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):414 -> b
-    2462:2486:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):844:868 -> b
-    2487:2487:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):846:846 -> b
-    2488:2488:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):418:418 -> b
-    2488:2488:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):418 -> b
-    2489:2489:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):419:419 -> b
-    2489:2489:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):419 -> b
-    2490:2490:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):420:420 -> b
-    2490:2490:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):420 -> b
-    2491:2491:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):416:416 -> b
-    2491:2491:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):416 -> b
-    2509:2509:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):434:434 -> b
-    2509:2509:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):434 -> b
-    2510:2510:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):435:435 -> b
-    2510:2510:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):435 -> b
-    2511:2511:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):436:436 -> b
-    2511:2511:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):436 -> b
-    2512:2512:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):437:437 -> b
-    2512:2512:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):437 -> b
-    2513:2513:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):431:431 -> b
-    2513:2513:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):431 -> b
-    2514:2521:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):871:878 -> b
-    2522:2522:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):397:397 -> b
-    2522:2522:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):397 -> b
-    2567:2567:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):442:442 -> b
-    2567:2567:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):442 -> b
-    2745:2745:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):620:620 -> b
-    2745:2745:void MainViewImplementation(androidx.compose.runtime.Composer,int):620 -> b
-    2746:2775:void MainViewImplementation(androidx.compose.runtime.Composer,int):1055:1084 -> b
-    2776:2776:void MainViewImplementation(androidx.compose.runtime.Composer,int):1062:1062 -> b
-    2777:2777:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):622:622 -> b
-    2777:2777:void MainViewImplementation(androidx.compose.runtime.Composer,int):622 -> b
-    2778:2778:void MainViewImplementation(androidx.compose.runtime.Composer,int):1087:1087 -> b
-    2779:2779:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):625:625 -> b
-    2779:2779:void MainViewImplementation(androidx.compose.runtime.Composer,int):625 -> b
-    2780:2780:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):626:626 -> b
-    2780:2780:void MainViewImplementation(androidx.compose.runtime.Composer,int):626 -> b
-    2781:2781:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):627:627 -> b
-    2781:2781:void MainViewImplementation(androidx.compose.runtime.Composer,int):627 -> b
-    2782:2810:void MainViewImplementation(androidx.compose.runtime.Composer,int):1089:1117 -> b
-    2811:2811:void MainViewImplementation(androidx.compose.runtime.Composer,int):1095:1095 -> b
-    2812:2812:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):629:629 -> b
-    2812:2812:void MainViewImplementation(androidx.compose.runtime.Composer,int):629 -> b
-    2813:2813:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):630:630 -> b
-    2813:2813:void MainViewImplementation(androidx.compose.runtime.Composer,int):630 -> b
-    2815:2815:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):632:632 -> b
-    2815:2815:void MainViewImplementation(androidx.compose.runtime.Composer,int):632 -> b
-    2816:2823:void MainViewImplementation(androidx.compose.runtime.Composer,int):1120:1127 -> b
-    2824:2824:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):620:620 -> b
-    2824:2824:void MainViewImplementation(androidx.compose.runtime.Composer,int):620 -> b
-    2839:2839:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):635:635 -> b
-    2839:2839:void MainViewImplementation(androidx.compose.runtime.Composer,int):635 -> b
-    1:1:kotlin.Unit TopAppBarMain$lambda$2(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,int,androidx.compose.runtime.Composer,int):0:0 -> c
-    2:2:kotlin.Unit onCreate$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):186:186 -> c
-    3:12:kotlin.Unit onCreate$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):185:194 -> c
-    13:13:void TopAppBarMain(androidx.compose.runtime.Composer,int):319:319 -> c
-    14:14:kotlin.Unit TopAppBarMain$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):321:321 -> c
-    14:14:void TopAppBarMain(androidx.compose.runtime.Composer,int):321 -> c
-    15:16:void TopAppBarMain(androidx.compose.runtime.Composer,int):322:323 -> c
-    17:17:kotlin.Unit TopAppBarMain$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):321:321 -> c
-    17:17:void TopAppBarMain(androidx.compose.runtime.Composer,int):321 -> c
-    18:18:void TopAppBarMain(androidx.compose.runtime.Composer,int):325:325 -> c
-    19:19:void TopAppBarMain(androidx.compose.runtime.Composer,int):320:320 -> c
-    20:38:void TopAppBarMain(androidx.compose.runtime.Composer,int):319:337 -> c
-    39:39:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):480:480 -> c
-    39:39:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):480 -> c
-    40:40:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):481:481 -> c
-    40:40:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):481 -> c
-    41:41:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):482:482 -> c
-    41:41:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):482 -> c
-    42:42:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):1136:1136 -> c
-    43:43:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):483:483 -> c
-    43:43:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):483 -> c
-    44:44:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):484:484 -> c
-    44:44:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):484 -> c
-    45:45:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):478:478 -> c
-    45:45:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):478 -> c
-    46:46:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):477:477 -> c
-    46:46:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):477 -> c
-    56:56:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):487:487 -> c
-    56:56:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):487 -> c
-    1:1:kotlin.Unit ViewMain$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,int,androidx.compose.runtime.Composer,int):0:0 -> d
-    2:2:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):189:189 -> d
-    3:3:kotlin.Unit onCreate$lambda$0$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):190:190 -> d
-    3:3:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):190 -> d
-    4:4:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):188:188 -> d
-    5:12:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):186:193 -> d
-    13:378:void ViewMain(androidx.compose.runtime.Composer,int):340:705 -> d
-    379:404:void ViewMain(androidx.compose.runtime.Composer,int):683:708 -> d
-    405:772:void ViewMain(androidx.compose.runtime.Composer,int):342:709 -> d
-    773:1166:void ViewMain(androidx.compose.runtime.Composer,int):345:738 -> d
-    1167:1562:void ViewMain(androidx.compose.runtime.Composer,int):351:746 -> d
-    1563:1578:void ViewMain(androidx.compose.runtime.Composer,int):340:355 -> d
-    1579:1579:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):529:529 -> d
-    1579:1579:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):529 -> d
-    1581:1581:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):531:531 -> d
-    1581:1581:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):531 -> d
-    1582:1582:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):532:532 -> d
-    1582:1582:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):532 -> d
-    1583:1583:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):533:533 -> d
-    1583:1583:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):533 -> d
-    1584:1584:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):1137:1137 -> d
-    1585:1585:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):534:534 -> d
-    1585:1585:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):534 -> d
-    1586:1586:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):527:527 -> d
-    1586:1586:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):527 -> d
-    1587:1587:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):526:526 -> d
-    1587:1587:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):526 -> d
-    1597:1597:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):536:536 -> d
-    1597:1597:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):536 -> d
-    1:1:kotlin.Unit showProgressBar$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,int,androidx.compose.runtime.Composer,int):0:0 -> e
-    2:2:kotlin.Unit onCreate$lambda$0$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):191:191 -> e
-    3:5:kotlin.Unit onCreate$lambda$0$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):190:192 -> e
-    6:6:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):423:423 -> e
-    6:6:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):423 -> e
-    7:7:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):424:424 -> e
-    7:7:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):424 -> e
-    8:8:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):425:425 -> e
-    8:8:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):425 -> e
-    9:9:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):1135:1135 -> e
-    10:10:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):426:426 -> e
-    10:10:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):426 -> e
-    11:11:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):427:427 -> e
-    11:11:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):427 -> e
-    12:12:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):421:421 -> e
-    12:12:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):421 -> e
-    13:13:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):420:420 -> e
-    13:13:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):420 -> e
-    23:23:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):430:430 -> e
-    23:23:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):430 -> e
-    186:186:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):593:593 -> e
-    186:186:void showProgressBar(androidx.compose.runtime.Composer,int):593 -> e
-    188:188:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):595:595 -> e
-    188:188:void showProgressBar(androidx.compose.runtime.Composer,int):595 -> e
-    189:189:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):596:596 -> e
-    189:189:void showProgressBar(androidx.compose.runtime.Composer,int):596 -> e
-    190:190:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):597:597 -> e
-    190:190:void showProgressBar(androidx.compose.runtime.Composer,int):597 -> e
-    191:191:void showProgressBar(androidx.compose.runtime.Composer,int):1019:1019 -> e
-    192:192:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):598:598 -> e
-    192:192:void showProgressBar(androidx.compose.runtime.Composer,int):598 -> e
-    193:193:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):599:599 -> e
-    193:193:void showProgressBar(androidx.compose.runtime.Composer,int):599 -> e
-    194:194:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):600:600 -> e
-    194:194:void showProgressBar(androidx.compose.runtime.Composer,int):600 -> e
-    195:219:void showProgressBar(androidx.compose.runtime.Composer,int):1021:1045 -> e
-    220:220:void showProgressBar(androidx.compose.runtime.Composer,int):1023:1023 -> e
-    221:221:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):605:605 -> e
-    221:221:void showProgressBar(androidx.compose.runtime.Composer,int):605 -> e
-    222:222:void showProgressBar(androidx.compose.runtime.Composer,int):1048:1048 -> e
-    223:223:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):606:606 -> e
-    223:223:void showProgressBar(androidx.compose.runtime.Composer,int):606 -> e
-    224:224:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):607:607 -> e
-    224:224:void showProgressBar(androidx.compose.runtime.Composer,int):607 -> e
-    225:225:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):602:602 -> e
-    225:225:void showProgressBar(androidx.compose.runtime.Composer,int):602 -> e
-    226:226:void showProgressBar(androidx.compose.runtime.Composer,int):1049:1049 -> e
-    227:227:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):612:612 -> e
-    227:227:void showProgressBar(androidx.compose.runtime.Composer,int):612 -> e
-    228:228:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):613:613 -> e
-    228:228:void showProgressBar(androidx.compose.runtime.Composer,int):613 -> e
-    229:229:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):614:614 -> e
-    229:229:void showProgressBar(androidx.compose.runtime.Composer,int):614 -> e
-    230:230:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):610:610 -> e
-    230:230:void showProgressBar(androidx.compose.runtime.Composer,int):610 -> e
-    231:234:void showProgressBar(androidx.compose.runtime.Composer,int):1050:1053 -> e
-    235:235:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):593:593 -> e
-    235:235:void showProgressBar(androidx.compose.runtime.Composer,int):593 -> e
-    259:259:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):617:617 -> e
-    259:259:void showProgressBar(androidx.compose.runtime.Composer,int):617 -> e
-    1:24:void onCreate(android.os.Bundle):105:128 -> onCreate
-    25:29:void onCreate(android.os.Bundle):128:132 -> onCreate
-    30:571:void onCreate(android.os.Bundle):132:673 -> onCreate
-    572:576:void onCreate(android.os.Bundle):133:137 -> onCreate
-    577:582:void onCreate(android.os.Bundle):135:140 -> onCreate
-    583:583:void onCreate(android.os.Bundle):140:140 -> onCreate
-    584:587:void onCreate(android.os.Bundle):139:142 -> onCreate
-    588:588:void onCreate(android.os.Bundle):142:142 -> onCreate
-    589:593:void onCreate(android.os.Bundle):141:145 -> onCreate
-    594:602:void onCreate(android.os.Bundle):145:153 -> onCreate
-    603:603:void onCreate(android.os.Bundle):153:153 -> onCreate
-    604:607:void loadTextFile(android.content.Context,boolean,boolean):222:225 -> onCreate
-    604:607:void onCreate(android.os.Bundle):153 -> onCreate
-    608:622:void onCreate(android.os.Bundle):156:170 -> onCreate
-    623:626:void onCreate(android.os.Bundle):169:172 -> onCreate
-    627:1130:void onCreate(android.os.Bundle):171:674 -> onCreate
-    1131:1134:void onCreate(android.os.Bundle):175:178 -> onCreate
-    1135:1135:void onCreate(android.os.Bundle):178:178 -> onCreate
-    1136:1139:void loadTextFile(android.content.Context,boolean,boolean):222:225 -> onCreate
-    1136:1139:void onCreate(android.os.Bundle):178 -> onCreate
-    1140:1145:void onCreate(android.os.Bundle):180:185 -> onCreate
-    1:1:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):669:669 -> onDestroy
-    1:1:void onDestroy():669 -> onDestroy
-    2:2:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):670:670 -> onDestroy
-    2:2:void onDestroy():670 -> onDestroy
-    1:1:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):649:649 -> onSaveInstanceState
-    1:1:void onSaveInstanceState(android.os.Bundle):649 -> onSaveInstanceState
-    2:2:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):650:650 -> onSaveInstanceState
-    2:2:void onSaveInstanceState(android.os.Bundle):650 -> onSaveInstanceState
-    4:4:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):652:652 -> onSaveInstanceState
-    4:4:void onSaveInstanceState(android.os.Bundle):652 -> onSaveInstanceState
-    6:6:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):654:654 -> onSaveInstanceState
-    6:6:void onSaveInstanceState(android.os.Bundle):654 -> onSaveInstanceState
-    7:7:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):655:655 -> onSaveInstanceState
-    7:7:void onSaveInstanceState(android.os.Bundle):655 -> onSaveInstanceState
-    8:8:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):653:653 -> onSaveInstanceState
-    8:8:void onSaveInstanceState(android.os.Bundle):653 -> onSaveInstanceState
-    13:13:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):658:658 -> onSaveInstanceState
-    13:13:void onSaveInstanceState(android.os.Bundle):658 -> onSaveInstanceState
-    15:15:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):660:660 -> onSaveInstanceState
-    15:15:void onSaveInstanceState(android.os.Bundle):660 -> onSaveInstanceState
-    17:17:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):662:662 -> onSaveInstanceState
-    17:17:void onSaveInstanceState(android.os.Bundle):662 -> onSaveInstanceState
-    20:20:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):665:665 -> onSaveInstanceState
-    20:20:void onSaveInstanceState(android.os.Bundle):665 -> onSaveInstanceState
+    2:2:kotlin.Unit ViewMain$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.foundation.layout.PaddingValues,int,int,androidx.compose.runtime.Composer,int):0:0 -> b
+    3:3:kotlin.Unit showProgressBar$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,int,androidx.compose.runtime.Composer,int):0:0 -> b
+    4:740:kotlin.Unit TopAppBarMain$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):329:1065 -> b
+    741:1479:kotlin.Unit TopAppBarMain$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):329:1067 -> b
+    1480:1487:kotlin.Unit TopAppBarMain$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):329:336 -> b
+    1488:1488:kotlin.Unit TopAppBarMain$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):328:328 -> b
+    1489:1505:kotlin.Unit TopAppBarMain$lambda$1(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):327:343 -> b
+    1506:1841:void ViewMain(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):349:684 -> b
+    1842:2208:void ViewMain(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):349:715 -> b
+    2209:2234:void ViewMain(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):693:718 -> b
+    2235:2603:void ViewMain(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):351:719 -> b
+    2604:2998:void ViewMain(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):354:748 -> b
+    2999:3395:void ViewMain(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):360:756 -> b
+    3396:3411:void ViewMain(androidx.compose.foundation.layout.PaddingValues,androidx.compose.runtime.Composer,int,int):349:364 -> b
+    3412:4089:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):393:1070 -> b
+    4090:4091:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):396:397 -> b
+    4092:4092:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):391:391 -> b
+    4093:4103:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):390:400 -> b
+    4112:4112:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):409:409 -> b
+    4112:4112:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):409 -> b
+    4114:4114:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):411:411 -> b
+    4114:4114:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):411 -> b
+    4115:4115:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):412:412 -> b
+    4115:4115:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):412 -> b
+    4116:4116:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):413:413 -> b
+    4116:4116:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):413 -> b
+    4117:4117:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):823:823 -> b
+    4118:4118:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):414:414 -> b
+    4118:4118:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):414 -> b
+    4119:4119:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):415:415 -> b
+    4119:4119:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):415 -> b
+    4120:4120:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):416:416 -> b
+    4120:4120:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):416 -> b
+    4121:4145:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):825:849 -> b
+    4146:4171:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):827:852 -> b
+    4172:4172:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):420:420 -> b
+    4172:4172:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):420 -> b
+    4173:4173:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):421:421 -> b
+    4173:4173:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):421 -> b
+    4174:4174:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):422:422 -> b
+    4174:4174:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):422 -> b
+    4175:4175:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):423:423 -> b
+    4175:4175:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):423 -> b
+    4176:4200:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):854:878 -> b
+    4201:4201:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):856:856 -> b
+    4202:4202:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):427:427 -> b
+    4202:4202:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):427 -> b
+    4203:4203:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):428:428 -> b
+    4203:4203:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):428 -> b
+    4204:4204:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):429:429 -> b
+    4204:4204:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):429 -> b
+    4205:4205:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):425:425 -> b
+    4205:4205:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):425 -> b
+    4223:4223:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):443:443 -> b
+    4223:4223:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):443 -> b
+    4224:4224:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):444:444 -> b
+    4224:4224:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):444 -> b
+    4225:4225:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):445:445 -> b
+    4225:4225:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):445 -> b
+    4226:4226:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):446:446 -> b
+    4226:4226:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):446 -> b
+    4227:4227:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):440:440 -> b
+    4227:4227:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):440 -> b
+    4228:4235:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):881:888 -> b
+    4236:4236:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):406:406 -> b
+    4236:4236:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):406 -> b
+    4281:4281:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):451:451 -> b
+    4281:4281:void ComposableCardViewAppCustom(java.lang.String,java.lang.String,androidx.compose.runtime.Composer,int):451 -> b
+    4433:4433:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):603:603 -> b
+    4433:4433:void showProgressBar(androidx.compose.runtime.Composer,int):603 -> b
+    4435:4435:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):605:605 -> b
+    4435:4435:void showProgressBar(androidx.compose.runtime.Composer,int):605 -> b
+    4436:4436:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):606:606 -> b
+    4436:4436:void showProgressBar(androidx.compose.runtime.Composer,int):606 -> b
+    4437:4437:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):607:607 -> b
+    4437:4437:void showProgressBar(androidx.compose.runtime.Composer,int):607 -> b
+    4438:4438:void showProgressBar(androidx.compose.runtime.Composer,int):1029:1029 -> b
+    4439:4439:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):608:608 -> b
+    4439:4439:void showProgressBar(androidx.compose.runtime.Composer,int):608 -> b
+    4440:4440:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):609:609 -> b
+    4440:4440:void showProgressBar(androidx.compose.runtime.Composer,int):609 -> b
+    4441:4441:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):610:610 -> b
+    4441:4441:void showProgressBar(androidx.compose.runtime.Composer,int):610 -> b
+    4442:4466:void showProgressBar(androidx.compose.runtime.Composer,int):1031:1055 -> b
+    4467:4467:void showProgressBar(androidx.compose.runtime.Composer,int):1033:1033 -> b
+    4468:4468:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):615:615 -> b
+    4468:4468:void showProgressBar(androidx.compose.runtime.Composer,int):615 -> b
+    4469:4469:void showProgressBar(androidx.compose.runtime.Composer,int):1058:1058 -> b
+    4470:4470:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):616:616 -> b
+    4470:4470:void showProgressBar(androidx.compose.runtime.Composer,int):616 -> b
+    4471:4471:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):617:617 -> b
+    4471:4471:void showProgressBar(androidx.compose.runtime.Composer,int):617 -> b
+    4472:4472:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):612:612 -> b
+    4472:4472:void showProgressBar(androidx.compose.runtime.Composer,int):612 -> b
+    4473:4473:void showProgressBar(androidx.compose.runtime.Composer,int):1059:1059 -> b
+    4474:4474:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):621:621 -> b
+    4474:4474:void showProgressBar(androidx.compose.runtime.Composer,int):621 -> b
+    4475:4475:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):620:620 -> b
+    4475:4475:void showProgressBar(androidx.compose.runtime.Composer,int):620 -> b
+    4476:4479:void showProgressBar(androidx.compose.runtime.Composer,int):1060:1063 -> b
+    4480:4480:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):603:603 -> b
+    4480:4480:void showProgressBar(androidx.compose.runtime.Composer,int):603 -> b
+    4501:4501:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):624:624 -> b
+    4501:4501:void showProgressBar(androidx.compose.runtime.Composer,int):624 -> b
+    1:1:kotlin.Unit onCreate$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):185:185 -> c
+    2:11:kotlin.Unit onCreate$lambda$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):184:193 -> c
+    12:12:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):489:489 -> c
+    12:12:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):489 -> c
+    13:13:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):490:490 -> c
+    13:13:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):490 -> c
+    14:14:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):491:491 -> c
+    14:14:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):491 -> c
+    15:15:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):1072:1072 -> c
+    16:16:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):492:492 -> c
+    16:16:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):492 -> c
+    17:17:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):493:493 -> c
+    17:17:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):493 -> c
+    18:18:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):487:487 -> c
+    18:18:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):487 -> c
+    19:19:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):486:486 -> c
+    19:19:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):486 -> c
+    29:29:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):496:496 -> c
+    29:29:kotlin.Unit ComposableCardViewApp$lambda$2$0$0(java.lang.String,androidx.compose.runtime.Composer,int):496 -> c
+    1:1:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):188:188 -> d
+    2:2:kotlin.Unit onCreate$lambda$0$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):189:189 -> d
+    2:2:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):189 -> d
+    3:3:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):187:187 -> d
+    4:11:kotlin.Unit onCreate$lambda$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):185:192 -> d
+    12:12:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):538:538 -> d
+    12:12:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):538 -> d
+    14:14:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):540:540 -> d
+    14:14:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):540 -> d
+    15:15:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):541:541 -> d
+    15:15:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):541 -> d
+    16:16:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):542:542 -> d
+    16:16:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):542 -> d
+    17:17:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):1073:1073 -> d
+    18:18:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):543:543 -> d
+    18:18:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):543 -> d
+    19:19:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):536:536 -> d
+    19:19:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):536 -> d
+    20:20:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):535:535 -> d
+    20:20:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):535 -> d
+    30:30:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):545:545 -> d
+    30:30:kotlin.Unit ComposableCardViewApp$lambda$4$0$0(java.lang.String,androidx.compose.runtime.Composer,int):545 -> d
+    1:1:kotlin.Unit onCreate$lambda$0$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):190:190 -> e
+    2:4:kotlin.Unit onCreate$lambda$0$0$0(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity,androidx.compose.runtime.Composer,int):189:191 -> e
+    5:5:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):432:432 -> e
+    5:5:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):432 -> e
+    6:6:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):433:433 -> e
+    6:6:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):433 -> e
+    7:7:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):434:434 -> e
+    7:7:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):434 -> e
+    8:8:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):1071:1071 -> e
+    9:9:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):435:435 -> e
+    9:9:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):435 -> e
+    10:10:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):436:436 -> e
+    10:10:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):436 -> e
+    11:11:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):430:430 -> e
+    11:11:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):430 -> e
+    12:12:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):429:429 -> e
+    12:12:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):429 -> e
+    22:22:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):439:439 -> e
+    22:22:kotlin.Unit ComposableCardViewAppCustom$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):439 -> e
+    1:22:void onCreate(android.os.Bundle):106:127 -> onCreate
+    23:27:void onCreate(android.os.Bundle):127:131 -> onCreate
+    28:579:void onCreate(android.os.Bundle):131:682 -> onCreate
+    580:584:void onCreate(android.os.Bundle):132:136 -> onCreate
+    585:590:void onCreate(android.os.Bundle):134:139 -> onCreate
+    591:591:void onCreate(android.os.Bundle):139:139 -> onCreate
+    592:595:void onCreate(android.os.Bundle):138:141 -> onCreate
+    596:596:void onCreate(android.os.Bundle):141:141 -> onCreate
+    597:601:void onCreate(android.os.Bundle):140:144 -> onCreate
+    602:610:void onCreate(android.os.Bundle):144:152 -> onCreate
+    611:611:void onCreate(android.os.Bundle):152:152 -> onCreate
+    612:615:void loadTextFile(android.content.Context,boolean,boolean):221:224 -> onCreate
+    612:615:void onCreate(android.os.Bundle):152 -> onCreate
+    616:630:void onCreate(android.os.Bundle):155:169 -> onCreate
+    631:634:void onCreate(android.os.Bundle):168:171 -> onCreate
+    635:1148:void onCreate(android.os.Bundle):170:683 -> onCreate
+    1149:1152:void onCreate(android.os.Bundle):174:177 -> onCreate
+    1153:1153:void onCreate(android.os.Bundle):177:177 -> onCreate
+    1154:1157:void loadTextFile(android.content.Context,boolean,boolean):221:224 -> onCreate
+    1154:1157:void onCreate(android.os.Bundle):177 -> onCreate
+    1158:1163:void onCreate(android.os.Bundle):179:184 -> onCreate
+    1:1:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):678:678 -> onDestroy
+    1:1:void onDestroy():678 -> onDestroy
+    2:2:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):679:679 -> onDestroy
+    2:2:void onDestroy():679 -> onDestroy
+    1:1:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):658:658 -> onSaveInstanceState
+    1:1:void onSaveInstanceState(android.os.Bundle):658 -> onSaveInstanceState
+    2:2:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):659:659 -> onSaveInstanceState
+    2:2:void onSaveInstanceState(android.os.Bundle):659 -> onSaveInstanceState
+    4:4:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):661:661 -> onSaveInstanceState
+    4:4:void onSaveInstanceState(android.os.Bundle):661 -> onSaveInstanceState
+    6:6:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):663:663 -> onSaveInstanceState
+    6:6:void onSaveInstanceState(android.os.Bundle):663 -> onSaveInstanceState
+    7:7:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):664:664 -> onSaveInstanceState
+    7:7:void onSaveInstanceState(android.os.Bundle):664 -> onSaveInstanceState
+    8:8:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):662:662 -> onSaveInstanceState
+    8:8:void onSaveInstanceState(android.os.Bundle):662 -> onSaveInstanceState
+    13:13:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):667:667 -> onSaveInstanceState
+    13:13:void onSaveInstanceState(android.os.Bundle):667 -> onSaveInstanceState
+    15:15:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):669:669 -> onSaveInstanceState
+    15:15:void onSaveInstanceState(android.os.Bundle):669 -> onSaveInstanceState
+    17:17:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):671:671 -> onSaveInstanceState
+    17:17:void onSaveInstanceState(android.os.Bundle):671 -> onSaveInstanceState
+    20:20:kotlin.Unit ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):674:674 -> onSaveInstanceState
+    20:20:void onSaveInstanceState(android.os.Bundle):674 -> onSaveInstanceState
 com.bharathvishal.textfileviewer.Activities.TextViewMainActivity$LazyColumnView$lambda$0$0$$inlined$items$default$3 -> com.bharathvishal.textfileviewer.Activities.b:
 # {"id":"sourceFile","fileName":"LazyDsl.kt"}
     java.util.List $items -> a
@@ -487,22 +500,22 @@ com.bharathvishal.textfileviewer.Activities.TextViewMainActivity$LazyColumnView$
     1:1:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179:179 -> invoke
     2:182:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):0:180 -> invoke
     2:182:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    183:183:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):564:564 -> invoke
+    183:183:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):573:573 -> invoke
     183:183:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):670 -> invoke
     183:183:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    184:184:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):565:565 -> invoke
+    184:184:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):574:574 -> invoke
     184:184:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):671 -> invoke
     184:184:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    185:185:boolean com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getShowLineLength$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):58:58 -> invoke
+    185:185:boolean com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getShowLineLength$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):59:59 -> invoke
     185:185:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):671 -> invoke
     185:185:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    186:186:boolean com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getShowLineNumber$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):58:58 -> invoke
+    186:186:boolean com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getShowLineNumber$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):59:59 -> invoke
     186:186:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):671 -> invoke
     186:186:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    187:187:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):565:565 -> invoke
+    187:187:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):574:574 -> invoke
     187:187:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):671 -> invoke
     187:187:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    188:188:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):566:566 -> invoke
+    188:188:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):575:575 -> invoke
     188:188:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):672 -> invoke
     188:188:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
     189:189:java.lang.String com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.getLineNumber():22:22 -> invoke
@@ -515,19 +528,19 @@ com.bharathvishal.textfileviewer.Activities.TextViewMainActivity$LazyColumnView$
     191:191:java.lang.String com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.getTextNoOfCharacters():24:24 -> invoke
     191:191:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):675 -> invoke
     191:191:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    192:192:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):566:566 -> invoke
+    192:192:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):575:575 -> invoke
     192:192:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):672 -> invoke
     192:192:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    193:193:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):565:565 -> invoke
+    193:193:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):574:574 -> invoke
     193:193:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):671 -> invoke
     193:193:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    194:194:boolean com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getShowLineNumber$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):58:58 -> invoke
+    194:194:boolean com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getShowLineNumber$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):59:59 -> invoke
     194:194:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):677 -> invoke
     194:194:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    195:195:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):571:571 -> invoke
+    195:195:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):580:580 -> invoke
     195:195:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):677 -> invoke
     195:195:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    196:196:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):572:572 -> invoke
+    196:196:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):581:581 -> invoke
     196:196:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):678 -> invoke
     196:196:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
     197:197:java.lang.String com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.getLineNumber():22:22 -> invoke
@@ -537,32 +550,32 @@ com.bharathvishal.textfileviewer.Activities.TextViewMainActivity$LazyColumnView$
     198:198:java.lang.String com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.getTextLine():23:23 -> invoke
     198:198:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):680 -> invoke
     198:198:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    199:199:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):572:572 -> invoke
+    199:199:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):581:581 -> invoke
     199:199:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):678 -> invoke
     199:199:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    200:200:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):571:571 -> invoke
+    200:200:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):580:580 -> invoke
     200:200:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):677 -> invoke
     200:200:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    205:205:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):576:576 -> invoke
+    205:205:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):585:585 -> invoke
     205:205:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):682 -> invoke
     205:205:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    206:206:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):577:577 -> invoke
+    206:206:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):586:586 -> invoke
     206:206:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):683 -> invoke
     206:206:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
     207:207:java.lang.String com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.getTextLine():23:23 -> invoke
     207:207:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):684 -> invoke
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     207:207:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    208:208:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):577:577 -> invoke
+    208:208:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):586:586 -> invoke
     208:208:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):683 -> invoke
     208:208:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    209:209:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):576:576 -> invoke
+    209:209:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):585:585 -> invoke
     209:209:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):682 -> invoke
     209:209:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    213:213:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):580:580 -> invoke
+    213:213:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):589:589 -> invoke
     213:213:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):686 -> invoke
     213:213:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    214:214:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):581:581 -> invoke
+    214:214:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):590:590 -> invoke
     214:214:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):687 -> invoke
     214:214:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
     215:215:java.lang.String com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.getTextLine():23:23 -> invoke
@@ -572,19 +585,19 @@ com.bharathvishal.textfileviewer.Activities.TextViewMainActivity$LazyColumnView$
     216:216:java.lang.String com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.getTextNoOfCharacters():24:24 -> invoke
     216:216:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):689 -> invoke
     216:216:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    217:217:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):581:581 -> invoke
+    217:217:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):590:590 -> invoke
     217:217:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):687 -> invoke
     217:217:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    218:218:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):580:580 -> invoke
+    218:218:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):589:589 -> invoke
     218:218:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):686 -> invoke
     218:218:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    223:223:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):585:585 -> invoke
+    223:223:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):594:594 -> invoke
     223:223:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):691 -> invoke
     223:223:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    224:224:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):565:565 -> invoke
+    224:224:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):574:574 -> invoke
     224:224:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):671 -> invoke
     224:224:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
-    244:244:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):585:585 -> invoke
+    244:244:kotlin.Unit com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.ComposableCardViewApp$lambda$0$0$0(java.lang.String,androidx.compose.runtime.Composer,int):594:594 -> invoke
     244:244:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):691 -> invoke
     244:244:java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):179 -> invoke
     245:245:void invoke(androidx.compose.foundation.lazy.LazyItemScope,int,androidx.compose.runtime.Composer,int):180:180 -> invoke
@@ -604,35 +617,35 @@ com.bharathvishal.textfileviewer.Activities.TextViewMainActivity$loadTextFile$1 
     com.bharathvishal.textfileviewer.Activities.TextViewMainActivity this$0 -> h
     1:1:java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation):0:0 -> invoke
     1:1:java.lang.Object invoke(java.lang.Object,java.lang.Object):0 -> invoke
-    1:2:java.lang.Object invokeSuspend(java.lang.Object):225:225 -> invokeSuspend
-    4:39:java.lang.Object invokeSuspend(java.lang.Object):227:262 -> invokeSuspend
-    40:40:java.lang.String com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getFileToOpen$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):58:58 -> invokeSuspend
-    40:40:java.lang.Object invokeSuspend(java.lang.Object):236 -> invokeSuspend
+    1:2:java.lang.Object invokeSuspend(java.lang.Object):224:224 -> invokeSuspend
+    4:39:java.lang.Object invokeSuspend(java.lang.Object):226:261 -> invokeSuspend
+    40:40:java.lang.String com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getFileToOpen$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):59:59 -> invokeSuspend
+    40:40:java.lang.Object invokeSuspend(java.lang.Object):235 -> invokeSuspend
     41:76:java.lang.String com.bharathvishal.textfileviewer.Utilities.Utilities.getFileNameFromFilePath(java.lang.String):0:35 -> invokeSuspend
-    41:76:java.lang.Object invokeSuspend(java.lang.Object):237 -> invokeSuspend
-    77:89:java.lang.Object invokeSuspend(java.lang.Object):237:249 -> invokeSuspend
+    41:76:java.lang.Object invokeSuspend(java.lang.Object):236 -> invokeSuspend
+    77:89:java.lang.Object invokeSuspend(java.lang.Object):236:248 -> invokeSuspend
     90:112:void com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.setLineNumber(java.lang.String):0:22 -> invokeSuspend
-    90:112:java.lang.Object invokeSuspend(java.lang.Object):249 -> invokeSuspend
+    90:112:java.lang.Object invokeSuspend(java.lang.Object):248 -> invokeSuspend
     113:113:void com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.setTextLine(java.lang.String):23:23 -> invokeSuspend
-    113:113:java.lang.Object invokeSuspend(java.lang.Object):250 -> invokeSuspend
-    114:114:java.lang.Object invokeSuspend(java.lang.Object):251:251 -> invokeSuspend
+    113:113:java.lang.Object invokeSuspend(java.lang.Object):249 -> invokeSuspend
+    114:114:java.lang.Object invokeSuspend(java.lang.Object):250:250 -> invokeSuspend
     115:139:void com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.setTextNoOfCharacters(java.lang.String):0:24 -> invokeSuspend
-    115:139:java.lang.Object invokeSuspend(java.lang.Object):251 -> invokeSuspend
-    140:145:java.lang.Object invokeSuspend(java.lang.Object):253:258 -> invokeSuspend
-    146:146:android.net.Uri com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getFileToOpenUri$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):58:58 -> invokeSuspend
-    146:146:java.lang.Object invokeSuspend(java.lang.Object):262 -> invokeSuspend
-    147:147:java.lang.Object invokeSuspend(java.lang.Object):263:263 -> invokeSuspend
+    115:139:java.lang.Object invokeSuspend(java.lang.Object):250 -> invokeSuspend
+    140:145:java.lang.Object invokeSuspend(java.lang.Object):252:257 -> invokeSuspend
+    146:146:android.net.Uri com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getFileToOpenUri$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):59:59 -> invokeSuspend
+    146:146:java.lang.Object invokeSuspend(java.lang.Object):261 -> invokeSuspend
+    147:147:java.lang.Object invokeSuspend(java.lang.Object):262:262 -> invokeSuspend
     148:198:java.lang.String com.bharathvishal.textfileviewer.Utilities.Utilities.getFileNameFromUriPath(android.net.Uri,android.content.Context):0:50 -> invokeSuspend
-    148:198:java.lang.Object invokeSuspend(java.lang.Object):263 -> invokeSuspend
-    199:217:java.lang.Object invokeSuspend(java.lang.Object):263:281 -> invokeSuspend
+    148:198:java.lang.Object invokeSuspend(java.lang.Object):262 -> invokeSuspend
+    199:217:java.lang.Object invokeSuspend(java.lang.Object):262:280 -> invokeSuspend
     218:240:void com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.setLineNumber(java.lang.String):0:22 -> invokeSuspend
-    218:240:java.lang.Object invokeSuspend(java.lang.Object):281 -> invokeSuspend
+    218:240:java.lang.Object invokeSuspend(java.lang.Object):280 -> invokeSuspend
     241:241:void com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.setTextLine(java.lang.String):23:23 -> invokeSuspend
-    241:241:java.lang.Object invokeSuspend(java.lang.Object):282 -> invokeSuspend
-    242:242:java.lang.Object invokeSuspend(java.lang.Object):283:283 -> invokeSuspend
+    241:241:java.lang.Object invokeSuspend(java.lang.Object):281 -> invokeSuspend
+    242:242:java.lang.Object invokeSuspend(java.lang.Object):282:282 -> invokeSuspend
     243:267:void com.bharathvishal.textfileviewer.Classes.TextLineRepresentation.setTextNoOfCharacters(java.lang.String):0:24 -> invokeSuspend
-    243:267:java.lang.Object invokeSuspend(java.lang.Object):283 -> invokeSuspend
-    268:296:java.lang.Object invokeSuspend(java.lang.Object):285:313 -> invokeSuspend
+    243:267:java.lang.Object invokeSuspend(java.lang.Object):282 -> invokeSuspend
+    268:296:java.lang.Object invokeSuspend(java.lang.Object):284:312 -> invokeSuspend
 com.bharathvishal.textfileviewer.Activities.TextViewMainActivity$loadTextFile$1$3 -> com.bharathvishal.textfileviewer.Activities.d:
 # {"id":"sourceFile","fileName":"TextViewMainActivity.kt"}
     com.bharathvishal.textfileviewer.Activities.TextViewMainActivity this$0 -> a
@@ -640,17 +653,17 @@ com.bharathvishal.textfileviewer.Activities.TextViewMainActivity$loadTextFile$1$
     kotlin.jvm.internal.Ref$ObjectRef $tListTemp -> c
     1:1:java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation):0:0 -> invoke
     1:1:java.lang.Object invoke(java.lang.Object,java.lang.Object):0 -> invoke
-    1:3:java.lang.Object invokeSuspend(java.lang.Object):301:303 -> invokeSuspend
-    4:4:androidx.compose.runtime.MutableState com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getFileNameTextFile$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):58:58 -> invokeSuspend
-    4:4:java.lang.Object invokeSuspend(java.lang.Object):303 -> invokeSuspend
-    5:6:java.lang.Object invokeSuspend(java.lang.Object):303:304 -> invokeSuspend
-    7:7:androidx.compose.runtime.snapshots.SnapshotStateList com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.getTextLineListSnapShot():59:59 -> invokeSuspend
-    7:7:java.lang.Object invokeSuspend(java.lang.Object):304 -> invokeSuspend
+    1:3:java.lang.Object invokeSuspend(java.lang.Object):300:302 -> invokeSuspend
+    4:4:androidx.compose.runtime.MutableState com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getFileNameTextFile$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):59:59 -> invokeSuspend
+    4:4:java.lang.Object invokeSuspend(java.lang.Object):302 -> invokeSuspend
+    5:6:java.lang.Object invokeSuspend(java.lang.Object):302:303 -> invokeSuspend
+    7:7:androidx.compose.runtime.snapshots.SnapshotStateList com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.getTextLineListSnapShot():60:60 -> invokeSuspend
+    7:7:java.lang.Object invokeSuspend(java.lang.Object):303 -> invokeSuspend
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
-    8:9:java.lang.Object invokeSuspend(java.lang.Object):304:305 -> invokeSuspend
-    10:10:androidx.compose.runtime.MutableState com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getShowProgressBar$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):58:58 -> invokeSuspend
-    10:10:java.lang.Object invokeSuspend(java.lang.Object):305 -> invokeSuspend
-    11:15:java.lang.Object invokeSuspend(java.lang.Object):305:309 -> invokeSuspend
+    8:9:java.lang.Object invokeSuspend(java.lang.Object):303:304 -> invokeSuspend
+    10:10:androidx.compose.runtime.MutableState com.bharathvishal.textfileviewer.Activities.TextViewMainActivity.access$getShowProgressBar$p(com.bharathvishal.textfileviewer.Activities.TextViewMainActivity):59:59 -> invokeSuspend
+    10:10:java.lang.Object invokeSuspend(java.lang.Object):304 -> invokeSuspend
+    11:15:java.lang.Object invokeSuspend(java.lang.Object):304:308 -> invokeSuspend
 com.bharathvishal.textfileviewer.Classes.TextLineRepresentation -> a.a:
 # {"id":"sourceFile","fileName":"TextLineRepresentation.kt"}
     java.lang.String lineNumber -> a
@@ -692,34 +705,34 @@ com.bharathvishal.textfileviewer.ui.theme.ThemeKt -> b.b:
     androidx.compose.material3.ColorScheme DarkColorScheme -> a
     androidx.compose.material3.ColorScheme LightColorScheme -> b
     1:1:long com.bharathvishal.textfileviewer.ui.theme.ColorKt.getPurple80():5:5 -> <clinit>
-    1:1:void <clinit>():19 -> <clinit>
+    1:1:void <clinit>():20 -> <clinit>
     2:2:long com.bharathvishal.textfileviewer.ui.theme.ColorKt.getPurpleGrey80():6:6 -> <clinit>
-    2:2:void <clinit>():20 -> <clinit>
+    2:2:void <clinit>():21 -> <clinit>
     3:3:long com.bharathvishal.textfileviewer.ui.theme.ColorKt.getPink80():7:7 -> <clinit>
-    3:3:void <clinit>():21 -> <clinit>
-    4:4:void <clinit>():18:18 -> <clinit>
+    3:3:void <clinit>():22 -> <clinit>
+    4:4:void <clinit>():19:19 -> <clinit>
     5:5:long com.bharathvishal.textfileviewer.ui.theme.ColorKt.getPurple40():9:9 -> <clinit>
-    5:5:void <clinit>():25 -> <clinit>
+    5:5:void <clinit>():26 -> <clinit>
     6:6:long com.bharathvishal.textfileviewer.ui.theme.ColorKt.getPurpleGrey40():10:10 -> <clinit>
-    6:6:void <clinit>():26 -> <clinit>
+    6:6:void <clinit>():27 -> <clinit>
     7:7:long com.bharathvishal.textfileviewer.ui.theme.ColorKt.getPink40():11:11 -> <clinit>
-    7:7:void <clinit>():27 -> <clinit>
-    8:8:void <clinit>():24:24 -> <clinit>
+    7:7:void <clinit>():28 -> <clinit>
+    8:8:void <clinit>():25:25 -> <clinit>
     1:1:kotlin.Unit TextViewerAndroidTheme$lambda$1(boolean,boolean,kotlin.jvm.functions.Function2,int,int,androidx.compose.runtime.Composer,int):0:0 -> a
-    2:2:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):46:46 -> a
-    3:4:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):41:42 -> a
-    5:33:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):41:69 -> a
-    34:35:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):49:50 -> a
-    36:58:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):48:70 -> a
-    59:76:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):55:72 -> a
-    77:94:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):57:74 -> a
-    95:95:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):57:57 -> a
-    96:101:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):56:61 -> a
-    102:102:androidx.compose.material3.Typography com.bharathvishal.textfileviewer.ui.theme.TypeKt.getTypography():10:10 -> a
-    102:102:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):65 -> a
-    103:103:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):63:63 -> a
-    104:131:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):41:68 -> a
-    132:134:kotlin.Unit TextViewerAndroidTheme$lambda$0$0(android.view.View,androidx.compose.material3.ColorScheme,boolean):58:60 -> a
+    2:2:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):48:48 -> a
+    3:4:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):43:44 -> a
+    5:35:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):43:73 -> a
+    36:37:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):51:52 -> a
+    38:62:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):50:74 -> a
+    63:82:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):57:76 -> a
+    83:102:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):59:78 -> a
+    103:103:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):59:59 -> a
+    104:114:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):58:68 -> a
+    115:115:androidx.compose.material3.Typography com.bharathvishal.textfileviewer.ui.theme.TypeKt.getTypography():10:10 -> a
+    115:115:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):69 -> a
+    116:116:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):66:66 -> a
+    117:146:void TextViewerAndroidTheme(boolean,boolean,kotlin.jvm.functions.Function2,androidx.compose.runtime.Composer,int,int):43:72 -> a
+    147:149:kotlin.Unit TextViewerAndroidTheme$lambda$0$0(android.view.View,boolean):61:63 -> a
 com.bharathvishal.textfileviewer.ui.theme.TypeKt -> b.c:
 # {"id":"sourceFile","fileName":"Type.kt"}
     androidx.compose.material3.Typography Typography -> a

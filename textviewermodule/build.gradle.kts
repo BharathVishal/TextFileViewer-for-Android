@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmExtension
 
 /*
  *
- * Copyright 2023-2026 Bharath Vishal G
+ * Copyright 2023-2027 Bharath Vishal G
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,14 +29,14 @@ extensions.configure<LibraryExtension> {
     namespace = "com.bharathvishal.textfileviewer"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 1
+            minorApiLevel = 2
         }
     }
     defaultConfig {
         vectorDrawables {
             useSupportLibrary = true
         }
-        minSdk = 23
+        minSdk = 24
         testOptions.targetSdk = 37
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -119,7 +119,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.BharathVishal"
                 artifactId = "TextFileViewerAndroid"
-                version = "1.5.6"
+                version = "1.5.7"
             }
         }
     }

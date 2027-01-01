@@ -1,6 +1,6 @@
 /**
  *
- * Copyright 2023-2025 Bharath Vishal G
+ * Copyright 2023-2027 Bharath Vishal G
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -36,13 +35,15 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -102,9 +103,7 @@ class TextViewMainActivity : ComponentActivity(), CoroutineScope by MainScope() 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-                enableEdgeToEdge()
-            }
+            enableEdgeToEdge()
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -314,30 +313,40 @@ class TextViewMainActivity : ComponentActivity(), CoroutineScope by MainScope() 
     }
 
 
-    @OptIn(ExperimentalMaterial3Api::class)
+    @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
     @Composable
-    fun TopAppBarMain() {
-        TopAppBar(
-            title = { Text(fileNameTextFile.value) }, colors = TopAppBarDefaults.topAppBarColors(
-                titleContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                containerColor = MaterialTheme.colorScheme.surface,
-            ),
+    fun TopAppBarMain(scrollBehavior: TopAppBarScrollBehavior? = null) {
+        MediumFlexibleTopAppBar(
+            title = {
+                Text(
+                    text = fileNameTextFile.value,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            },
             navigationIcon = {
-                IconButton(onClick = {
-                    try {
-                        finish()
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                    }
-                }) {
-                    Icon(imageVector = Icons.Filled.ArrowBack, contentDescription = "icon")
+                FilledTonalIconButton(
+                    onClick = {
+                        try {
+                            finish()
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                        }
+                    },
+                    shapes = IconButtonDefaults.shapes()
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back"
+                    )
                 }
-            }
+            },
+            scrollBehavior = scrollBehavior
         )
     }
 
     @Composable
-    fun ViewMain() {
+    fun ViewMain(contentPadding: PaddingValues = PaddingValues(1.dp)) {
         Column {
             Spacer(modifier = Modifier.padding(top = 1.dp))
             Column(
@@ -349,7 +358,7 @@ class TextViewMainActivity : ComponentActivity(), CoroutineScope by MainScope() 
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Spacer(modifier = Modifier.padding(top = 1.dp))
-                LazyColumnView()
+                LazyColumnView(contentPadding)
             }//end of column
         }//end of outer column
     }//end of card view main
@@ -549,13 +558,13 @@ class TextViewMainActivity : ComponentActivity(), CoroutineScope by MainScope() 
 
 
     @Composable
-    fun LazyColumnView() {
+    fun LazyColumnView(contentPadding: PaddingValues = PaddingValues(1.dp)) {
         val state = rememberLazyListState()
         LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(),
-            contentPadding = PaddingValues(1.dp),
+            contentPadding = contentPadding,
             verticalArrangement = Arrangement.spacedBy(1.dp),
             state = state
         ) {
@@ -589,6 +598,7 @@ class TextViewMainActivity : ComponentActivity(), CoroutineScope by MainScope() 
     }
 
 
+    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     @Composable
     fun showProgressBar() {
         Column(
@@ -604,33 +614,32 @@ class TextViewMainActivity : ComponentActivity(), CoroutineScope by MainScope() 
                 modifier = Modifier
                     .wrapContentHeight()
                     .padding(1.dp),
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.titleMediumEmphasized,
                 maxLines = 1
             )
-            CircularProgressIndicator(
-                modifier = Modifier
-                    .padding(1.dp, 5.dp, 1.dp, 1.dp)
-                    .wrapContentWidth()
-                    .wrapContentHeight()
+            ContainedLoadingIndicator(
+                modifier = Modifier.padding(top = 16.dp)
             )
         }
     }
 
+    @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     fun MainViewImplementation() {
-        Column {
-            TopAppBarMain()
-            Box(
-                modifier = Modifier
-                    .padding(1.dp)
-                    .fillMaxWidth()
-                    .fillMaxHeight()
-            ) {
-                if (showProgressBar.value)
+        val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+        Scaffold(
+            modifier = Modifier
+                .fillMaxSize()
+                .nestedScroll(scrollBehavior.nestedScrollConnection),
+            topBar = { TopAppBarMain(scrollBehavior) },
+            contentWindowInsets = WindowInsets.safeDrawing
+        ) { innerPadding ->
+            if (showProgressBar.value)
+                Box(modifier = Modifier.padding(innerPadding)) {
                     showProgressBar()
-                else
-                    ViewMain()
-            }
+                }
+            else
+                ViewMain(contentPadding = innerPadding)
         }
     }
 

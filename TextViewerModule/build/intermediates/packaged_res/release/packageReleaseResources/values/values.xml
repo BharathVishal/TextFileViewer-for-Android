@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <color name="black">#FF000000</color>
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
@@ -14,7 +14,8 @@
     <string name="previous">Previous</string>
     <string name="second_fragment_label">Second Fragment</string>
     <string name="title_activity_sample">SampleActivity</string>
-    <style name="Theme.TextViewerAndroid" parent="android:Theme.Material.Light.NoActionBar"/>
+    <style name="Base.Theme.TextViewerAndroid" parent="Theme.Material3Expressive.DayNight.NoActionBar"/>
+    <style name="Theme.TextViewerAndroid" parent="Base.Theme.TextViewerAndroid"/>
     <style name="Theme.TextViewerAndroid.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar"/>
     <style name="Theme.TextViewerAndroid.NoActionBar">
         <item name="windowActionBar">false</item>

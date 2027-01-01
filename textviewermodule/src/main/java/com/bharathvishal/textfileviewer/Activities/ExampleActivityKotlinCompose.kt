@@ -1,6 +1,6 @@
 /**
  *
- * Copyright 2023-2025 Bharath Vishal G
+ * Copyright 2023-2027 Bharath Vishal G
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,9 +21,11 @@ package com.bharathvishal.textfileviewer.Activities
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.annotation.Keep
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -41,6 +43,7 @@ import com.bharathvishal.textfileviewer.ui.theme.TextViewerAndroidTheme
  */
 class ExampleActivityKotlinCompose : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         setContent {
@@ -64,6 +67,7 @@ class ExampleActivityKotlinCompose : ComponentActivity() {
         Text(
             text = "Hello",
             modifier = Modifier
+                .safeDrawingPadding()
                 .wrapContentHeight()
                 .padding(1.dp),
             style = MaterialTheme.typography.labelMedium,

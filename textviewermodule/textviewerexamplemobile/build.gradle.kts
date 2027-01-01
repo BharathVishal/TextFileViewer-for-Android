@@ -9,7 +9,7 @@ extensions.configure<ApplicationExtension>  {
     namespace="com.example.textviewerexamplemobile"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 1
+            minorApiLevel = 2
         }
     }
     defaultConfig {

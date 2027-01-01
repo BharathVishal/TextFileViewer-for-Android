@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.bharathvishal.textfileviewer.textviewermodule-mergeReleaseResources-60:/values-night-v8/values-night-v8.xml",
+            "outputFile": "/Users/bharathvishal/.gradle/daemon/9.6.0/com.bharathvishal.textfileviewer.textviewermodule-mergeReleaseResources-60:/values-night-v8/values-night-v8.xml",
             "map": [
                 {
                     "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/93ff65da2858a9b8b57caba42d3526cf/transformed/material-1.14.0/res/values-night-v8/values-night-v8.xml",
@@ -78,7 +78,147 @@
             ]
         },
         {
+            "outputFile": "com.bharathvishal.textfileviewer.textviewermodule-mergeReleaseResources-60:/values-night-v8/values-night-v8.xml",
+            "map": [
+                {
+                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/93ff65da2858a9b8b57caba42d3526cf/transformed/material-1.14.0/res/values-night-v8/values-night-v8.xml",
+                    "from": {
+                        "startLines": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1",
+                        "startColumns": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1",
+                        "startOffsets": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1"
+                    },
+                    "to": {
+                        "startLines": "16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,72,73,74,75,76,77,78,79,80",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "1220,1295,1406,1495,1596,1719,1830,1937,2066,2173,2270,2369,2490,2597,2700,2825,2952,3101,3196,3305,3426,3569,3700,3827,3976,4103,4220,4339,4480,4603,4748,4895,5064,5152,5276,5378,5480,5596,5720,5822,5936,6064,6200,6316,6438,6574,6718,6842,6962,7096,7238,7358,7468,7580,7706,7929,8046,8183,8307,8437,8559,8697,8831,8947",
+                        "endColumns": "74,110,88,100,122,110,106,128,106,96,98,120,106,102,124,126,148,94,108,120,142,130,126,148,126,116,118,140,122,144,146,168,87,123,101,101,115,123,101,113,127,135,115,121,135,143,123,119,133,141,119,109,111,125,133,116,136,123,129,121,137,133,115,119",
+                        "endOffsets": "1290,1401,1490,1591,1714,1825,1932,2061,2168,2265,2364,2485,2592,2695,2820,2947,3096,3191,3300,3421,3564,3695,3822,3971,4098,4215,4334,4475,4598,4743,4890,5059,5147,5271,5373,5475,5591,5715,5817,5931,6059,6195,6311,6433,6569,6713,6837,6957,7091,7233,7353,7463,7575,7701,7835,8041,8178,8302,8432,8554,8692,8826,8942,9062"
+                    }
+                },
+                {
+                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/32cb23c1458e56f6593d76c0c0bcbd60/transformed/appcompat-1.8.0/res/values-night-v8/values-night-v8.xml",
+                    "from": {
+                        "startLines": "-1,-1,-1,-1,-1,-1,-1,-1",
+                        "startColumns": "-1,-1,-1,-1,-1,-1,-1,-1",
+                        "startOffsets": "-1,-1,-1,-1,-1,-1,-1,-1"
+                    },
+                    "to": {
+                        "startLines": "9,10,11,12,13,14,15,71",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "588,658,742,826,922,1024,1126,7840",
+                        "endColumns": "69,83,83,95,101,101,93,88",
+                        "endOffsets": "653,737,821,917,1019,1121,1215,7924"
+                    }
+                },
+                {
+                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/17671ead47704f24878ac63521292e90/transformed/jetified-core-splashscreen-1.2.0/res/values-night-v8/values-night-v8.xml",
+                    "from": {
+                        "startLines": "-1",
+                        "startColumns": "-1",
+                        "startOffsets": "-1"
+                    },
+                    "to": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "308",
+                        "endLines": "4",
+                        "endColumns": "12",
+                        "endOffsets": "448"
+                    }
+                },
+                {
+                    "source": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/src/main/res/values-night/themes.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "100",
+                        "endLines": "5",
+                        "endColumns": "12",
+                        "endOffsets": "334"
+                    },
+                    "to": {
+                        "startLines": "5",
+                        "startColumns": "4",
+                        "startOffsets": "453",
+                        "endLines": "8",
+                        "endColumns": "12",
+                        "endOffsets": "583"
+                    }
+                }
+            ]
+        },
+        {
             "outputFile": "com.bharathvishal.textfileviewer.textviewermodule-release-62:/values-night-v8/values-night-v8.xml",
+            "map": [
+                {
+                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/93ff65da2858a9b8b57caba42d3526cf/transformed/material-1.14.0/res/values-night-v8/values-night-v8.xml",
+                    "from": {
+                        "startLines": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1",
+                        "startColumns": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1",
+                        "startOffsets": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1"
+                    },
+                    "to": {
+                        "startLines": "16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,72,73,74,75,76,77,78,79,80",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "1220,1295,1406,1495,1596,1719,1830,1937,2066,2173,2270,2369,2490,2597,2700,2825,2952,3101,3196,3305,3426,3569,3700,3827,3976,4103,4220,4339,4480,4603,4748,4895,5064,5152,5276,5378,5480,5596,5720,5822,5936,6064,6200,6316,6438,6574,6718,6842,6962,7096,7238,7358,7468,7580,7706,7929,8046,8183,8307,8437,8559,8697,8831,8947",
+                        "endColumns": "74,110,88,100,122,110,106,128,106,96,98,120,106,102,124,126,148,94,108,120,142,130,126,148,126,116,118,140,122,144,146,168,87,123,101,101,115,123,101,113,127,135,115,121,135,143,123,119,133,141,119,109,111,125,133,116,136,123,129,121,137,133,115,119",
+                        "endOffsets": "1290,1401,1490,1591,1714,1825,1932,2061,2168,2265,2364,2485,2592,2695,2820,2947,3096,3191,3300,3421,3564,3695,3822,3971,4098,4215,4334,4475,4598,4743,4890,5059,5147,5271,5373,5475,5591,5715,5817,5931,6059,6195,6311,6433,6569,6713,6837,6957,7091,7233,7353,7463,7575,7701,7835,8041,8178,8302,8432,8554,8692,8826,8942,9062"
+                    }
+                },
+                {
+                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/32cb23c1458e56f6593d76c0c0bcbd60/transformed/appcompat-1.8.0/res/values-night-v8/values-night-v8.xml",
+                    "from": {
+                        "startLines": "-1,-1,-1,-1,-1,-1,-1,-1",
+                        "startColumns": "-1,-1,-1,-1,-1,-1,-1,-1",
+                        "startOffsets": "-1,-1,-1,-1,-1,-1,-1,-1"
+                    },
+                    "to": {
+                        "startLines": "9,10,11,12,13,14,15,71",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "588,658,742,826,922,1024,1126,7840",
+                        "endColumns": "69,83,83,95,101,101,93,88",
+                        "endOffsets": "653,737,821,917,1019,1121,1215,7924"
+                    }
+                },
+                {
+                    "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/17671ead47704f24878ac63521292e90/transformed/jetified-core-splashscreen-1.2.0/res/values-night-v8/values-night-v8.xml",
+                    "from": {
+                        "startLines": "-1",
+                        "startColumns": "-1",
+                        "startOffsets": "-1"
+                    },
+                    "to": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "308",
+                        "endLines": "4",
+                        "endColumns": "12",
+                        "endOffsets": "448"
+                    }
+                },
+                {
+                    "source": "/Users/bharathvishal/Documents/GitHub/TextFileViewer-for-Android/textviewermodule/src/main/res/values-night/themes.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "100",
+                        "endLines": "5",
+                        "endColumns": "12",
+                        "endOffsets": "334"
+                    },
+                    "to": {
+                        "startLines": "5",
+                        "startColumns": "4",
+                        "startOffsets": "453",
+                        "endLines": "8",
+                        "endColumns": "12",
+                        "endOffsets": "583"
+                    }
+                }
+            ]
+        },
+        {
+            "outputFile": "/Users/bharathvishal/.gradle/daemon/9.6.0/com.bharathvishal.textfileviewer.textviewermodule-release-62:/values-night-v8/values-night-v8.xml",
             "map": [
                 {
                     "source": "/Users/bharathvishal/.gradle/caches/9.6.0/transforms/93ff65da2858a9b8b57caba42d3526cf/transformed/material-1.14.0/res/values-night-v8/values-night-v8.xml",

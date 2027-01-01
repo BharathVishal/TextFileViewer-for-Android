@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.TextViewerAndroid" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Base application theme. -->
+    <style name="Base.Theme.TextViewerAndroid" parent="Theme.Material3Expressive.DayNight.NoActionBar" />
+
+    <style name="Theme.TextViewerAndroid" parent="Base.Theme.TextViewerAndroid" />
 
     <style name="Theme.TextViewerAndroid.NoActionBar">
         <item name="windowActionBar">false</item>

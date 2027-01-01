@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:ns1="http://schemas.android.com/tools" xmlns:ns2="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <style name="Base.Theme.SplashScreen.DayNight" parent="Base.Theme.SplashScreen">
         <item name="isLightTheme">false</item>
     </style>
-    <style name="Base.Theme.TextViewerAndroid" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.TextViewerAndroid" parent="Theme.Material3Expressive.DayNight.NoActionBar">
         
         
     </style>
