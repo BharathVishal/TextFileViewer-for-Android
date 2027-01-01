@@ -23,7 +23,7 @@ allprojects {
 
 ```gradle
 	dependencies {
-  	    implementation 'com.github.BharathVishal:TextFileViewerAndroid:1.4.6'
+  	    implementation 'com.github.BharathVishal:TextFileViewerAndroid:1.5.6'
 	}
   
   ```
